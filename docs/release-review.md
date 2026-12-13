@@ -4,6 +4,36 @@ December 13, 2026 · [6268454](https://github.com/nmrisrl11/bago-i-post/commit/6
 
 The baseline main script matched the live script byte for byte. Chromium 160 ran against local files with synthetic content and a simulated seven-person roster. The [production verification](handoff.md#last-verification) covered the real Worker separately. The follow-up results below are from local checks. The production baseline, profile and Worker settings are unchanged.
 
+## Local build and accessibility review
+
+December 13, 2026 · Follow-up to the production baseline. Verify the new headers on the next authorized deployment.
+
+| Production build | Before | After |
+| --- | ---: | ---: |
+| Initial JavaScript, minified | 614.04 kB | 538.51 kB |
+| Initial JavaScript, gzip | 189.87 kB | 168.94 kB |
+| Largest initial script | 614.04 kB | 218.22 kB |
+| QR designer, gzip, on demand | 60.91 kB | 61.05 kB |
+
+The initial totals include all module preloads and the localized rules reminder. The local build omits hosted presence. Production sizes depend on the enabled services. Vite validates the fixed local profile before bundling. Moving Zod out of the client accounts for most of the savings. React, Radix and i18next retained identical hashes across editor-only changes. Both languages and the checker stay available without a second fetch. See [production assets and caching](development.md#production-assets-and-caching) for the release inventory.
+
+In local Chromium, 60 synthetic single-character insertions after five warmups measured a median of 5.0 ms before and 3.2 ms after the initial build and header/footer memoization changes. Including a forced layout read, the median went from 5.3 to 3.5 ms and the 95th percentile from 6.7 to 5.1 ms. These timings cover synchronous editing and layout work. They exclude paint and network latency. The header and footer receive stable props during typing. The tag suggestions, counter and draft controls still update with each edit.
+
+Before the latest reminder and theme changes, the local run passed type checking, build, lint, formatting, 23 unit tests and 96 desktop and mobile Chromium tests. With the original input colors restored, 48 axe-core 4.14.1 scans at 320 and 1280 px across both languages found no automated violations. Hidden focus and color contrast still required manual review.
+
+Review against [WCAG 2.2](https://www.w3.org/TR/WCAG22/):
+
+- **Keyboard and focus (2.1.1, 2.1.2, 2.4.3, 2.4.7, 2.4.11)**. Removed outline suppression from shared controls. Checked tab changes, visible panel focus, Escape, return focus, long-list navigation and draft selection. The new keyboard test checks the computed outline on every QR panel.
+- **Resize and reflow (1.4.4, 1.4.10)**. At 320 CSS pixels with 200% root font size, QR controls overflowed and left only 48 px of settings height. The container layout now wraps tabs and actions, with a scrollable panel. Both languages fit. This simulates narrow layouts and larger text. Native browser zoom and device testing remain separate checks.
+- **Contrast (1.4.3, 1.4.11)**. Muted text on muted backgrounds measures 6.86:1 light and 6.15:1 dark. The owner prefers soft default input edges. Against editor fills they measure 1.51:1 light and 1.78:1 dark. This falls below 3:1 wherever the edge is needed to identify a field. Increased contrast mode provides 4.54:1 in both themes. Keyboard focus has a separate solid outline.
+- **Names and announcements (1.1.1, 4.1.2, 4.1.3)**. The logo has an empty alt beside the live name. Both links have accessible text. Search, QR and recovery fields have IDs and labels. Reviewed check, stale, copy and QR status regions. The stale announcement stays mounted through continued typing. Automated DOM checks cannot confirm spoken output in NVDA or VoiceOver.
+
+## Draft and roster stress checks
+
+On both language routes at 320, 390, 768 and 1440 px, synthetic checks covered ordinary drafts, a 13,192-character draft with emoji, 100 links and repeated and long tags, a long custom tag, changing findings and local previews. Draft length and individual tag length have no explicit cap. The active Post policy limits the number of tags. A separate 1,000-link English run took about 0.54–0.80 seconds from initiating the check through finding the last row. The review list bounds visible height but renders all actions. Profile this case again before adding pagination because keyboard access and exact text selection matter.
+
+See the [roster measurements](presence-audit.md#local-roster-review) for concurrent visitors and zoom. The follow-up source inventory found no confirmed orphan application modules, dependencies, public files or broken local documentation links. Keep translation context and plural keys, alternate profile paths and generated control options. Some are unused by the current profile but remain part of supported behavior.
+
 ## Accessibility follow-up
 
 | Priority | What happened | Local fix and verification |

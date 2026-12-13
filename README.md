@@ -63,7 +63,7 @@ Typing or switching modes after a check hides the previous findings and prompts 
 
 ## Rules profiles and privacy
 
-Rules can change. Check the latest official El PatronHUB posts before sharing. **View rules** shows the built-in list and its review date. Updates require a new build. See the [rules guide](docs/rules.md) for maintenance and distribution notes.
+Check the latest rules and guidelines before sharing. **View rules** shows the built-in list and its review date. Updates require a new build. See the [rules guide](docs/rules.md) for maintenance and distribution notes.
 
 Drafts stay in memory in the current browser tab. Reloading clears them. Your browser saves the theme preference locally. The checker works without a Facebook login, and you decide what to paste and publish. The checks cover plain text and the active profile. Attachments, Facebook share cards, link previews, and whether a tag suits the topic require human review. Group admins make the final moderation decisions.
 
@@ -75,7 +75,9 @@ An outdated link offers a way back to the draft checker. If the page fails to op
 
 On the production site, Vercel Web Analytics counts visits to the English and Filipino pages. The [page view filter](src/lib/analytics.ts) removes query strings and fragments and rejects other paths and custom events. Drafts, findings and clipboard contents stay out of analytics. The online count uses a separate service.
 
-When enabled, PostHog counts [ten actions](docs/analytics.md#events) on the production site. These include checks started by pasting or pressing **Check draft**, successful clipboard writes and manual copy prompts. Each event uses a fresh random ID. The app sends no draft text, search terms, tag values or QR content to PostHog. Local development and preview work without a project token.
+PostHog counts [ten actions](docs/analytics.md#events) on the production site. These include checks started by pasting or pressing **Check draft**, successful clipboard writes and manual copy prompts. Each event uses a fresh random ID. The app sends no draft text, search terms, tag values or QR content to PostHog. The app skips capture when Global Privacy Control or Do Not Track is enabled. Local development and preview work without a project token.
+
+On December 13, 2026, a [live test](docs/handoff.md#last-verification) across both language pages confirmed that PostHog recorded each of the ten actions once. All four dashboard insights matched the test.
 
 ## Run locally
 

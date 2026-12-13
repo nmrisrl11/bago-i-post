@@ -69,7 +69,7 @@ With owner approval, plan cleanup of Git history, historical deployments, releas
 - [x] Implement [SDK-less PostHog events](analytics.md), verify intercepted payloads and configure Vercel Production.
 - [x] Owner confirmed that Discard client IP data is enabled for the shared PostHog project.
 - [x] Create and pin Bago I-post Draft Activity. Verify all four SQL insights render.
-- [ ] Verify the [production action payloads](analytics.md#production-setup-and-verification) and dashboard receipt on both routes after deployment. Confirm typing sends no PostHog events.
+- [x] Verify [live PostHog delivery](handoff.md#last-verification) on both routes on December 13, 2026. Each of the ten actions appeared once, all four insights matched and typing alone sent no events.
 
 ## First community release
 
@@ -98,6 +98,6 @@ With owner approval, plan cleanup of Git history, historical deployments, releas
 ## Final optimization pass
 
 - [x] Measure the main bundle and verify production cache headers and the rollout asset hash.
-- [ ] After the freeze, evaluate splitting, upgrade behavior and offline launch requirements.
+- [ ] After the freeze, verify the new cache headers on deployment and evaluate upgrade behavior and offline launch requirements.
 
 See the [handoff](handoff.md) for the latest verification and the [implementation plan](implementation-plan.md) for phase criteria.
