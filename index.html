@@ -7,7 +7,7 @@
 		<script>
 			// Restore the explicit theme before the first paint.
 			try {
-				const theme = localStorage.getItem("bago-i-post-theme");
+				const theme = localStorage.getItem("{{themeKey}}");
 				if (theme === "light" || theme === "dark") {
 					document.documentElement.dataset.theme = theme;
 					document.querySelector('meta[name="color-scheme"]').content = theme;
@@ -16,11 +16,9 @@
 				// System colors are the default when storage is unavailable.
 			}
 		</script>
-		<meta
-			name="description"
-			content="Check a Facebook group draft for keyword triggers and hashtags, then copy it back when you're ready."
-		/>
-		<title>Bago I-post — Facebook Group Draft Checker</title>
+		<meta name="description" content="{{description}}" />
+		<meta name="keywords" content="{{keywords}}" />
+		<title>{{title}}</title>
 		<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
 		<link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16x16.png" />
 		<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png" />

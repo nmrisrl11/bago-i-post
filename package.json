@@ -2,7 +2,7 @@
 	"name": "bago-i-post",
 	"version": "0.1.0",
 	"private": true,
-	"description": "A browser-based draft checker for Facebook groups. Review keyword triggers, find official hashtags, and keep posts and comments readable and searchable.",
+	"description": "Check Facebook group posts and comments for flagged words and links. Choose official hashtags, tidy spacing and preview your draft before sharing.",
 	"license": "MIT",
 	"type": "module",
 	"scripts": {
