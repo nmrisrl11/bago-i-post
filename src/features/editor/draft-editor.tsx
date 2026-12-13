@@ -1,15 +1,17 @@
 import { appCopy } from "@/data/content";
 import type { RefObject } from "react";
-import { ClipboardIcon, ListChecksIcon } from "lucide-react";
+import { ListChecksIcon } from "lucide-react";
 import { HashtagPicker } from "@/features/editor/hashtag-picker";
 import { Separator } from "@/components/ui/separator";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
+import { CopyDraftButton, type ClipboardActions } from "./copy-draft-button";
 import { DraftTools } from "./draft-tools";
 import type { Mode, RulesProfile } from "@/lib/rules/profile";
 
 type EditorProps = {
+	clipboard: ClipboardActions;
 	group: string;
 	textarea: RefObject<HTMLTextAreaElement | null>;
 	draft: string;
@@ -21,12 +23,12 @@ type EditorProps = {
 	onDraftChange: (text: string, pasted: boolean) => void;
 	onApply: (text: string) => void;
 	onUndo?: () => void;
-	onCopy: () => void;
 	onCheck: () => void;
-	status: { message: string; error: boolean };
+	status: string;
 };
 
 export function DraftEditor({
+	clipboard,
 	group,
 	textarea,
 	draft,
@@ -38,7 +40,6 @@ export function DraftEditor({
 	onDraftChange,
 	onApply,
 	onUndo,
-	onCopy,
 	onCheck,
 	status,
 }: EditorProps) {
@@ -80,25 +81,7 @@ export function DraftEditor({
 								)
 							}
 						/>
-						<div className="flex flex-wrap items-center justify-between gap-1">
-							<DraftTools
-								group={group}
-								draft={draft}
-								mode={mode}
-								onApply={onApply}
-								onUndo={onUndo}
-							/>
-							<p
-								className={
-									status.error
-										? "text-sm wrap-anywhere text-destructive empty:sr-only"
-										: "text-sm wrap-anywhere text-muted-foreground empty:sr-only"
-								}
-								role="status"
-							>
-								{status.message}
-							</p>
-						</div>
+						<DraftTools group={group} draft={draft} mode={mode} onApply={onApply} onUndo={onUndo} />
 					</div>
 					{mode === "post" && (
 						<HashtagPicker
@@ -113,12 +96,17 @@ export function DraftEditor({
 					)}
 				</TabsContent>
 				<Separator />
-				<div className="grid shrink-0 grid-cols-2 gap-2 sm:flex sm:justify-end [&_button]:max-sm:px-1 [&_svg]:max-[360px]:hidden">
-					<Button variant="outline" size="lg" disabled={!canUseDraft} onClick={onCopy}>
-						<ClipboardIcon aria-hidden="true" />
-						{appCopy.copyDraft}
-					</Button>
-					<Button size="lg" disabled={!canUseDraft} onClick={onCheck}>
+				<div className="flex items-center justify-end gap-2">
+					<p role="status" className="mr-auto text-sm text-muted-foreground max-sm:sr-only">
+						{status}
+					</p>
+					<CopyDraftButton clipboard={clipboard} draft={draft} />
+					<Button
+						size="lg"
+						className="max-[360px]:px-2 max-sm:flex-1 pointer-coarse:min-h-11 max-[360px]:[&_svg]:hidden"
+						disabled={!canUseDraft}
+						onClick={onCheck}
+					>
 						<ListChecksIcon aria-hidden="true" />
 						{appCopy.checkDraft}
 					</Button>

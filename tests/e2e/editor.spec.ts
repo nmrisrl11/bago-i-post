@@ -17,7 +17,8 @@ test("checks, revises, and copies a draft with an official hashtag", async ({ co
 	await page.getByRole("button", { name: "Check draft" }).click();
 	await expect(page.getByRole("status")).toHaveText("No issues found in the published checks.");
 	await page.getByRole("button", { name: "Copy draft" }).click();
-	await expect(page.getByRole("status")).toHaveText("Draft copied.");
+	await expect(page.getByRole("button", { name: "Copied", exact: true })).toBeVisible();
+	await expect(page.getByRole("status")).toHaveText("No issues found in the published checks.");
 	expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
 		"Any tips for organizing photos? #ask",
 	);

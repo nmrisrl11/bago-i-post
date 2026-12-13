@@ -1,4 +1,5 @@
 import { app, appCopy } from "@/data/content";
+import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
 import { useRef, useState } from "react";
 import { AppHeader } from "@/components/layout/app-header";
 import { AppFooter } from "@/components/layout/app-footer";
@@ -15,14 +16,12 @@ export function App() {
 	const [mode, setMode] = useState<Mode>("post");
 	const [findings, setFindings] = useState<ReturnType<typeof checkDraft> | null>(null);
 	const [needsCheck, setNeedsCheck] = useState(false);
-	const [status, setStatus] = useState({ message: "", error: false });
+	const [status, announce] = useState("");
+	const clipboard = useCopyToClipboard();
 	const textarea = useRef<HTMLTextAreaElement>(null);
 
-	function announce(message: string, error = false) {
-		setStatus({ message, error });
-	}
-
 	function invalidateCheck() {
+		clipboard.reset();
 		setPrevious(null);
 		setNeedsCheck(needsCheck || findings !== null);
 		setFindings(null);
@@ -37,6 +36,7 @@ export function App() {
 	}
 
 	function applyEdit(text: string, undo = false) {
+		clipboard.reset();
 		setPrevious(undo ? null : draft);
 		setDraft(text);
 		setQuery("");
@@ -56,17 +56,6 @@ export function App() {
 		announce(result.length === 0 ? appCopy.cleanResult : appCopy.reviewCount(result.length));
 	}
 
-	async function copy() {
-		try {
-			await navigator.clipboard.writeText(draft);
-			announce(appCopy.draftCopied);
-		} catch {
-			textarea.current?.focus();
-			textarea.current?.select();
-			announce(appCopy.copyFailure, true);
-		}
-	}
-
 	return (
 		<div className="flex min-h-dvh flex-col">
 			<AppHeader profile={profile} mode={mode} />
@@ -75,6 +64,7 @@ export function App() {
 					<h1 className="sr-only">{app.heading}</h1>
 					<div className="grid min-w-0 overflow-clip rounded-2xl border border-border bg-card shadow-sm sm:rounded-3xl lg:grid-cols-[minmax(0,1.9fr)_minmax(19rem,1fr)]">
 						<DraftEditor
+							clipboard={clipboard}
 							group={profile.name}
 							textarea={textarea}
 							draft={draft}
@@ -87,7 +77,6 @@ export function App() {
 								setMode(next);
 								invalidateCheck();
 							}}
-							onCopy={copy}
 							onCheck={() => check(draft)}
 							onApply={applyEdit}
 							onUndo={previous === null ? undefined : () => applyEdit(previous, true)}
