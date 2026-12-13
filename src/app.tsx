@@ -13,15 +13,19 @@ export function App() {
 	const [profile, setProfile] = useState<RulesProfile>(sampleProfile);
 	const [findings, setFindings] = useState<ReturnType<typeof checkDraft> | null>(null);
 	const [needsCheck, setNeedsCheck] = useState(false);
-	const [status, setStatus] = useState("");
+	const [status, setStatus] = useState({ message: "", error: false });
 	const [tagQuery, setTagQuery] = useState("");
 	const textarea = useRef<HTMLTextAreaElement>(null);
 	const fileInput = useRef<HTMLInputElement>(null);
 
+	function announce(message: string, error = false) {
+		setStatus({ message, error });
+	}
+
 	function invalidateCheck() {
 		setNeedsCheck(needsCheck || findings !== null);
 		setFindings(null);
-		setStatus("");
+		announce("");
 	}
 
 	function updateDraft(text: string) {
@@ -33,7 +37,7 @@ export function App() {
 		const result = checkDraft(draft, mode, profile);
 		setFindings(result);
 		setNeedsCheck(false);
-		setStatus(
+		announce(
 			result.length === 0
 				? "No issues found in the published checks."
 				: `${result.length} ${result.length === 1 ? "item" : "items"} to review.`,
@@ -43,11 +47,11 @@ export function App() {
 	async function copy() {
 		try {
 			await navigator.clipboard.writeText(draft);
-			setStatus("Draft copied.");
+			announce("Draft copied.");
 		} catch {
 			textarea.current?.focus();
 			textarea.current?.select();
-			setStatus("Clipboard access was unavailable. Copy the selected draft manually.");
+			announce("Clipboard access was unavailable. Copy the selected draft manually.", true);
 		}
 	}
 
@@ -58,24 +62,25 @@ export function App() {
 		if (!file) return;
 		try {
 			if (file.size > 250_000) {
-				setStatus("Choose a rules file smaller than 250 KB.");
+				announce("Choose a rules file smaller than 250 KB.", true);
 				return;
 			}
 			const result = profileSchema.safeParse(JSON.parse(await file.text()));
 			if (!result.success) {
 				const issue = result.error.issues[0];
 				const field = issue.path.join(".");
-				setStatus(
+				announce(
 					field ? `Rules file · ${field}. ${issue.message}` : `Rules file · ${issue.message}`,
+					true,
 				);
 				return;
 			}
 			setProfile(result.data);
 			setTagQuery("");
 			invalidateCheck();
-			setStatus(`Loaded ${result.data.name}.`);
+			announce(`Loaded ${result.data.name}.`);
 		} catch {
-			setStatus("Could not read that rules file. Choose a valid JSON file.");
+			announce("Could not read that rules file. Choose a valid JSON file.", true);
 		}
 	}
 
@@ -88,13 +93,13 @@ export function App() {
 	return (
 		<>
 			<header className="border-b border-border">
-				<div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-5 sm:px-8">
-					<div className="flex items-center gap-3">
+				<div className="mx-auto grid max-w-6xl grid-cols-[1fr_auto] items-center gap-3 px-5 py-3 sm:px-8 md:grid-cols-[auto_1fr_auto]">
+					<div className="flex items-center gap-2 sm:gap-3">
 						<img src="/brand/logo.webp" width="40" height="40" alt="" />
-						<span className="text-2xl font-bold tracking-tight">Bago I-post</span>
+						<span className="text-xl font-bold tracking-tight sm:text-2xl">Bago I-post</span>
 					</div>
-					<div className="flex flex-wrap items-center gap-3">
-						<span className="text-sm text-muted-foreground">
+					<div className="col-span-2 row-start-2 flex items-center justify-between gap-3 md:col-span-1 md:row-start-auto md:justify-end">
+						<span className="text-sm wrap-anywhere text-muted-foreground">
 							Active rules ·{" "}
 							<strong className="font-semibold text-foreground">{profile.name}</strong>
 						</span>
@@ -109,14 +114,14 @@ export function App() {
 						<Button variant="outline" type="button" onClick={() => fileInput.current?.click()}>
 							<UploadIcon aria-hidden="true" /> Load rules
 						</Button>
-						<ThemeSelect />
 					</div>
+					<ThemeSelect />
 				</div>
 			</header>
 
-			<main className="mx-auto max-w-6xl px-5 pt-10 pb-8 sm:px-8 sm:pt-16">
-				<p className="mb-3 text-sm font-semibold text-primary">Check muna, then post.</p>
-				<h1 className="max-w-3xl text-4xl leading-tight font-bold tracking-tight sm:text-5xl">
+			<main className="mx-auto max-w-6xl px-5 pt-7 pb-8 sm:px-8 sm:pt-10">
+				<p className="mb-2 text-sm font-medium text-muted-foreground">Check muna, then post.</p>
+				<h1 className="max-w-3xl text-3xl leading-tight font-bold tracking-tight sm:text-4xl">
 					Check your draft before you post.
 				</h1>
 				<p className="mt-3 max-w-xl text-base text-muted-foreground">
@@ -167,7 +172,7 @@ export function App() {
 										</div>
 										<input
 											id="tag-filter"
-											className="w-full rounded-md border border-input px-3 py-2 text-base focus-visible:outline-2 focus-visible:outline-ring"
+											className="w-full rounded-md border border-input bg-editor px-3 py-2 text-base placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-ring"
 											placeholder="Find a hashtag"
 											value={tagQuery}
 											onChange={(event) => setTagQuery(event.target.value)}
@@ -224,7 +229,7 @@ export function App() {
 									</p>
 								)}
 								{checked && findings.length === 0 && (
-									<p className="flex items-center gap-2 rounded-md bg-accent p-3 text-sm text-accent-foreground">
+									<p className="flex items-center gap-2 rounded-md bg-success p-3 text-sm text-success-ink">
 										<CheckIcon className="shrink-0" size={18} aria-hidden="true" /> No issues found
 										in the published checks.
 									</p>
@@ -291,8 +296,11 @@ export function App() {
 					</TabsContent>
 				</Tabs>
 
-				<p className="mt-3 min-h-5 text-sm text-muted-foreground" role="status">
-					{status}
+				<p
+					className={`mt-3 min-h-5 text-sm ${status.error ? "text-destructive" : "text-muted-foreground"}`}
+					role="status"
+				>
+					{status.message}
 				</p>
 				<footer className="mt-5 border-t border-border pt-4 text-sm text-muted-foreground">
 					{profile === sampleProfile

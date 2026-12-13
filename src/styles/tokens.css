@@ -1,28 +1,31 @@
 :root {
 	color-scheme: light dark;
-	--background: light-dark(#f7f6f2, #15201d);
-	--foreground: light-dark(#182421, #eef4f0);
-	--card: light-dark(#ffffff, #1e2b27);
+	--background: light-dark(#fafafa, #0a0a0a);
+	--foreground: light-dark(#171717, #fafafa);
+	--card: light-dark(#ffffff, #141414);
 	--card-foreground: var(--foreground);
-	--primary: light-dark(#0f665a, #89deca);
-	--primary-foreground: light-dark(#ffffff, #15201d);
-	--muted: light-dark(#edeee8, #2a3933);
-	--muted-foreground: light-dark(#4e5b55, #b7c7bf);
+	--editor: light-dark(#ffffff, #171717);
+	--primary: var(--foreground);
+	--primary-foreground: light-dark(#ffffff, #171717);
+	--muted: light-dark(#f0f0f0, #242424);
+	--muted-foreground: light-dark(#525252, #a3a3a3);
 	--secondary: var(--muted);
 	--secondary-foreground: var(--foreground);
-	--accent: light-dark(#e4f0eb, #234439);
-	--accent-foreground: light-dark(#0b5348, #b4f0dc);
-	--border: light-dark(#d2d9d2, #42534b);
-	--input: light-dark(#7d8b82, #738a7e);
-	--ring: var(--primary);
+	--accent: light-dark(#e6f5f2, #103531);
+	--accent-foreground: light-dark(#0f766e, #5eead4);
+	--border: light-dark(#e5e5e5, #292929);
+	--input: light-dark(#929292, #696969);
+	--ring: var(--accent-foreground);
+	--success: light-dark(#ecfdf3, #102d1c);
+	--success-ink: light-dark(#166534, #86efac);
 	--destructive: light-dark(#a8271c, #ffaaa0);
-	--radius: 0.9rem;
+	--radius: 0.75rem;
 	--review: light-dark(#fff0d5, #3d3020);
 	--review-ink: light-dark(#65400c, #ffdb9c);
 	--review-border: light-dark(#ebcc92, #7a623c);
 	--selection: light-dark(#bde8dc, #a4e5d4);
-	--selection-ink: #182421;
-	--scrollbar-thumb: light-dark(#75867c, #91a89c);
+	--selection-ink: #171717;
+	--scrollbar-thumb: light-dark(#858585, #919191);
 }
 
 :root[data-theme="light"] {
@@ -39,6 +42,9 @@
 	--color-background: var(--background);
 	--color-foreground: var(--foreground);
 	--color-card: var(--card);
+	--color-editor: var(--editor);
+	--color-success: var(--success);
+	--color-success-ink: var(--success-ink);
 	--color-card-foreground: var(--card-foreground);
 	--color-primary: var(--primary);
 	--color-primary-foreground: var(--primary-foreground);

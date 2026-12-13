@@ -4,8 +4,8 @@
 	"description": "Check a Facebook group post or comment before you publish it.",
 	"start_url": "./",
 	"display": "standalone",
-	"background_color": "#F7F6F2",
-	"theme_color": "#0F665A",
+	"background_color": "#FAFAFA",
+	"theme_color": "#171717",
 	"icons": [
 		{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
 		{ "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },

@@ -2,15 +2,22 @@
 
 ## Visual foundations
 
-| Token | Value or role |
-| --- | --- |
-| Page background | Warm cream `#F7F6F2` |
-| Editor and panels | White `#FFFFFF` |
-| Main ink | Dark charcoal `#182421` |
-| Brand and primary action | Deep teal `#0F665A` |
-| Review and findings | Amber accents paired with readable text and a status label |
-| Primary type | Instrument Sans with a system sans-serif fallback |
-| Monospace type | IBM Plex Mono with a system monospace fallback |
+| Role | Light | Dark |
+| --- | --- | --- |
+| Page | #FAFAFA | #0A0A0A |
+| Panels | #FFFFFF | #141414 |
+| Draft and search fields | #FFFFFF | #171717 |
+| Main text and primary button fill | #171717 | #FAFAFA |
+| Primary button text | #FFFFFF | #171717 |
+| Secondary text | #525252 | #A3A3A3 |
+| Panel borders | #E5E5E5 | #292929 |
+| Input borders | #929292 | #696969 |
+| Focus and selected mode | #0F766E | #5EEAD4 |
+| Clean result text | #166534 | #86EFAC |
+| Review text | #65400C | #FFDB9C |
+| Error text | #A8271C | #FFAAA0 |
+
+Use neutral surfaces to keep the draft prominent. Teal identifies keyboard focus, selected text and the current mode. Pair green clean results and amber review findings with icons and explanations. Explain failed imports and copy actions in red status text.
 
 Use CSS custom properties and Tailwind v4 theme tokens for shared styling, shadcn/ui with Radix for primitives, and the main stylesheet's components layer for review accents. Verify contrast for actual text and control states before committing color combinations.
 
@@ -23,7 +30,7 @@ On fine-pointer devices, the page and draft editor use rounded scrollbar thumbs 
 | Role | Family | Weight | Size and use |
 | --- | --- | --- | --- |
 | Logo wordmark | Instrument Sans | 700 | Size for the lockup and check the spacing at header scale |
-| Display and hero | Instrument Sans | 700 | 32–48 px, responsive |
+| Display and hero | Instrument Sans | 700 | 30–36 px, responsive |
 | Section headings | Instrument Sans | 600 | 20–24 px |
 | Body and draft editor | Instrument Sans | 400 | 16 px with a line height around 1.5 |
 | Buttons, tabs, and labels | Instrument Sans | 600 | 14–16 px, sentence case |

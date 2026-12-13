@@ -7,7 +7,8 @@ test("follows the system theme and keeps the draft when switching", async ({ pag
 	const root = page.locator("html");
 	const draft = page.getByRole("textbox", { name: "Your draft" });
 	await expect(theme).toHaveValue("system");
-	await expect(root).toHaveCSS("background-color", "rgb(247, 246, 242)");
+	await expect(root).toHaveCSS("background-color", "rgb(250, 250, 250)");
+	await expect(draft).toHaveCSS("background-color", "rgb(255, 255, 255)");
 	const lightSelection = await draft.evaluate(
 		(element) => getComputedStyle(element, "::selection").backgroundColor,
 	);
@@ -15,19 +16,20 @@ test("follows the system theme and keeps the draft when switching", async ({ pag
 
 	await draft.fill("Any tips for organizing photos?");
 	await page.emulateMedia({ colorScheme: "dark" });
-	await expect(root).toHaveCSS("background-color", "rgb(21, 32, 29)");
+	await expect(root).toHaveCSS("background-color", "rgb(10, 10, 10)");
+	await expect(draft).toHaveCSS("background-color", "rgb(23, 23, 23)");
 	const darkSelection = await draft.evaluate(
 		(element) => getComputedStyle(element, "::selection").backgroundColor,
 	);
 	expect(darkSelection).toBe("rgb(164, 229, 212)");
 
 	await theme.selectOption("light");
-	await expect(root).toHaveCSS("background-color", "rgb(247, 246, 242)");
+	await expect(root).toHaveCSS("background-color", "rgb(250, 250, 250)");
 	await theme.selectOption("dark");
 	await page.emulateMedia({ colorScheme: "light" });
-	await expect(root).toHaveCSS("background-color", "rgb(21, 32, 29)");
+	await expect(root).toHaveCSS("background-color", "rgb(10, 10, 10)");
 	await theme.selectOption("system");
-	await expect(root).toHaveCSS("background-color", "rgb(247, 246, 242)");
+	await expect(root).toHaveCSS("background-color", "rgb(250, 250, 250)");
 	await expect(draft).toHaveValue("Any tips for organizing photos?");
 });
 
@@ -48,13 +50,13 @@ test("styles page and draft scrollbars for fine pointers", async ({ page, isMobi
 		return;
 	}
 
-	expect(scrollbar).toEqual({ width: "12px", color: "rgb(117, 134, 124)", radius: "9999px" });
+	expect(scrollbar).toEqual({ width: "12px", color: "rgb(133, 133, 133)", radius: "9999px" });
 	await page.emulateMedia({ colorScheme: "dark" });
 	expect(
 		await draft.evaluate(
 			(element) => getComputedStyle(element, "::-webkit-scrollbar-thumb").backgroundColor,
 		),
-	).toBe("rgb(145, 168, 156)");
+	).toBe("rgb(145, 145, 145)");
 	await page.emulateMedia({ forcedColors: "active" });
 	await expect(root).toHaveCSS("scrollbar-gutter", "auto");
 });
@@ -67,7 +69,7 @@ test("applies a saved theme before the editor JavaScript runs", async ({ page })
 	await page.route("**/assets/*.js", (route) => route.abort());
 	await page.reload();
 	await expect(page.locator("#root")).toBeEmpty();
-	await expect(page.locator("html")).toHaveCSS("background-color", "rgb(21, 32, 29)");
+	await expect(page.locator("html")).toHaveCSS("background-color", "rgb(10, 10, 10)");
 
 	await page.unroute("**/assets/*.js");
 	await page.reload();

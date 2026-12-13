@@ -3,7 +3,7 @@ export function ThemeSelect() {
 
 	return (
 		<label className="flex items-center gap-2 text-sm text-muted-foreground">
-			Theme
+			<span className="max-sm:sr-only">Theme</span>
 			<select
 				className="min-h-9 rounded-lg border border-input bg-card px-2 text-base font-semibold text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:text-sm"
 				defaultValue={root.dataset.theme ?? "system"}
