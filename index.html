@@ -2,7 +2,7 @@
 <html lang="{{language}}">
 	<head>
 		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 		<meta name="color-scheme" content="light dark" />
 		<script>
 			window.addEventListener(
@@ -18,6 +18,11 @@
 					else showError();
 				},
 				true,
+			);
+			document.documentElement.toggleAttribute(
+				"data-ios-standalone",
+				navigator.standalone === true ||
+					("standalone" in navigator && matchMedia("(display-mode: standalone)").matches),
 			);
 			// Restore the explicit theme before the first paint.
 			try {

@@ -74,7 +74,7 @@ function Editor({
 	}
 
 	return (
-		<div className="flex min-h-dvh flex-col">
+		<div className="app-shell flex min-h-dvh flex-col">
 			<AppHeader profile={profile} mode={mode} />
 			<main className="workspace mx-[min(0.5rem,2.5vw)] flex flex-1 flex-col justify-center rounded-[1.75rem] border border-border p-[min(0.75rem,3.75vw)] sm:mx-3 sm:p-8">
 				<div className="@container/editor mx-auto w-full max-w-6xl">

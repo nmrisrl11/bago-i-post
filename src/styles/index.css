@@ -19,12 +19,30 @@
 }
 
 @layer base {
+	:root {
+		--safe-top: env(safe-area-inset-top, 0px);
+		--safe-bottom: env(safe-area-inset-bottom, 0px);
+		--safe-side: max(env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+		--safe-height: calc(100dvh - var(--safe-top) - var(--safe-bottom));
+	}
+
+	@media (orientation: portrait) {
+		:root[data-ios-standalone] {
+			/* The iOS Home Screen status bar blurs content below the reported inset. */
+			--safe-top: calc(env(safe-area-inset-top, 0px) + 1.75rem);
+		}
+	}
+
 	body {
 		@apply bg-background font-sans text-foreground antialiased;
 	}
 }
 
 @layer components {
+	.app-shell {
+		padding: var(--safe-top) var(--safe-side) var(--safe-bottom);
+	}
+
 	.workspace {
 		background-color: color-mix(in srgb, var(--background), var(--foreground) 3%);
 		background-image: radial-gradient(

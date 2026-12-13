@@ -59,6 +59,8 @@ Set aria-hidden on decorative icons beside a visible label such as **Copy draft*
 
 ## Layout and interaction
 
+Keep the editor and dialogs within the viewport safe area. In portrait on iOS Home Screen launches, reserve another 1.75rem above the header and dialogs because the status bar blur extends below the reported inset. Browser tabs and landscape layouts use the device insets alone.
+
 Align the header and footer to the desktop editor width. Order header controls as View rules, QR code, Language and Theme opposite the brand. Use compact icons with accessible labels on narrow screens. Show both language names in their own language and keep the current selection visible in the menu. Use a 28 px logo below 359 px. Use a 28 px workspace radius and a 16 px inner panel radius with 12 px padding on narrow screens. Increase the panel radius to 24 px on larger screens. Frame the main workspace with a rounded inset and subtle dot pattern. Keep the draft and review on a single surface with a divider. Group About, How it works and Privacy in the footer. Center them above the slogan on phones. Link to the GitHub repository from About and disclose production page counts in Privacy.
 
 - Put the rules label, mode, draft field, check, and copy in a predictable order. Use a single-column layout on narrow screens. Align the results beside the textarea only when both columns remain comfortable.
