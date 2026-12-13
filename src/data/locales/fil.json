@@ -51,8 +51,8 @@
 			"description": "Naka-save sa browser na ito ang tema mo. Ang wika ay nakabatay sa address ng pahina."
 		},
 		{
-			"title": "Mga pagbisita",
-			"description": "Binibilang ng Vercel Web Analytics ang mga pagbisita sa mga pahina sa English at Filipino. Hindi namin ipinapadala ang draft, resulta o laman ng clipboard."
+			"title": "Mga pagbisita at pagkilos",
+			"description": "Binibilang ng Vercel Web Analytics ang mga pagbisita. Binibilang ng PostHog ang mga pagkilos gaya ng pag-check at pagkopya ayon sa wika at uri ng draft. Hindi namin ipinapadala ang draft, resulta o laman ng clipboard."
 		}
 	],
 	"steps": [

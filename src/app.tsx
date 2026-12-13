@@ -7,6 +7,7 @@ import { AppFooter } from "@/components/layout/app-footer";
 import { ReviewPanel } from "@/features/editor/review-panel";
 import { DraftEditor } from "@/features/editor/draft-editor";
 import { checkDraft } from "./lib/rules/check-draft";
+import { trackAction } from "./lib/analytics";
 import { ephProfile as profile } from "./lib/rules/eph";
 import type { Mode } from "./lib/rules/profile";
 import { EditorBoundary } from "./components/layout/editor-boundary";
@@ -48,7 +49,9 @@ function Editor({
 		: review === "cleared"
 			? t("draftCleared")
 			: "";
-	const clipboard = useCopyToClipboard();
+	const clipboard = useCopyToClipboard((state) =>
+		trackAction(state === "copied" ? "draft_copied" : "manual_copy_offered", mode),
+	);
 	const textarea = useRef<HTMLTextAreaElement>(null);
 
 	function invalidateCheck() {
@@ -61,7 +64,10 @@ function Editor({
 		setDraft(text);
 		invalidateCheck();
 		if (!text.trim()) setReview("idle");
-		else if (pasted) setReview("checked");
+		else if (pasted) {
+			setReview("checked");
+			trackAction("paste_check_requested", mode);
+		}
 	}
 
 	function applyEdit(text: string, undo = false) {
@@ -94,7 +100,10 @@ function Editor({
 								setMode(next);
 								invalidateCheck();
 							}}
-							onCheck={() => setReview("checked")}
+							onCheck={() => {
+								setReview("checked");
+								trackAction("draft_check_requested", mode);
+							}}
 							onApply={applyEdit}
 							onUndo={previous === null ? undefined : () => applyEdit(previous, true)}
 							status={status}

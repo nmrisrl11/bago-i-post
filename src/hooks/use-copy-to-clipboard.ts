@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 type CopyState = "idle" | "pending" | "copied" | "blocked";
 
-export function useCopyToClipboard() {
+export function useCopyToClipboard(onResult: (state: "copied" | "blocked") => void) {
 	const [state, setState] = useState<CopyState>("idle");
 	const request = useRef(0);
 	const timer = useRef<number | undefined>(undefined);
@@ -21,11 +21,15 @@ export function useCopyToClipboard() {
 		try {
 			await navigator.clipboard.writeText(text);
 		} catch {
-			if (id === request.current) setState("blocked");
+			if (id === request.current) {
+				setState("blocked");
+				onResult("blocked");
+			}
 			return;
 		}
 		if (id !== request.current) return;
 		setState("copied");
+		onResult("copied");
 		timer.current = window.setTimeout(() => setState("idle"), 2200);
 	}
 

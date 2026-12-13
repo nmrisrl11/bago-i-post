@@ -1,4 +1,5 @@
 import { PostTemplates } from "./post-templates";
+import { trackAction } from "@/lib/analytics";
 import { DraftCount } from "./draft-count";
 import { useTranslation } from "react-i18next";
 
@@ -99,7 +100,13 @@ export function DraftEditor({
 							<div className="flex flex-wrap items-center justify-end gap-1 py-2 pl-2">
 								{mode === "post" && (
 									<div className="mr-auto">
-										<PostTemplates draft={draft} onApply={onApply} />
+										<PostTemplates
+											draft={draft}
+											onApply={(text) => {
+												onApply(text);
+												trackAction("template_inserted", mode);
+											}}
+										/>
 									</div>
 								)}
 								<DraftCount draft={draft} />
@@ -114,6 +121,7 @@ export function DraftEditor({
 							hashtags={hashtags}
 							draft={draft}
 							onInsert={(tag) => {
+								trackAction("hashtag_inserted", mode);
 								onApply(draft + (draft && !/\s$/u.test(draft) ? " " : "") + tag);
 							}}
 						/>

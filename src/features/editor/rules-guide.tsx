@@ -1,3 +1,4 @@
+import { trackAction } from "@/lib/analytics";
 import { useTranslation } from "react-i18next";
 import { OfficialPosts } from "./official-posts";
 import { hashtagStyles } from "./hashtag-styles";
@@ -98,7 +99,11 @@ export function RulesGuide({ profile, mode }: { profile: RulesProfile; mode: Mod
 	const tags = profile.hashtags.official.map((text) => ({ text }));
 	const post = mode === "post";
 	return (
-		<Dialog>
+		<Dialog
+			onOpenChange={(open) => {
+				if (open) trackAction("rules_opened", mode);
+			}}
+		>
 			<DialogTrigger asChild>
 				<Button
 					variant="outline"

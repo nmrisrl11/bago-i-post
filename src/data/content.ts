@@ -18,6 +18,7 @@ export type Language = keyof typeof locales;
 export const languages = { en: "English", fil: "Filipino" } satisfies Record<Language, string>;
 
 export const app = {
+	slug: "bago-i-post",
 	name,
 	...pageMeta("en"),
 	slogan,

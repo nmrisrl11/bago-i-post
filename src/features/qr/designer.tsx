@@ -1,3 +1,4 @@
+import { trackAction } from "@/lib/analytics";
 import { LogoField } from "./logo-field";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -265,7 +266,11 @@ export default function Designer() {
 					className="min-h-11 gap-2 max-sm:flex-1 max-sm:px-1 max-sm:text-xs"
 				>
 					{result?.url ? (
-						<a href={result.url} download="bago-i-post-qr.png">
+						<a
+							href={result.url}
+							download="bago-i-post-qr.png"
+							onClick={() => trackAction("qr_download_requested")}
+						>
 							<DownloadIcon aria-hidden="true" />
 							{t("qr.download")}
 						</a>

@@ -51,8 +51,8 @@
 			"description": "Your theme is saved in this browser. The page address sets the language."
 		},
 		{
-			"title": "Page visits",
-			"description": "Vercel Web Analytics counts visits to the English and Filipino pages. We don’t send drafts, findings or clipboard contents."
+			"title": "Visits and actions",
+			"description": "Vercel Web Analytics counts visits. PostHog counts actions like checks and copies by language and draft type. We don’t send drafts, findings or clipboard contents."
 		}
 	],
 	"steps": [

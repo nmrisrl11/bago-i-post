@@ -16,6 +16,7 @@ import {
 } from "@/components/ui/dialog";
 import { planNormalization } from "@/lib/rules/check-draft";
 import type { Mode } from "@/lib/rules/profile";
+import { trackAction } from "@/lib/analytics";
 
 type Props = {
 	group: string;
@@ -106,7 +107,14 @@ function NormalizeContent({ draft, mode, onApply }: Pick<Props, "draft" | "mode"
 				</DialogClose>
 				{changed && (
 					<DialogClose asChild>
-						<Button onClick={() => onApply(cleaned)}>{t("applyChanges")}</Button>
+						<Button
+							onClick={() => {
+								onApply(cleaned);
+								trackAction("normalization_applied", mode);
+							}}
+						>
+							{t("applyChanges")}
+						</Button>
 					</DialogClose>
 				)}
 			</DialogFooter>
@@ -117,7 +125,11 @@ export function DraftTools({ draft, mode, group, onApply, onUndo }: Props) {
 	const { t } = useTranslation();
 	return (
 		<div className="flex flex-wrap items-center gap-1 text-muted-foreground [&_button]:max-sm:px-1 pointer-coarse:[&_button]:min-h-11 [&_svg]:max-[400px]:hidden">
-			<Dialog>
+			<Dialog
+				onOpenChange={(open) => {
+					if (open) trackAction("preview_opened", mode);
+				}}
+			>
 				<DialogTrigger asChild>
 					<Button variant="ghost" size="sm" disabled={!draft.trim()}>
 						<EyeIcon aria-hidden="true" />
