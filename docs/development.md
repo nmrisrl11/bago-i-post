@@ -1,0 +1,62 @@
+# Bago I-post — Development and verification
+
+## Local workflow
+
+Use Node.js 24 or newer and run npm ci to install the project's pinned dependencies. On PowerShell, use `npm.cmd` if the `npm.ps1` shim is blocked.
+
+| Command | Purpose |
+| --- | --- |
+| `npm install` / `npm ci` | Create or use the lockfile as appropriate |
+| `npm run dev` | Local editing and browser preview |
+| `npm run lint` / `npm run format:check` | Source and formatting checks |
+| `npm run typecheck` | TypeScript verification |
+| `npm run test` | Vitest unit tests |
+| `npm run build` | Vite production build |
+| `npm run test:e2e` | Playwright workflow tests against the configured build preview |
+
+Use `npm run lint:all` to run both Oxlint and tailwind-lint. Oxfmt handles formatting. Install the headless Chromium build with `npx playwright install chromium --only-shell` before the browser suite. Use `npm run ui -- add <component>` to install additional shadcn components only as needed. The lockfile records the exact dependency graph.
+
+The npm overrides keep tailwind-lint's language service on patched PostCSS and selector parser versions. Recheck the lint command and advisory report when updating tailwind-lint. The browser checker uses no CSS parsing of member drafts.
+
+## Editor and formatting
+
+VS Code recommends the Oxc and Tailwind CSS extensions. Oxc formats on save using the checked-in config. Tailwind IntelliSense, shadcn, Oxfmt class sorting, and tailwind-lint use the same entry at src/styles/index.css.
+
+Run npm run format to apply formatting and npm run format:check to verify it. Oxlint treats correctness findings as errors and checks React hooks and TypeScript. Use npm run lint:fix for eligible Oxlint fixes and npm run lint:tailwind:fix for Tailwind class fixes.
+
+Keep build output, test reports, and local editor files out of Git. The Oxc configs also exclude generated files and reports. Oxfmt leaves project documentation, the lockfile, and bundled license text in their existing formats.
+
+## Agent skills
+
+Codex discovers the project skill set in .agents/skills. The Skills CLI records upstream commits and content hashes in skills-lock.json.
+
+| Skill | When to use it |
+| --- | --- |
+| [load-project-context](../.agents/skills/load-project-context/SKILL.md) | Start or resume work from the maintained docs and source. |
+| [frontend-design](../.agents/skills/frontend-design/SKILL.md) | Design a new screen or refine a layout within the approved brand. |
+| [shadcn](../.agents/skills/shadcn/SKILL.md) | Add, compose, or troubleshoot the Radix-based UI primitives. |
+| [vercel-react-best-practices](../.agents/skills/vercel-react-best-practices/SKILL.md) | Review React rendering, client performance, and bundle behavior. |
+| [frontend-a11y](../.agents/skills/frontend-a11y/SKILL.md) | Review textarea labeling, keyboard navigation, focus, and finding announcements. |
+| [emil-design-eng](../.agents/skills/emil-design-eng/SKILL.md) | Polish editor controls, feedback, and interactions. |
+| [mobile-native](../.agents/skills/mobile-native/SKILL.md) | Review mobile viewport, input, scroll, and touch behavior. |
+| [break-ui](../.agents/skills/break-ui/SKILL.md) | Exercise UI edge cases with synthetic long drafts, long tags, emoji, and empty states. |
+| [fix-layout-shift](../.agents/skills/fix-layout-shift/SKILL.md) | Diagnose movement when fonts load or findings appear. |
+| [sync-and-push](../.agents/skills/sync-and-push/SKILL.md) | Sync documentation and verify changes before preparing an authorized commit and push. |
+
+From the repository root, list, restore, or update the project skill set.
+
+~~~sh
+npx skills@latest list --agent codex
+npx skills@latest install --frozen-lockfile --agent codex
+npx skills@latest update --project
+~~~
+
+Review updated skill files and the lockfile together. App dependencies are managed separately by npm.
+
+## Verification
+
+- Unit-test keyword boundaries and phrases, punctuation, Unicode and offsets, hashtag counting and case, links in both modes, profile validation, and stable results.
+- Cover invalid-import recovery, check-to-edit staleness, hashtag insertion, and copy in browser tests. Test clipboard failure without losing the current draft.
+- Manually verify typing, pasting, and zoom on mobile, plus keyboard focus and selection on desktop. Confirm the active profile and caveats are clear to a first-time member.
+- Before a live release, inspect the production assets and network activity using synthetic drafts. Verify the public bundle contains only approved profiles, metadata is correct, and a refresh behaves as described.
+- The owner controls the deploy and Facebook announcement. Use the actual deployment URL in canonical and social metadata once it is chosen.

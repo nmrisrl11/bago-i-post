@@ -1,0 +1,42 @@
+# Bago I-post — Design system
+
+## Visual foundations
+
+| Token | Value or role |
+| --- | --- |
+| Page background | Warm cream `#F7F6F2` |
+| Editor and panels | White `#FFFFFF` |
+| Main ink | Dark charcoal `#182421` |
+| Brand and primary action | Deep teal `#0F665A` |
+| Review and findings | Amber accents paired with readable text and a status label |
+| Primary type | Instrument Sans with a system sans-serif fallback |
+| Monospace type | IBM Plex Mono with a system monospace fallback |
+
+Use CSS custom properties and Tailwind v4 theme tokens for shared styling, shadcn/ui with Radix for primitives, and CSS Modules for bespoke styles. Verify contrast for actual text and control states before committing color combinations.
+
+## Typography
+
+| Role | Family | Weight | Size and use |
+| --- | --- | --- | --- |
+| Logo wordmark | Instrument Sans | 700 | Size for the lockup and check the spacing at header scale |
+| Display and hero | Instrument Sans | 700 | 32–48 px, responsive |
+| Section headings | Instrument Sans | 600 | 20–24 px |
+| Body and draft editor | Instrument Sans | 400 | 16 px with a line height around 1.5 |
+| Buttons, tabs, and labels | Instrument Sans | 600 | 14–16 px, sentence case |
+| Exact text matches and technical values | IBM Plex Mono | 400 | 13–14 px for short snippets and profile revisions |
+
+Use Instrument Sans with tabular numerals for the hashtag counter. Keep editable drafts and full finding explanations in Instrument Sans. Use system fallbacks while fonts load.
+
+For the web build, self-host the Instrument Sans variable WOFF2 in normal style and the IBM Plex Mono regular WOFF2. Include their license notices and use font-display: swap. Check the wordmark, editor, and status labels on mobile and at browser zoom.
+
+## Layout and interaction
+
+- Put the rules label, mode, draft field, check, and copy in a predictable order. Use a single-column layout on narrow screens. Align the results beside the textarea only when both columns remain comfortable.
+- Give the textarea a visible label and preserve native keyboard selection and undo. Use text and a short snippet in each finding. A jump control focuses the textarea and selects the precise occurrence.
+- Keep the hashtag picker searchable and operable with keyboard and touch. Display count and cap together in Post mode and use the current profile's label.
+- Provide visible focus, readable text at zoom, and sufficient touch target spacing. Color pairs with words or icons for status. Announce a completed check or copy through a polite live region, and avoid announcements on every keystroke.
+- Use a brief, restrained transition for state changes and honor reduced-motion preferences. Keep action labels visible where an icon would be ambiguous.
+
+## States to design
+
+Sketch the empty editor, checked draft, findings, stale result, missing profile, import failure, and clipboard failure. Check the mobile layout with the keyboard open and the editor populated with several paragraphs. Use synthetic text in Figma and shared screenshots.
