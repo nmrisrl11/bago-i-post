@@ -2,7 +2,7 @@
 	"meta": {
 		"title": "Suriin ang Post at Komento sa Facebook",
 		"heading": "Suriin ang post o komento sa isang grupo sa Facebook.",
-		"description": "Suriin ang mga salita at link sa post o komento mo sa Facebook. Pumili ng opisyal na hashtag, ayusin ang espasyo at silipin ang draft bago magbahagi.",
+		"description": "Suriin ang mga salita at link sa post o komento mo sa Facebook. Pumili ng opisyal na hashtag at silipin ang draft.",
 		"keywords": [
 			"pagsusuri ng post sa Facebook",
 			"komento sa Facebook",
@@ -49,6 +49,10 @@
 		{
 			"title": "Naaalala ang tema mo",
 			"description": "Naka-save sa browser na ito ang tema mo. Ang wika ay nakabatay sa address ng pahina."
+		},
+		{
+			"title": "Mga pagbisita",
+			"description": "Binibilang ng Vercel Web Analytics ang mga pagbisita sa mga pahina sa English at Filipino. Hindi namin ipinapadala ang draft, resulta o laman ng clipboard."
 		}
 	],
 	"steps": [
@@ -241,5 +245,19 @@
 		"hint": "Pansamantala ang mga pangalan. Pribado ang draft mo.",
 		"title": "Bilang ng online",
 		"description": "Iisa ang pansamantala mong pangalan sa mga tab ng browser na ito. Ginagamit ang IP address at session code para limitahan ang mga koneksyon. Pangalan at avatar mo lang ang nakikita ng iba."
+	},
+	"repository": "GitHub (kailangan ng access)",
+	"errors": {
+		"missing": "Hindi namin makita ang pahina",
+		"detail": "Baka kulang o luma na ang link.",
+		"home": "Suriin ang draft",
+		"load": "Hindi bumukas ang pahina",
+		"hint": "Tingnan kung may internet ka, saka subukan ulit.",
+		"failed": "Hindi mabuksan ang pahina",
+		"resume": "Maghintay sandali, saka subukan ulit.",
+		"saved": "Nandito pa ang draft mo",
+		"recover": "Subukan ulit para ituloy ang pagsusulat, o kopyahin ang draft mo sa ibaba.",
+		"retry": "Subukan ulit",
+		"draft": "Draft mo"
 	}
 }

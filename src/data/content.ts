@@ -1,22 +1,35 @@
 import en from "./locales/en.json" with { type: "json" };
 import fil from "./locales/fil.json" with { type: "json" };
+
 const name = "Bago I-post";
+const slogan = "Check first. Post with confidence.";
+
 export const locales = { en, fil } satisfies Record<string, typeof en>;
+
 export const paths = { en: "/", fil: "/fil/" } satisfies Record<Language, string>;
+
 export function pageMeta(language: Language) {
 	const meta = locales[language].meta;
 	return { ...meta, title: name + " — " + meta.title };
 }
+
 export type Language = keyof typeof locales;
+
 export const languages = { en: "English", fil: "Filipino" } satisfies Record<Language, string>;
-const slogan = "Malinaw. Madaling hanapin.";
+
 export const app = {
 	name,
 	...pageMeta("en"),
 	slogan,
 	origin: "https://bago-i-post.vercel.app/",
-	socialImage: "/brand/social-preview.jpg",
-	socialAlt: name + " — " + slogan,
+	repository: "https://github.com/nmrisrl11/bago-i-post",
+	googleVerification: "wiH5cVCaWj7CVP8HtnVAvwJdvIz6EP0dWlZj1M1GQBY",
+	socialImage: "/brand/og-image.jpg",
+	socialAlt:
+		name +
+		" — " +
+		slogan +
+		" Check your Facebook group draft for flagged words, links and hashtags.",
 	logo: "/brand/logo.webp?v=2",
 	favicon: { light: "/favicon.svg?v=2", dark: "/favicon-dark.svg" },
 	themeKey: "bago-i-post-theme",

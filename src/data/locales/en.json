@@ -2,7 +2,7 @@
 	"meta": {
 		"title": "Facebook Post and Comment Checker",
 		"heading": "Check a Facebook group post or comment.",
-		"description": "Check Facebook group posts and comments for flagged words and links. Choose official hashtags, tidy spacing and preview your draft before sharing.",
+		"description": "Check Facebook group posts and comments for flagged words and links. Find official hashtags and preview your draft.",
 		"keywords": [
 			"Facebook group post checker",
 			"Facebook comment checker",
@@ -49,6 +49,10 @@
 		{
 			"title": "Your theme is remembered",
 			"description": "Your theme is saved in this browser. The page address sets the language."
+		},
+		{
+			"title": "Page visits",
+			"description": "Vercel Web Analytics counts visits to the English and Filipino pages. We don’t send drafts, findings or clipboard contents."
 		}
 	],
 	"steps": [
@@ -241,5 +245,19 @@
 		"hint": "Names are temporary. Your draft stays private.",
 		"title": "Online count",
 		"description": "Tabs in this browser share a temporary name. The online count service limits connections by IP address and session code. Other visitors see only your temporary name and avatar."
+	},
+	"repository": "GitHub (access required)",
+	"errors": {
+		"missing": "We can’t find that page",
+		"detail": "The link may be incomplete or out of date.",
+		"home": "Check a draft",
+		"load": "This page didn’t open",
+		"hint": "Check your internet connection and try again.",
+		"failed": "We couldn’t open the page",
+		"resume": "Wait a moment, then try again.",
+		"saved": "Your draft is still here",
+		"recover": "Try again to keep writing, or copy your draft below.",
+		"retry": "Try again",
+		"draft": "Your draft"
 	}
 }

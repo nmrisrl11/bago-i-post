@@ -6,6 +6,7 @@ export function pageHead(language: Language) {
 	const image = new URL(app.socialImage, app.origin).href;
 	const tags: Record<string, string> = {
 		description,
+		"google-site-verification": app.googleVerification,
 		keywords: keywords.join(", "),
 		"og:title": title,
 		"og:description": description,

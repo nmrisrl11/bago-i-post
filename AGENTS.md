@@ -2,7 +2,7 @@
 
 Bago I-post is a browser-based draft checker for Facebook groups. The project folder is `bago-i-post`. The first rules profile is for El PatronHUB (EPH). The display name and interface work independently of the active group.
 
-**Tagline** · Malinaw. Madaling hanapin.
+**Tagline** · Check first. Post with confidence.
 
 ## Start here
 

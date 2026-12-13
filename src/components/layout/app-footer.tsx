@@ -3,6 +3,8 @@ import { useTranslation } from "react-i18next";
 import type { ReactNode } from "react";
 import { MessageCheck } from "@/components/brand/message-check";
 import {
+	ExternalLinkIcon,
+	ChartNoAxesColumnIcon,
 	InfoIcon,
 	UsersIcon,
 	BookOpenIcon,
@@ -28,6 +30,7 @@ import {
 
 function FooterDialog({
 	title,
+	children,
 	heading = title,
 	icons,
 	description,
@@ -35,6 +38,7 @@ function FooterDialog({
 	items,
 }: {
 	title: string;
+	children?: ReactNode;
 	heading?: ReactNode;
 	icons?: LucideIcon[];
 	description: string;
@@ -73,6 +77,7 @@ function FooterDialog({
 						);
 					})}
 				</ol>
+				{children}
 			</DialogContent>
 		</Dialog>
 	);
@@ -101,7 +106,15 @@ export function AppFooter({ group }: { group: string }) {
 					}
 					icon={InfoIcon}
 					icons={[BookOpenIcon, SearchIcon, CheckIcon]}
-				/>
+				>
+					<Button asChild variant="outline" className="h-auto min-h-11 whitespace-normal">
+						<a href={app.repository} target="_blank" rel="noopener noreferrer">
+							{t("repository")}
+							<span className="sr-only">{t("newTab")}</span>
+							<ExternalLinkIcon aria-hidden="true" />
+						</a>
+					</Button>
+				</FooterDialog>
 				<FooterDialog
 					title={help.title}
 					description={help.description}
@@ -117,7 +130,7 @@ export function AppFooter({ group }: { group: string }) {
 							? [...privacy, { title: t("presence.title"), description: t("presence.description") }]
 							: privacy
 					}
-					icons={[FileTextIcon, ClipboardIcon, MonitorIcon, UsersIcon]}
+					icons={[FileTextIcon, ClipboardIcon, MonitorIcon, ChartNoAxesColumnIcon, UsersIcon]}
 				/>
 			</div>
 		</footer>

@@ -6,14 +6,14 @@
 | --- | --- |
 | Display name | **Bago I-post** |
 | Project folder and package slug | `bago-i-post` |
-| Slogan | **Malinaw. Madaling hanapin.** |
+| Slogan | **Check first. Post with confidence.** |
 | Homepage heading | **Check a Facebook group post or comment.** |
 | Page title | **Bago I-post — Facebook Post and Comment Checker** |
-| Short description | Check Facebook group posts and comments for flagged words and links. Choose official hashtags, tidy spacing and preview your draft before sharing. |
+| Short description | Check Facebook group posts and comments for flagged words and links. Find official hashtags and preview your draft. |
 | Profile label | Identify the group in Review and the rules dialog. Keep the header independent of the profile. |
 | Companion notice | This companion tool checks drafts against the active group's published guidelines. Group admins make the final moderation decisions. |
 
-The Filipino slogan emphasizes clarity and making useful discussions easy to find. The group name belongs in Review, the rules dialog and post previews. Keep the app name usable when the group is renamed or another profile is added.
+The slogan invites a quick review before sharing without promising admin approval. The group name belongs in Review, the rules dialog and post previews. Keep the app name usable when the group is renamed or another profile is added.
 
 ## Voice
 
@@ -26,9 +26,9 @@ Use concise, conversational English for rules and actions. The brand can use lig
 | Missing tag | Add an official hashtag that fits your post. |
 | Cap | This post has four hashtags. The limit is three. |
 | Keyword | Select a term to find and rephrase it in your draft. |
-| Link | Links are not allowed. |
+| Link | Links are not allowed. Use this for the app’s prohibited link setting. |
 | Clean | No issues found in the published checks. |
-| Stale | Draft changed. Check it again. |
+| Stale | Check again after changing your draft or mode. |
 | Copied | Copied on the button, Draft copied. in the live announcement |
 | Copy unavailable | Copy manually |
 
@@ -58,7 +58,7 @@ Use the black tile in both themes. Pair it with **Bago I-post** in Instrument Sa
 | [Apple touch](../public/apple-touch-icon.png) | 180 × 180 opaque PNG with square edges for system rounding |
 | [192 px](../public/icons/icon-192.png) · [512 px](../public/icons/icon-512.png) | Rounded PNG launcher tiles with transparent corners |
 | [Maskable](../public/icons/icon-maskable-512.png) | 512 × 512 full-bleed PNG with the symbol inset for circular and shaped masks |
-| [Social preview](../public/brand/social-preview.jpg) | 1200 × 630 JPEG with the tagline and product purpose |
+| [Social preview](../public/brand/og-image.jpg) | 1200 × 630 JPEG with the slogan, review checklist and Check draft action |
 
 The [generated web manifest definition](../src/data/content.ts) declares the launcher icons. Keep the square maskable version separate from the rounded artwork. Use the [design system](design-system.md) for interface colors and the [theme tokens](../src/styles/tokens.css) for implementation.
 
@@ -72,4 +72,4 @@ The document head switches the SVG favicon for Light, Dark and System. The ICO f
 
 ## Discovery copy
 
-Natural phrases for page and sharing copy include Facebook group post checker, Facebook comment checker, Facebook group rules checker, official hashtags, Facebook post preview, Taglish draft checker. Mention EPH only where the profile is relevant. Both language pages use their own canonical URL and share the absolute JPEG URL at https://bago-i-post.vercel.app/brand/social-preview.jpg. Keep the product name and slogan unchanged across languages.
+Natural phrases for page and sharing copy include Facebook group post checker, Facebook comment checker, Facebook group rules checker, official hashtags, Facebook post preview, Taglish draft checker. Mention EPH only where the profile is relevant. Both language pages use their own canonical URL and share the absolute JPEG URL at https://bago-i-post.vercel.app/brand/og-image.jpg. Keep the product name and slogan unchanged across languages.
