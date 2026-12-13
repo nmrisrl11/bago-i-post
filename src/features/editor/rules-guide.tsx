@@ -103,10 +103,10 @@ export function RulesGuide({ profile, mode }: { profile: RulesProfile; mode: Mod
 				<Button
 					variant="outline"
 					title={t("viewRules")}
-					className="min-h-9 max-[480px]:w-11 max-[480px]:px-0 pointer-coarse:min-h-11"
+					className="min-h-9 max-md:w-11 max-md:px-0 pointer-coarse:min-h-11"
 				>
 					<BookOpenIcon aria-hidden="true" />
-					<span className="max-[480px]:sr-only">{t("viewRules")}</span>
+					<span className="max-md:sr-only">{t("viewRules")}</span>
 				</Button>
 			</DialogTrigger>
 			<DialogContent className="grid-cols-[minmax(0,1fr)] gap-3 p-4 sm:max-w-xl sm:gap-4 sm:p-6">

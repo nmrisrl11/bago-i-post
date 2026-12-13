@@ -7,6 +7,7 @@ The [MIT License](LICENSE) covers Bago I-post's original software and associated
 | Material                                 | License and notice                                               |
 | ---------------------------------------- | ---------------------------------------------------------------- |
 | Source components adapted from shadcn/ui | [MIT](public/licenses/shadcn-ui.txt)                             |
+| jsQR 1.4.0 (inline QR verification worker) | [Apache License 2.0](public/licenses/jsqr.txt) |
 | Instrument Sans                          | [SIL Open Font License 1.1](public/licenses/instrument-sans.txt) |
 | IBM Plex Mono                            | [SIL Open Font License 1.1](public/licenses/ibm-plex-mono.txt)   |
 
