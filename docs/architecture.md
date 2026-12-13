@@ -21,7 +21,7 @@ src/
   features/presence/  Optional online count, roster and avatars
   features/qr/  Standalone QR designer, image rendering and local verification
   hooks/        Reusable browser interactions including useCopyToClipboard
-  lib/analytics.ts   Canonical page view filter
+  lib/analytics.ts   Canonical Vercel page views and optional PostHog actions
   lib/discovery.ts   Generated site files and localized HTML
   lib/missing-page.ts  Static missing page and inline recovery styles
   lib/presence-*.ts  Session coordination and shared protocol
@@ -40,7 +40,7 @@ tests/
   e2e/          Member workflow and recovery
 ```
 
-The clipboard hook exposes copy(text), state and reset(). Call copy only from a user action. Reset when editing or switching modes so a late permission decision cannot replace current feedback. CopyDraftButton handles the read-only manual copy dialog. The hook never reads the clipboard.
+The clipboard hook exposes `copy(text)`, `state` and `reset()`. It reports only the current request’s outcome to the editor callback, which counts successful writes and manual copy prompts separately. Call copy only from a user action. Reset when editing or switching modes so a late permission decision cannot replace current feedback. CopyDraftButton handles the read-only manual copy dialog. The hook never reads the clipboard.
 
 DraftPreview uses the checker’s hashtag ranges to style the original text without parsing HTML. DraftTools reads the cleaned text and change summary from planNormalization only while the Normalize dialog is mounted.
 
@@ -60,7 +60,7 @@ App owns the draft and mode. Editor owns the review, undo snapshot and search qu
 
 ## Privacy and deployment
 
-Drafts stay local and in memory in the first release. A reload clears them. The public host serves the site, fonts, and approved bundled assets. A review of the production build should confirm that draft text stays out of requests and that only intended rules ship. Keep authentication and a hosted database for a later, owner-approved admin workflow.
+Drafts stay local and in memory in the first release. A reload clears them. The public host serves the site, fonts and bundled profile. [EPH redistribution permission](todo.md#eph-redistribution) remains unconfirmed. A review of the production build should confirm that draft text stays out of requests and that only intended rules ship. Keep authentication and a hosted database for a later, owner-approved admin workflow.
 
 The theme preference is stored locally under `bago-i-post-theme`. The document head restores an explicit preference before the stylesheet paints. CSS follows the system preference when System is selected or storage is unavailable. The head selects the corresponding flat SVG favicon before the editor loads and watches the root theme and device preference for changes. The manifest declares the install icons separately. The stylesheet link uses Vite's `?direct` request in development so the response is served as CSS. The production build rewrites it to a hashed CSS asset.
 
@@ -89,6 +89,8 @@ The [session helper](../src/lib/presence-session.ts) uses Web Locks and Broadcas
 The [Worker](../presence/worker.ts) merges overlapping sockets for one session. It holds disconnected names in memory for up to two minutes, subject to capacity and Worker eviction. A reconnect can reclaim its slot whenever free. The [alphabetized list](../src/data/codenames.ts) defines 128 slots. Both languages use the same names and avatar geometry. There is no visitor database, draft transfer or cursor sharing. Counts estimate active browser sessions. The [presence audit](presence-audit.md#connection-limits) records the limits. The Worker defaults to the exact production origin. Local commands override the allowlist. Origin checks restrict browser connections and do not authenticate visitors.
 
 ## Recovery and traffic measurement
+
+The editor sends [allowlisted actions](analytics.md) directly to PostHog over HTTP when configured. Each event has a new random ID. The checker stays independent of analytics. Keep action calls in user interaction handlers so renders and automatic rechecks do not inflate counts.
 
 The build emits a static noindex 404 page and injects [recovery styles](../src/styles/error-page.css) into the HTML. Failed startup scripts reveal a localized retry link even when the stylesheet cannot load. React render failures keep the draft and mode above the error boundary. Retry remounts the editor and clears review and undo state. Reloading still loses the draft.
 

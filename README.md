@@ -56,10 +56,10 @@ In **Copy manually**, press **Ctrl+C** on Windows or **Command+C** on macOS. On 
 
 1. Select **Post** and type `Any tips for organizing photos?` in **Your draft**.
 2. Select **Check draft**. The review asks for an official hashtag.
-3. Select **#ask** under **Official hashtags**, then select **Check draft** again. The review should say **No issues found in the published checks**.
+3. Select **#ask** under **Official hashtags**. Adding the tag runs the checks again. The review should say **No issues found in the published checks**.
 4. Select **Copy draft** and paste the result where you want to use it. **Comment** mode skips the hashtag requirement.
 
-Typing and mode changes clear the previous review. Pasting and applying draft tools run a fresh check on nonempty text. Run the check again when the draft is ready.
+Typing or switching modes after a check hides the previous findings and prompts you to check again. Pasting and applying draft tools run a fresh check on nonempty text. Run the check again when the draft is ready.
 
 ## Rules profiles and privacy
 
@@ -71,9 +71,11 @@ Drafts stay in memory in the current browser tab. Reloading clears them. Your br
 
 An outdated link offers a way back to the draft checker. If the page fails to open, choose **Try again**. If the editor stops while you’re writing and shows your draft, you can select and copy it or retry with the same text and mode. Retry clears the previous review and undo history. Copy any text you need before reloading the tab.
 
-### Page visits
+### Visits and actions
 
 On the production site, Vercel Web Analytics counts visits to the English and Filipino pages. The [page view filter](src/lib/analytics.ts) removes query strings and fragments and rejects other paths and custom events. Drafts, findings and clipboard contents stay out of analytics. The online count uses a separate service.
+
+When enabled, PostHog counts [ten actions](docs/analytics.md#events) on the production site. These include checks started by pasting or pressing **Check draft**, successful clipboard writes and manual copy prompts. Each event uses a fresh random ID. The app sends no draft text, search terms, tag values or QR content to PostHog. Local development and preview work without a project token.
 
 ## Run locally
 
@@ -117,7 +119,7 @@ Install Playwright's browser binary once with `npx playwright install chromium -
 
 A static host can serve the build from `dist/`. Keep `dist/licenses/` with the published files. GitHub Actions deploys the tested static files to Vercel. The presence Worker stays outside this deployment.
 
-## Tech stack
+## Tech stack and tools
 
 | Area | Tools |
 | --- | --- |
@@ -130,7 +132,8 @@ A static host can serve the build from `dist/`. Keep `dist/licenses/` with the p
 | Online count | Cloudflare Workers, Durable Objects and WebSockets. Wrangler and concurrently run the local services. |
 | Quality | Oxfmt, Oxlint, tailwind-lint, Vitest, Playwright and Lefthook |
 | Delivery | GitHub Actions, Vercel CLI and Vercel static hosting |
-| Traffic and discovery | Vercel Web Analytics and a Google Search Console verification tag |
+| Page views and discovery | Vercel Web Analytics, Google Search Console verification and generated discovery files |
+| Action counts | Direct HTTP requests to PostHog without an SDK. Four SQL insights summarize activity over a rolling 30 days. |
 
 The [content file](src/data/content.ts) connects the [English](src/data/locales/en.json) and [Filipino](src/data/locales/fil.json) resources to react-i18next, localized page metadata and the install manifest. See [language and discovery](docs/architecture.md#language-and-discovery) for the URL and translation conventions. The [app](src/app.tsx) manages draft state and the active profile. The [clipboard hook](src/hooks/use-copy-to-clipboard.ts) handles copy requests and transient feedback. The [layout components](src/components/layout) provide the header and footer. The [editor components](src/features/editor) handle drafting, hashtag selection, and review. The [rules modules](src/lib/rules) validate profiles and check drafts independently of the UI. The [styles directory](src/styles) holds the Tailwind entry, shared tokens, and editor-specific styles.
 
@@ -154,6 +157,7 @@ Run `npm run build` to generate the files in `dist/`. Run `npm run preview` and 
 | [Rules guide](docs/rules.md) and [data schema](docs/data-schema.md) | Rule behavior and the profile format |
 | [Brand](docs/brand.md), [visual sheet](docs/brand-sheet.png), and [design system](docs/design-system.md) | Porcelain Message Check artwork, voice, typography, palette, and interface conventions |
 | [Architecture](docs/architecture.md) and [development](docs/development.md) | Code layout, data flow, tooling, and checks |
+| [Analytics](docs/analytics.md) | Action definitions, privacy controls, dashboard queries and production verification |
 | [Roadmap](docs/roadmap.md) and [handoff](docs/handoff.md) | Current status and release priorities |
 | [Agent instructions](AGENTS.md) | Project conventions and skill selection |
 

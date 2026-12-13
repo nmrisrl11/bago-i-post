@@ -12,6 +12,7 @@
 | [Data schema](data-schema.md) | Rule profiles, profile validation, and checker results |
 | [Implementation plan](implementation-plan.md) | Build sequence and phase exit criteria |
 | [Development](development.md) | Local commands, agent skills, tests, and deployment verification |
+| [Analytics](analytics.md) | PostHog setup, event definitions, privacy and verification |
 | [Presence audit](presence-audit.md) | Local stress tests, hosted rate limits, measured usage and free-tier estimates |
 | [Roadmap](roadmap.md) | Feedback collection and features beyond the MVP |
 | [Release review](release-review.md) | Accessibility findings, Filipino copy, long drafts and device checks |
