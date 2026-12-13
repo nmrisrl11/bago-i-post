@@ -16,7 +16,7 @@ The core editor is ready to try locally with the included **Sample rules** profi
 | **Link review** | Flag URL-like text beginning with `https://`, `http://`, or `www.` when link review is enabled for the current mode. |
 | **Local rules import** | Load a versioned group JSON file. A failed import gives an explanation and keeps the current profile active. |
 | **Copy draft** | Copy the current plain text, including its spacing and line breaks. If the browser blocks clipboard access, the app selects the draft for manual copying. |
-| **Theme** | Use Light, Dark, or System appearance. System follows the device setting. |
+| **Theme** | Choose Light, Dark, or System. Both palettes use neutral backgrounds and teal focus and selection cues. System follows the device setting. |
 
 ## Try the sample workflow
 

@@ -11,7 +11,8 @@ The private repository has a working Vite scaffold and browser-only editor with 
 - Lead with a browser-only plain-text checker and preserve drafts for search and readability.
 - Stack is React, TypeScript, Vite, npm, Tailwind CSS v4, shadcn/ui with Radix, Zod, OXC, tailwind-lint, Vitest, and Playwright. React owns the single-screen state.
 - Use a synthetic sample and local profile import until EPH rule redistribution is agreed. Keep uncertain links and outside shares in review.
-- The editor uses the [Hashtag Check identity](brand.md) and supports Light, Dark, and System appearance. The release profile, production URL, launch metadata, CI, Git hooks, and deployment are pending.
+- The [Hashtag Check identity](brand.md) pairs a cream logo tile with neutral light and dark surfaces. Teal marks focus and selection. System follows the device setting.
+- The release profile, production URL, launch metadata, CI, Git hooks, and deployment are pending.
 
 ## Where to pick up
 
@@ -22,4 +23,4 @@ The private repository has a working Vite scaffold and browser-only editor with 
 
 ## Last verification
 
-On December 13, 2026, the branding update passed formatting, lint, the production build, four Vitest checks, and ten Playwright executions across desktop and emulated mobile Chromium. The icon review verified the manifest dimensions, ICO frames and maskable crop. A separate Chromium check delayed the primary font and verified that the fallback stayed in use after the download. Real-device editing checks remain open.
+On December 13, 2026, the neutral theme update passed formatting, lint, the production build, four Vitest checks, and ten Playwright executions across desktop and emulated mobile Chromium. Both themes fit at 320, 390, and 1280 px. The review covered clean results, missing hashtags, and failed imports. Real-device editing checks remain open.
