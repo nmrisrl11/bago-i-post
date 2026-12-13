@@ -78,21 +78,32 @@ npm run dev
 
 Open the URL printed by Vite. If PowerShell blocks the npm script shim, use `npm.cmd` in place of `npm`.
 
+### Try live presence locally
+
+`npm run dev` starts Vite and the local Cloudflare Worker together. Press Ctrl+C once to stop both. Open [English](http://127.0.0.1:5173/) and [Filipino](http://127.0.0.1:5173/fil/) in two visible windows. Select the online count beside the footer slogan. Sharing a connection requires Web Locks and BroadcastChannel. Without them, tabs connect independently. Duplicating the tab or pasting the same address into a fresh tab in the same browser profile should show one visitor with the same Filipino codename and geometric avatar. Open a private window to simulate another visitor. A hidden or idle tab hands the connection to another active tab. After two minutes without activity, the visitor drops out if no other tab is active.
+
+If the room is full or the local service is unavailable, the count disappears. You can keep editing while the app retries automatically with longer, randomized waits. See [connection limits](docs/presence-audit.md#connection-limits).
+
+This experiment runs on your machine without Cloudflare login. Use `npm run dev:web` for Vite alone. Production builds keep presence off. See [presence testing](docs/development.md#local-presence).
+
 ### Checks and production preview
+
+Local installs set up [Lefthook](lefthook.yml) for staged checks and pre-push verification. [GitHub Actions](.github/workflows/ci.yml) runs independent quality, editor and presence checks. Only a push to main that passes every check can trigger [production deployment](docs/development.md#production-deployment) through Actions. See [Git hooks and CI](docs/development.md#git-hooks-and-ci) for caches, commands and failure reports.
 
 | Command | Purpose |
 | --- | --- |
 | `npm run format:check` | Check Oxfmt formatting |
 | `npm run lint:all` | Run Oxlint and Tailwind lint |
-| `npm run typecheck` | Check TypeScript types |
+| `npm run typecheck` | Check app and Worker types |
 | `npm test` | Run the Vitest unit suite |
 | `npm run test:e2e` | Build the app and run Playwright in desktop and mobile Chromium projects |
+| `npm run test:presence` | Run the isolated local presence suite |
 | `npm run build` | Write the static production site to `dist/` |
 | `npm run preview` | Serve the production build locally |
 
 Install Playwright's browser binary once with `npx playwright install chromium --only-shell` before running its suite. The browser suite covers checking drafts, recovering from denied clipboard writes, switching modes, reloading rules, selecting matches, comparing cleanup changes, canceling edits, undoing changes, and using the footer and theme controls. See the [release checklist](docs/todo.md) for physical-device and installation checks. For editor setup, fix commands, and project-local Codex skills, see the [development guide](docs/development.md).
 
-A static host can serve the build from `dist/`. Keep `dist/licenses/` with the published files. Deployment and automation are tracked as release work.
+A static host can serve the build from `dist/`. Keep `dist/licenses/` with the published files. GitHub Actions deploys the tested static files to Vercel. The local presence Worker stays outside this deployment.
 
 ## Tech stack
 

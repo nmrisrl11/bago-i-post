@@ -2,7 +2,7 @@
 
 ## Stack
 
-React and TypeScript provide the editor and results interface. Vite produces a static build. Use npm, Tailwind CSS v4 through its Vite plugin, and shadcn/ui Radix Nova primitives. The header pairs the porcelain Message Check WebP with live text. The shared theme defines review accents. Zod validates the built-in profile, Lucide supplies interface icons, and Fontsource serves the brand fonts locally. Vitest tests the checker and Playwright tests the browser flow. GitHub and Vercel are the proposed source and hosting workflow. Figma is the design workspace when visual mockups are needed.
+React and TypeScript provide the editor and results interface. Vite produces a static build. Use npm, Tailwind CSS v4 through its Vite plugin, and shadcn/ui Radix Nova primitives. The header pairs the porcelain Message Check WebP with live text. The shared theme defines review accents. Zod validates the built-in profile, Lucide supplies interface icons, and Fontsource serves the brand fonts locally. Vitest tests the checker and Playwright tests the browser flow. GitHub Actions gates [Vercel production deployments](development.md#production-deployment) on all six checks. Figma is the design workspace when visual mockups are needed.
 
 ## Source layout
 
@@ -10,14 +10,17 @@ React and TypeScript provide the editor and results interface. Vite produces a s
 src/
   i18n.ts            react-i18next setup, path detection and history navigation
   data/locales/      English and Filipino translation resources
+  data/codenames.ts  Shared Filipino names for local presence
   data/content.ts    Shared product identity, metadata, copy, guide links and manifest definition
   app.tsx       Shell, active profile, editor mode, and composition
   components/brand/  Flat MessageCheck SVG with targetable tile, bubble and check
   components/layout/  AppHeader with View rules, QR code, language and theme, AppFooter with About, How it works and Privacy
   components/ui/  Reusable shadcn primitives
   features/editor/  DraftEditor, DraftTools, DraftPreview, HashtagPicker, ReviewPanel and RulesGuide
+  features/presence/  Development-only online count, roster and avatars
   features/qr/  Standalone QR designer, image rendering and local verification
   hooks/        Reusable browser interactions including useCopyToClipboard
+  lib/presence-*.ts  Session coordination and shared protocol
   lib/rules/    Profile types, validation, matching, and the built-in EPH profile
   styles/
     index.css   Tailwind entry point, global defaults, and editor component styles
@@ -25,7 +28,9 @@ src/
     browser.css  Page canvas and selection styles
     scrollbars.css  Page and draft scrollbar styles
     fonts.css   Self-hosted font faces and loading behavior
+presence/worker.ts  Local Cloudflare Worker and room
 tests/
+  presence/     Session, traffic, rate limit and recovery scenarios
   unit/         Profile and matcher behavior
   e2e/          Member workflow and recovery
 ```
@@ -42,7 +47,7 @@ Use [src/data/content.ts](../src/data/content.ts) as the single entry point for 
 
 1. The user enters draft text and selects a mode.
 2. The interface passes the current draft, mode, and profile to `checkDraft(text, mode, profile)`.
-3. The checker returns findings with IDs, messages, optional source IDs, and optional text ranges. The picker uses `draftTags(text)` to count tags and reserve official slots.
+3. The checker returns findings with IDs, translation keys, optional source IDs, and optional text ranges. The picker uses `draftTags(text)` to count tags and reserve official slots.
 4. Typing or changing mode invalidates the result and drops the undo snapshot. Paste and explicit edits recheck nonempty text.
 5. Explicit actions select or replace an occurrence, insert a tag, remove a link, apply previewed normalization, clear, undo or copy. One previous draft is held in memory for undo. Keep those effects in the UI layer.
 
@@ -69,3 +74,11 @@ English uses `/` and Filipino uses `/fil/`. The [i18next setup](../src/i18n.ts) 
 The [QR dialog](../src/features/qr/qr-dialog.tsx) loads the designer on demand. Its state is independent of the editor. The [filename hook](../src/hooks/use-file-name.ts) normalizes and shortens the logo name for display only. The [renderer](../src/features/qr/render.ts) encodes UTF-8 bytes with qrcode, reserves a white border, draws the optional local bitmap and labels on a canvas, and sends the pixels to an [inline worker](../src/features/qr/verify.worker.ts) that compares the bytes decoded by jsQR with the input. The [preview hook](../src/features/qr/use-card.ts) debounces changes for 180 ms and rejects stale results. A separate canvas retains the previous verified frame while settings change. A passing image becomes a downloadable object URL. Design changes invalidate the previous download. Cleanup revokes URLs and closes decoded bitmaps. The browser downloads the tool code on demand. PNG generation and export require no API endpoint.
 
 Post suggestions match literal topic words before English and Filipino hints in content.ts. Only active official tags can appear. Choosing a suggestion uses the same insertion and undo behavior as the full list. Templates use the current locale and append to the existing draft through an explicit action. Review counts line breaks in source order and preserves the checker’s UTF-16 offsets.
+
+## Local presence
+
+The [footer control](../src/features/presence/presence.tsx) mounts only in Vite development with mode `presence`. The [hook](../src/hooks/use-presence.ts) connects to the loopback Worker and sends a fixed ping every 30 seconds. Input, scroll and pointer presses reset a local two-minute idle timer. Hiding the page or going offline disconnects it. After a failure, the next attempt waits 1–2 seconds, then 2–4, 4–8, 8–16 and 16–32 seconds. Further attempts wait 60–120 seconds. The randomized delay resets after a heartbeat reply. The count disappears while disconnected. The editor never depends on the socket.
+
+The [session helper](../src/lib/presence-session.ts) uses Web Locks and BroadcastChannel to elect one visible, active tab per origin and browser storage partition. Each open page also holds a shared identity lock so a fresh tab can recover the session even after the original tab becomes hidden. Hiding a tab releases its connection leadership while keeping the identity available. Closing the page releases the identity lock. A waiting tab takes over when the active tab hides, goes idle or closes. Without those APIs each tab connects independently. Session storage holds a random session key and the last assigned slot across reloads. If blocked, the current page keeps them in memory. The key and preferred slot travel in the WebSocket subprotocol. Peers receive only numeric roster slots.
+
+The [Worker](../presence/worker.ts) merges overlapping sockets for one session. It holds disconnected names in memory for up to two minutes, subject to capacity and Worker eviction. A reconnect can reclaim its slot whenever free. The [alphabetized list](../src/data/codenames.ts) defines 128 slots. Both languages use the same names and avatar geometry. There is no visitor database, draft transfer or cursor sharing. Counts estimate active browser sessions. The [presence audit](presence-audit.md#connection-limits) records the limits. Confirm the public origins and deployment settings before hosting.

@@ -25,10 +25,21 @@
 - [ ] Check mobile paste, selection and copy on physical devices. Review zoom, screen-reader announcements and long drafts.
 - [ ] Verify the home screen icon on iOS and the masked launcher icon on Android.
 
+## Local presence
+
+- [x] Test 20 concurrent visitors, measure traffic and estimate daily limits in the [local audit](presence-audit.md).
+- [x] Add alphabetized Filipino codenames and geometric avatars, share a connection across tabs and recover the name after reconnecting.
+- [x] Display the online count in English and Filipino and suspend idle sessions.
+- [x] Test room overflow, heartbeat limits, session and network limits, and randomized reconnect waits locally.
+- [ ] Confirm the production origin and review hosted limits, CPU usage and shared network behavior before enabling public presence.
+
 ## First community release
 
 - [ ] Review the El PatronHUB profile with admins and agree on distribution. Confirm link, outside-share and bracketed-link policies.
-- [ ] Set up CI and Git hooks for the [development checks](development.md#local-workflow).
+- [x] Configure [Lefthook and parallel CI checks](development.md#git-hooks-and-ci).
+- [x] Set the three [Vercel Actions secrets](development.md#production-deployment).
+- [ ] Confirm only Actions deploys after all checks pass.
+- [ ] Verify the first hosted CI run and cache reuse on a follow-up run.
 - [ ] Check both language pages and share previews on the deployed host.
 - [ ] Verify the deployed build before sharing it with members. Keep analytics decisions separate from the launch.
 
