@@ -10,7 +10,13 @@ export function AppHeader({ profile, mode }: { profile: RulesProfile; mode: Mode
 				href="#draft"
 				className="flex w-fit shrink-0 items-center gap-2 rounded-md whitespace-nowrap focus-visible:outline-2 focus-visible:outline-ring sm:gap-3"
 			>
-				<img src={app.logo} className="max-[359px]:size-8" width="40" height="40" alt="" />
+				<img
+					src={app.logo}
+					className="rounded-[23%] outline-1 -outline-offset-1 outline-foreground/15 max-[359px]:size-8"
+					width="40"
+					height="40"
+					alt=""
+				/>
 				<span className="text-lg font-bold tracking-tight min-[360px]:text-xl sm:text-2xl">
 					{app.name}
 				</span>

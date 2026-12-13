@@ -1,8 +1,11 @@
+import { app, manifest } from "../../src/data/content";
 import { expect, test } from "@playwright/test";
 
 test("follows the system theme and keeps the draft when switching", async ({ page }) => {
 	await page.emulateMedia({ colorScheme: "light" });
 	await page.goto("/");
+	const icon = page.locator("#tab-icon");
+	await expect(icon).toHaveAttribute("href", app.favicon.light);
 	const theme = page.getByRole("combobox", { name: "Theme" });
 	const root = page.locator("html");
 	const draft = page.getByRole("textbox", { name: "Your draft" });
@@ -16,6 +19,7 @@ test("follows the system theme and keeps the draft when switching", async ({ pag
 
 	await draft.fill("Any tips for organizing photos?");
 	await page.emulateMedia({ colorScheme: "dark" });
+	await expect(icon).toHaveAttribute("href", app.favicon.dark);
 	await expect(root).toHaveCSS("background-color", "rgb(10, 10, 10)");
 	await expect(draft).toHaveCSS("background-color", "rgb(23, 23, 23)");
 	const darkSelection = await draft.evaluate(
@@ -25,13 +29,17 @@ test("follows the system theme and keeps the draft when switching", async ({ pag
 
 	await theme.click();
 	await page.getByRole("option", { name: "Light" }).click();
+	await expect(page.locator("#tab-icon")).toHaveAttribute("href", app.favicon.light);
 	await expect(root).toHaveCSS("background-color", "rgb(250, 250, 250)");
 	await theme.click();
 	await page.getByRole("option", { name: "Dark" }).click();
+	await expect(page.locator("#tab-icon")).toHaveAttribute("href", app.favicon.dark);
 	await page.emulateMedia({ colorScheme: "light" });
+	await expect(icon).toHaveAttribute("href", app.favicon.dark);
 	await expect(root).toHaveCSS("background-color", "rgb(10, 10, 10)");
 	await theme.click();
 	await page.getByRole("option", { name: "System" }).click();
+	await expect(page.locator("#tab-icon")).toHaveAttribute("href", app.favicon.light);
 	await expect(root).toHaveCSS("background-color", "rgb(250, 250, 250)");
 	await expect(draft).toHaveValue("Any tips for organizing photos?");
 });
@@ -69,10 +77,12 @@ test("applies a saved theme before the editor JavaScript runs", async ({ page })
 	await page.goto("/");
 	await page.getByRole("combobox", { name: "Theme" }).click();
 	await page.getByRole("option", { name: "Dark" }).click();
+	await expect(page.locator("#tab-icon")).toHaveAttribute("href", app.favicon.dark);
 
 	await page.route("**/assets/*.js", (route) => route.abort());
 	await page.reload();
 	await expect(page.locator("#root")).toBeEmpty();
+	await expect(page.locator("#tab-icon")).toHaveAttribute("href", app.favicon.dark);
 	await expect(page.locator("html")).toHaveCSS("background-color", "rgb(10, 10, 10)");
 
 	await page.unroute("**/assets/*.js");
@@ -101,4 +111,32 @@ test("keeps the header on one row and returns focus after dismissing Theme", asy
 	await page.keyboard.press("Escape");
 	await expect(theme).toBeFocused();
 	await expect(theme).toHaveText("System");
+});
+
+test("loads the porcelain artwork and exposes the flat mark in About", async ({ page }) => {
+	await page.goto("/");
+	await expect(page.locator("header img")).toHaveJSProperty("naturalWidth", 160);
+	const icons = manifest.icons.map(({ src, sizes }) => ({
+		url: "/" + src,
+		size: Number(sizes.split("x")[0]),
+	}));
+	icons.push(
+		{ url: "/apple-touch-icon.png", size: 180 },
+		{ url: app.favicon.light, size: 64 },
+		{ url: app.favicon.dark, size: 64 },
+	);
+	for (const { url, size } of icons) {
+		const dimensions = await page.evaluate(async (src) => {
+			const img = new Image();
+			img.src = src;
+			await img.decode();
+			return [img.naturalWidth, img.naturalHeight];
+		}, url);
+		expect(dimensions).toEqual([size, size]);
+	}
+	await page.getByRole("button", { name: "About" }).click();
+	await expect(page.getByRole("dialog").locator("svg [data-part=check]")).toHaveAttribute(
+		"pathLength",
+		"1",
+	);
 });

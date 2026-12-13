@@ -11,6 +11,8 @@ const metadata: Record<string, string> = {
 	description: app.description,
 	keywords: app.keywords.join(", "),
 	themeKey: app.themeKey,
+	faviconLight: app.favicon.light,
+	faviconDark: app.favicon.dark,
 };
 export default defineConfig({
 	plugins: [

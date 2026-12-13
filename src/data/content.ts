@@ -14,7 +14,8 @@ export const app = {
 		"Facebook post preview",
 		"Taglish draft checker",
 	],
-	logo: "/brand/logo.webp",
+	logo: "/brand/logo.webp?v=2",
+	favicon: { light: "/favicon.svg?v=2", dark: "/favicon-dark.svg" },
 	themeKey: "bago-i-post-theme",
 };
 
@@ -197,10 +198,10 @@ export const manifest = {
 	short_name: app.name,
 	description: app.description,
 	icons: [
-		{ src: "icons/icon-192.png", sizes: "192x192", type: "image/png" },
-		{ src: "icons/icon-512.png", sizes: "512x512", type: "image/png" },
+		{ src: "icons/icon-192.png?v=2", sizes: "192x192", type: "image/png" },
+		{ src: "icons/icon-512.png?v=2", sizes: "512x512", type: "image/png" },
 		{
-			src: "icons/icon-maskable-512.png",
+			src: "icons/icon-maskable-512.png?v=2",
 			sizes: "512x512",
 			type: "image/png",
 			purpose: "maskable",
@@ -209,5 +210,5 @@ export const manifest = {
 	display: "standalone",
 	start_url: "./",
 	background_color: "#FAFAFA",
-	theme_color: "#171717",
+	theme_color: "#0A0A0A",
 };

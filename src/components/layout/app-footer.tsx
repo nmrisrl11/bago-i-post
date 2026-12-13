@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+import { MessageCheck } from "@/components/brand/message-check";
 import {
 	InfoIcon,
 	BookOpenIcon,
@@ -30,7 +32,7 @@ function FooterDialog({
 	items,
 }: {
 	title: string;
-	heading?: string;
+	heading?: ReactNode;
 	icons?: LucideIcon[];
 	description: string;
 	icon: LucideIcon;
@@ -78,7 +80,17 @@ export function AppFooter({ group }: { group: string }) {
 		<footer className="mx-auto flex w-full max-w-6xl flex-col-reverse items-center justify-between gap-1 px-2 py-2 text-sm text-muted-foreground sm:flex-row sm:px-6 xl:px-0">
 			<p>{app.slogan}</p>
 			<div className="flex flex-wrap items-center justify-center gap-1 sm:gap-2">
-				<FooterDialog {...about} icon={InfoIcon} icons={[BookOpenIcon, SearchIcon, CheckIcon]} />
+				<FooterDialog
+					{...about}
+					heading={
+						<span className="flex items-center gap-2">
+							<MessageCheck className="size-8 shrink-0 dark:invert" />
+							<span className="text-balance">{about.heading}</span>
+						</span>
+					}
+					icon={InfoIcon}
+					icons={[BookOpenIcon, SearchIcon, CheckIcon]}
+				/>
 				<FooterDialog
 					title={help.title}
 					description={help.description(group)}
