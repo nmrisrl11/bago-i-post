@@ -24,9 +24,9 @@ The owner requested no-link warnings in both modes. The local profile uses that 
 
 ## Built-in profile and edits
 
-The built-in El PatronHUB profile contains the 52 visible screenshot entries and 70 distinct tags from the official section of the supplied guide. It excludes personal examples. The two email suffixes use fragment matching. Other entries use whole terms in both modes. The sources provide no approved replacements. The app validates [eph.json](../src/rules/eph.json) at startup. Members can browse the list through **View rules**. Searching a related form shows the listed term and its checked forms. Official group posts take precedence.
+The built-in El PatronHUB profile contains the 52 visible screenshot entries and 70 distinct tags from the official section of the supplied guide. It excludes personal examples. The two email suffixes use fragment matching. Other entries use whole terms in both modes. The sources provide no approved replacements. The app validates [eph.json](../src/lib/rules/eph.json) at startup. Members can browse the list through **View rules**. Searching a related form shows the listed term and its checked forms. Official group posts take precedence.
 
-The tag picker reserves remaining slots for the official minimum. Pasted text may exceed the cap and receives a finding. **Normalize** previews whitespace cleanup and case-insensitive duplicate post tag removal, preserving the first occurrence. Members choose relevant tags, review terms and remove individual links explicitly. Every applied edit rechecks remaining nonempty text.
+The tag picker reserves remaining slots for the official minimum. Pasted text may exceed the cap and receives a finding. **Normalize** previews whitespace cleanup and case-insensitive duplicate post tag removal, preserving the first occurrence. Both modes trim each line and the outer edges, reduce runs of spaces and tabs to a single space, and keep at most one blank line between paragraphs. Comments retain repeated tags. The comparison uses the same proposed text that Apply changes inserts. Members choose relevant tags, review terms and remove individual links explicitly. Every applied edit rechecks remaining nonempty text.
 
 ## Updating a profile
 

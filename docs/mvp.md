@@ -6,7 +6,7 @@ Help a member draft a readable Facebook post or comment, see which published gro
 
 ## Member flow
 
-1. Open the editor and see the active rules profile. El PatronHUB checks apply immediately. Open **View rules** for the current mode.
+1. Open the editor and find the active group in Review. El PatronHUB checks apply immediately. Open **View rules** for the current mode.
 2. Choose **Post** or **Comment**. Type or paste plain text. Switching modes preserves the draft and clears stale results.
 3. Paste to check automatically or select **Check draft** after typing. Show the findings with matched text, a short reason, and the applicable source where available. A user can jump to a reported match.
 4. In Post mode, search the official hashtag list and choose a tag to insert. Show the current count and flag a missing official tag or a count above the active limit.
@@ -36,4 +36,4 @@ Help a member draft a readable Facebook post or comment, see which published gro
 | Refresh | Draft clears and El PatronHUB checks remain active |
 | Clipboard failure | Draft remains available and manual copy is possible |
 
-Preview, confirmed whitespace and duplicate post tag cleanup, clear and one-step undo are available. Templates, approved link-format guidance, and a profile maintenance workflow are candidates for later releases. See the [roadmap](roadmap.md).
+Preview shows a local group post or comment bubble. Normalize compares Original and Cleaned up before applying whitespace and duplicate post tag cleanup. Clear and one-step undo are available. Templates, approved link-format guidance, and a profile maintenance workflow are candidates for later releases. See the [roadmap](roadmap.md).

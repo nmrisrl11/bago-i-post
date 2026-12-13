@@ -8,11 +8,12 @@ React and TypeScript provide the editor and results interface. Vite produces a s
 
 ```text
 src/
+  data/content.ts    Shared product identity, metadata, copy, guide links and manifest definition
   app.tsx       Shell, active profile, editor mode, and composition
-  components/layout/  AppHeader with View rules and theme, AppFooter with help and privacy
+  components/layout/  AppHeader with View rules and theme, AppFooter with About, How it works and Privacy
   components/ui/  Reusable shadcn primitives
-  features/editor/  DraftEditor, DraftTools, HashtagPicker, ReviewPanel and RulesGuide
-  rules/        Profile types, validation, matching, and the built-in EPH profile
+  features/editor/  DraftEditor, DraftTools, DraftPreview, HashtagPicker, ReviewPanel and RulesGuide
+  lib/rules/    Profile types, validation, matching, and the built-in EPH profile
   styles/
     index.css   Tailwind entry point, global defaults, and editor component styles
     tokens.css  Brand tokens and Tailwind theme mappings
@@ -24,7 +25,11 @@ tests/
   e2e/          Member workflow and recovery
 ```
 
+DraftPreview uses the checker’s hashtag ranges to style the original text without parsing HTML. DraftTools reads the cleaned text and change summary from planNormalization only while the Normalize dialog is mounted.
+
 Extract feature components as the interface grows. Keep the rule engine and profile validator independent of React.
+
+Use [src/data/content.ts](../src/data/content.ts) as the single entry point for static app content. Vite fills the head placeholders in index.html and serves or emits site.webmanifest from the same values. Keep rule data in the validated profile. Official guidance links are keyed by profile ID and open only on user navigation, without a referrer or draft data.
 
 ## Data flow
 

@@ -1,10 +1,16 @@
 # Bago I-post
 
-**Check muna, then post.**
+**Malinaw. Madaling hanapin.**
 
 Bago I-post is a browser-based draft checker for Facebook groups. Write or paste a post or comment, review matches against El PatronHUB’s built-in checks, and copy your draft back to Facebook. The editor keeps your original wording in plain text, so posts can stay readable and searchable.
 
 Open the editor and paste a draft. El PatronHUB checks are active immediately. The first community release is pending.
+
+## Why we built Bago I-post
+
+A helpful answer is easier to find when people can search for the words they would normally type. Replacing letters with numbers or symbols to get around a rule can make posts and comments harder to read, especially for someone new to the topic.
+
+Bago I-post helps members spot potential issues, rephrase a sentence in their own words, and choose a relevant official hashtag. Clear wording and consistent tags help the next person find the discussion. The **About** dialog explains this goal. **Review** and **View rules** link to the group’s latest guidance on Facebook in a new tab.
 
 ## What you can do
 
@@ -17,6 +23,16 @@ Open the editor and paste a draft. El PatronHUB checks are active immediately. T
 | **Draft tools** | Preview the exact text, confirm spacing and duplicate post tag cleanup with **Normalize**, or clear the draft. **Undo** restores the last tool edit before further editing. |
 | **Copy draft** | Copy the current plain text, including its spacing and line breaks. If the browser blocks clipboard access, the app selects the draft for manual copying. |
 | **Theme** | Choose Light, Dark, or System. Both palettes use neutral backgrounds, focus outlines and text selection. System follows the device setting. |
+
+## Preview and Normalize
+
+**Preview** shows your exact text in a Facebook-style group post or comment bubble. The group and author icons are placeholders. Hashtags are highlighted for readability. Facebook may wrap the lines differently. Preview stays in the browser and never posts or fetches a link.
+
+**Normalize** shows a proposed cleanup. Switch between **Original** and **Cleaned up** to compare the two versions.
+
+- Both modes trim each line, collapse runs of spaces and tabs to one space, remove blank lines at the edges and keep at most one blank line between paragraphs. Check any intentional indentation before applying.
+- Posts keep the first spelling of a repeated hashtag. For example, `Hi    there #Ask #ask` becomes `Hi there #Ask`. Comments keep both tags. URL fragments stay intact.
+- **Cancel** leaves the draft alone. **Apply changes** uses the cleaned text and runs the checks again. **Undo** restores the previous draft until another edit or a mode change. If nothing needs cleaning, the dialog explains why.
 
 ## Try the sample workflow
 
@@ -56,7 +72,7 @@ Open the URL printed by Vite. If PowerShell blocks the npm script shim, use `npm
 | `npm run build` | Write the static production site to `dist/` |
 | `npm run preview` | Serve the production build locally |
 
-Install Playwright's browser binary once with `npx playwright install chromium --only-shell` before running its suite. The browser scenarios cover checking and revising a draft, copying it, switching modes, checking built-in rules on first load and refresh, selecting matches, using footer dialogs, and restoring and switching themes. For editor setup, fix commands, and project-local Codex skills, see the [development guide](docs/development.md).
+Install Playwright's browser binary once with `npx playwright install chromium --only-shell` before running its suite. The browser suite covers checking and copying drafts, switching modes, reloading rules, selecting matches, comparing cleanup changes, canceling edits, undoing changes, and using the footer and theme controls. See the [release checklist](docs/todo.md) for remaining clipboard and device checks. For editor setup, fix commands, and project-local Codex skills, see the [development guide](docs/development.md).
 
 A static host can serve the build from `dist/`. Keep `dist/licenses/` with the published files. Deployment and automation are tracked as release work.
 
@@ -70,7 +86,7 @@ A static host can serve the build from `dist/`. Keep `dist/licenses/` with the p
 | Fonts | Self-hosted Instrument Sans and IBM Plex Mono |
 | Quality | Oxfmt, Oxlint, Tailwind lint, Vitest, and Playwright |
 
-The [app](src/app.tsx) manages draft state, the active profile, and clipboard actions. The [layout components](src/components/layout) provide the header and footer. The [editor components](src/features/editor) handle drafting, hashtag selection, and review. The [rules modules](src/rules) validate profiles and check drafts independently of the UI. The [styles directory](src/styles) holds the Tailwind entry, shared tokens, and editor-specific styles.
+The [content file](src/data/content.ts) supplies the app copy, metadata and manifest. The [app](src/app.tsx) manages draft state, the active profile, and clipboard actions. The [layout components](src/components/layout) provide the header and footer. The [editor components](src/features/editor) handle drafting, hashtag selection, and review. The [rules modules](src/lib/rules) validate profiles and check drafts independently of the UI. The [styles directory](src/styles) holds the Tailwind entry, shared tokens, and editor-specific styles.
 
 ## Documentation
 

@@ -58,7 +58,7 @@ Review updated skill files and the lockfile together. App dependencies are manag
 
 ## Current test coverage
 
-Vitest covers normalization, literal fragments, link policies, whole-term variants, false positives and UTF-16 offsets, hashtag limits and modes, link findings and URL fragments, and profile validation. Playwright runs paste checks, per-match edits, custom tag insertion, preview, normalization, clear, undo and the copy flow, keyboard mode changes, first load and reload, stale results, match selection, dialog focus, and theme behavior in desktop and mobile Chromium. The theme tests cover system changes, manual overrides, selection and scrollbar colors, and restoring a saved theme before the editor loads.
+Vitest covers normalization, literal fragments, link policies, whole-term variants, false positives and UTF-16 offsets, hashtag limits and modes, link findings and URL fragments, and profile validation. Playwright runs paste checks, per-match edits, custom tag insertion, post and comment previews, long draft wrapping, normalization comparisons, cancellation, clear, undo and the copy flow, keyboard mode changes, first load and reload, stale results, match selection, dialog focus, and theme behavior in desktop and mobile Chromium. The theme tests cover system changes, manual overrides, selection and scrollbar colors, and restoring a saved theme before the editor loads.
 
 ## Release verification
 

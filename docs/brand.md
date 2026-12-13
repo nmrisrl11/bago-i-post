@@ -6,14 +6,14 @@
 | --- | --- |
 | Display name | **Bago I-post** |
 | Project folder and package slug | `bago-i-post` |
-| Slogan | **Check muna, then post.** |
-| Homepage heading | **Check your draft before you post.** |
-| Page title | **Bago I-post — Facebook Group Draft Checker** |
-| Short description | Paste a post or comment to check for group keyword triggers, find the right hashtag, and keep your draft readable and searchable. |
-| Profile label | Show El PatronHUB in the header. Include **Active rules** for screen readers. |
+| Slogan | **Malinaw. Madaling hanapin.** |
+| Homepage heading | **Check a Facebook group post or comment.** |
+| Page title | **Bago I-post — Facebook Post and Comment Checker** |
+| Short description | Check Facebook group posts and comments for flagged words and links. Choose official hashtags, tidy spacing and preview your draft before sharing. |
+| Profile label | Identify the group in Review and the rules dialog. Keep the header independent of the profile. |
 | Companion notice | This companion tool checks drafts against the active group's published guidelines. Group admins make the final moderation decisions. |
 
-The group name belongs in the profile label and related copy. Keep the app name usable when the group is renamed or another profile is added.
+The Filipino slogan emphasizes clarity and making useful discussions easy to find. The group name belongs in Review, the rules dialog and post previews. Keep the app name usable when the group is renamed or another profile is added.
 
 ## Voice
 
@@ -21,7 +21,7 @@ Use concise, conversational English for rules and actions. The brand can use lig
 
 | Situation | Suggested copy |
 | --- | --- |
-| Start | Paste or write your draft |
+| Start | Paste to check now, or type and choose Check draft. |
 | Actions | Check draft · Copy draft |
 | Missing tag | Add an official hashtag that fits your post. |
 | Cap | This post has four hashtags. The limit is three. |
@@ -60,8 +60,8 @@ Use the cream tile in both themes. Pair it with **Bago I-post** in Instrument Sa
 | [Maskable](../public/icons/icon-maskable-512.png) | 512 × 512 full-bleed PNG with the symbol inset for circular and shaped masks |
 | [Social preview](../public/brand/social-preview.jpg) | 1200 × 630 JPEG with the tagline and product purpose |
 
-The [web manifest](../public/site.webmanifest) declares the launcher icons. Keep the square maskable version separate from the rounded artwork. Use the [design system](design-system.md) for interface colors and the [theme tokens](../src/styles/tokens.css) for implementation.
+The [generated web manifest definition](../src/data/content.ts) declares the launcher icons. Keep the square maskable version separate from the rounded artwork. Use the [design system](design-system.md) for interface colors and the [theme tokens](../src/styles/tokens.css) for implementation.
 
 ## Discovery copy
 
-Natural phrases for page and sharing copy include Facebook group post checker, Facebook comment checker, group hashtag guide, and Taglish draft checker. Mention EPH only where the profile is relevant. Once the production destination is chosen, set the canonical URL and use an absolute URL for the social preview.
+Natural phrases for page and sharing copy include Facebook group post checker, Facebook comment checker, Facebook group rules checker, official hashtags, Facebook post preview, Taglish draft checker. Mention EPH only where the profile is relevant. Once the production destination is chosen, set the canonical URL and use an absolute URL for the social preview.

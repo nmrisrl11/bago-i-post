@@ -2,6 +2,9 @@
 
 ## Editor
 
+- [x] Group header and footer controls, add About, and link to official guidance from Review and View rules.
+- [x] Centralize copy and metadata, generate the web manifest, and refresh the brand sheet and social preview.
+- [x] Add post and comment previews and compare Original with Cleaned up. Cover cancellation, undo and long drafts at 320 px.
 - [x] Check selected keyword variants in posts and comments while preserving original text ranges.
 - [x] Soften field borders, align inset radii, group review messages and restructure Privacy and How it works.
 - [x] Use neutral controls, tinted dialog backdrops, and shadcn scroll areas for the picker and rules browser.
@@ -9,7 +12,7 @@
 - [x] Add the inset workspace, responsive header, and Privacy and How it works dialogs.
 - [x] Test built-in El PatronHUB checks on first load and refresh, mode changes, stale results, match selection and dialog focus in desktop and emulated mobile Chromium.
 - [x] Cover paste review, literal fragments, per-mode links, mixed tags, preview, normalization and undo.
-- [ ] Test clipboard denial.
+- [ ] Simulate a denied clipboard write and verify that the full draft stays selected with manual copy instructions.
 - [ ] Investigate the Vite warning for the main JavaScript bundle over 500 kB before compression.
 - [ ] Check mobile paste, selection and copy on physical devices. Review zoom, screen-reader announcements and long drafts.
 

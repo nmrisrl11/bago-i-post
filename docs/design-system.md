@@ -57,7 +57,7 @@ Set aria-hidden on decorative icons beside a visible label such as **Copy draft*
 
 ## Layout and interaction
 
-Use a compact header with the brand link, profile name, View rules and Theme. At narrow widths, place the group name and rules action on a second row. Use a 28 px workspace radius and a 16 px inner panel radius with 12 px padding on narrow screens. Increase the panel radius to 24 px on larger screens. Frame the main workspace with a rounded inset and subtle dot pattern. Keep the draft and review on a single surface with a divider. The footer opens Privacy with icon-led explanations and How it works with numbered steps.
+Align the header and footer to the desktop editor width. Group View rules and Theme opposite the brand. On phones, retain the View rules label and show the current theme icon with a chevron. Keep the theme name accessible. Use a 32 px logo below 359 px. Use a 28 px workspace radius and a 16 px inner panel radius with 12 px padding on narrow screens. Increase the panel radius to 24 px on larger screens. Frame the main workspace with a rounded inset and subtle dot pattern. Keep the draft and review on a single surface with a divider. Group About, How it works and Privacy in the footer. Center them above the slogan on phones.
 
 - Put the rules label, mode, draft field, check, and copy in a predictable order. Use a single-column layout on narrow screens. Align the results beside the textarea only when both columns remain comfortable.
 - Keep Preview, Normalize, Clear and one-step Undo beside the textarea. Review includes a quiet reminder to check official posts. Group findings by category and show shared guidance once. Keep every match selectable. Pair each link with its own Remove action and keep the full address accessible when truncated.
@@ -65,6 +65,20 @@ Use a compact header with the brand link, profile name, View rules and Theme. At
 - Use shadcn Scroll Area for hashtag choices and rules. Keep search above the scrolling content. Use the same rounded hashtag shape for picker buttons and read-only badges. Separate post keywords and hashtags into searchable tabs. Sort both lists A–Z, ignoring case and punctuation. Use spacing to separate keywords and the rules reminder. Keep the hashtag picker searchable and operable with keyboard and touch. Display count and cap together in Post mode and use the current profile's label.
 - Provide visible focus, readable text at zoom, and sufficient touch target spacing. Color pairs with words or icons for status. Announce a completed check or copy through a polite live region, and avoid announcements on every keystroke.
 - Use a brief, restrained transition for state changes and honor reduced-motion preferences. Keep action labels visible where an icon would be ambiguous.
+
+## Menus and related controls
+
+- Keep frequent actions visible. Use tabs for peer views, a select for one persistent choice, a menu for related commands, and a dialog for longer content. Use a link for navigation.
+- Label triggers clearly. Keep their width stable when a selection changes. Show the selected option with a check mark and provide a distinct focus highlight.
+- Open beside the trigger with a small gap, align to its nearest edge, and keep the popup inside the viewport. Use generous touch targets and brief motion that respects reduced motion.
+- Support keyboard opening, arrow navigation and Escape. Restore focus to the trigger after dismissal. Allow outside dismissal without changing the selection.
+- Keep the official guidance link underlined in Review and View rules. Announce that it opens a new tab so the draft stays available.
+
+## Draft dialogs
+
+Preview uses a group byline for posts and a rounded reply bubble for comments. Preserve the original whitespace and wrap long words. Use the preview tag token for noninteractive hashtags. Keep draft URLs as plain text. Leave out publishing and reaction controls.
+
+Normalize lists the proposed changes and opens on Cleaned up. Use the Original and Cleaned up tabs to compare text in a stable scroll area. Offer Cancel and Apply changes only when the text changes. Otherwise explain what was checked and offer Back to draft. Keep the dialog scrollable on short screens.
 
 ## States to design
 

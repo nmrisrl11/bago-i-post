@@ -1,6 +1,6 @@
 # Bago I-post — Rules data contract
 
-Maintainers update [eph.json](../src/rules/eph.json) and rebuild the app. The editor validates the v1 profile once at startup.
+Maintainers update [eph.json](../src/lib/rules/eph.json) and rebuild the app. The editor validates the v1 profile once at startup.
 
 | Profile field | v1 meaning |
 | --- | --- |
