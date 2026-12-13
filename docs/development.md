@@ -39,6 +39,12 @@ Each verification job restores npm downloads from the lockfile and installs with
 2. Set **repository** [Actions secrets](https://github.com/nmrisrl11/bago-i-post/settings/secrets/actions) before the first main push. Copy orgId to VERCEL_ORG_ID and projectId to VERCEL_PROJECT_ID from .vercel/project.json. Create a [Vercel access token](https://vercel.com/account/tokens) scoped to the owning team for VERCEL_TOKEN. Keep the token in GitHub only. The CLI-generated VERCEL_OIDC_TOKEN is temporary and serves a different purpose.
 3. Confirm profile distribution rights before release. After the first successful main run, check / and /fil/, the sitemap and the social preview. Verify that Vercel shows one deployment from Actions. Only hashed assets have immutable caching. Brand and icon paths revalidate after one hour.
 
+### Production assets and caching
+
+The [Vite configuration](../vite.config.ts) disables bulk copying from public/. Add new public assets to publicFiles only when they belong in the release. A missing approved asset fails the build. Keep the two localized pages, static 404, discovery files, icons, brand art, licensed fonts, notices and hashed JavaScript and CSS. Keep guides, raw profiles, tests, local reports, environment files and source maps out of dist/. The built-in profile is readable in the editor bundle. Redistribution permission remains [unconfirmed](todo.md#eph-redistribution).
+
+[Cache rules](../vercel.json) give hashed assets one immutable year and stable image URLs one hour. HTML, the manifest and discovery files revalidate on each visit. Verify both language paths, a favicon, the manifest and one hashed chunk with HTTP HEAD after deployment. Vite preview does not apply Vercel headers. Compare the sum of all initial scripts including module preloads when measuring a release. Check that the designer loads only after opening QR.
+
 ## Editor and formatting
 
 VS Code recommends the Oxc and Tailwind CSS extensions. Oxc formats on save using the checked-in config. Tailwind IntelliSense, shadcn, Oxfmt class sorting, and tailwind-lint use the same entry at src/styles/index.css.

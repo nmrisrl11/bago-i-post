@@ -1,6 +1,6 @@
 # Bago I-post — Rules data contract
 
-Maintainers update [eph.json](../src/lib/rules/eph.json) and rebuild the app. The editor validates the v1 profile once at startup.
+Maintainers update [eph.json](../src/lib/rules/eph.json) and rebuild the app. The [Vite configuration](../vite.config.ts) loads the [validated v1 profile](../src/lib/rules/eph.ts) before development or build. Invalid data stops the build. Only the parsed and sorted result reaches the browser.
 
 | Profile field | v1 meaning |
 | --- | --- |

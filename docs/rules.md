@@ -2,7 +2,7 @@
 
 ## El PatronHUB source review
 
-The owner supplied three private Facebook guide posts. They were reviewed in Brave on December 13, 2026. Titles below identify the sources for the initial EPH profile. Keep the original source references with the member-only profile or local maintainer notes when appropriate.
+The owner supplied three private Facebook guide posts. They were reviewed in Brave on December 13, 2026. Titles below identify the sources for the initial EPH profile. Keep the original source references in private maintainer notes. The built-in profile is publicly readable.
 
 | Guide | Verified detail | Product treatment |
 | --- | --- | --- |
@@ -24,7 +24,7 @@ The owner wants the checker to warn about links in both posts and comments. This
 
 ## Built-in profile and edits
 
-The built-in El PatronHUB profile contains the 52 visible screenshot entries and 70 distinct tags from the official section of the supplied guide. It excludes personal examples. The two email suffixes use fragment matching. Other entries use whole terms in both modes. The sources provide no approved replacements. The app validates [eph.json](../src/lib/rules/eph.json) at startup. Members can browse the list through **View rules**. Searching a related form shows the listed term and its checked forms. Official group posts take precedence.
+The built-in El PatronHUB profile contains the 52 visible screenshot entries and 70 distinct tags from the official section of the supplied guide. It excludes personal examples. The two email suffixes use fragment matching. Other entries use whole terms in both modes. The sources provide no approved replacements. Vite validates [eph.json](../src/lib/rules/eph.json) before starting development or building the site. Members can browse the list through **View rules**. Searching a related form shows the listed term and its checked forms. Official group posts take precedence.
 
 The tag picker reserves remaining slots for the official minimum. Pasted text may exceed the cap and receives a finding. **Normalize** previews whitespace cleanup and case-insensitive duplicate post tag removal, preserving the first occurrence. Both modes trim each line and the outer edges, reduce runs of spaces and tabs to a single space, and keep at most one blank line between paragraphs. Comments retain repeated tags. The comparison uses the same proposed text that Apply changes inserts. Members choose relevant tags, review terms and remove individual links explicitly. Every applied edit rechecks remaining nonempty text.
 

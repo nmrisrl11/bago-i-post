@@ -1,5 +1,6 @@
 import { missingPage } from "./src/lib/missing-page.ts";
-import { paths } from "./src/data/content.ts";
+import { ephProfile } from "./src/lib/rules/eph.ts";
+import { app, manifest, paths } from "./src/data/content.ts";
 import type { Connect } from "vite";
 import { localizeHtml, discoveryFiles } from "./src/lib/discovery.ts";
 import { readFileSync } from "node:fs";
@@ -20,7 +21,21 @@ const handleMissing: Connect.NextHandleFunction = (req, res, next) => {
 	res.end(missingPage());
 };
 
+const publicFiles = [
+	app.logo,
+	app.socialImage,
+	...Object.values(app.favicon),
+	...manifest.icons.map((icon) => icon.src),
+	"favicon.ico",
+	"apple-touch-icon.png",
+	"licenses/ibm-plex-mono.txt",
+	"licenses/instrument-sans.txt",
+	"licenses/jsqr.txt",
+	"licenses/shadcn-ui.txt",
+].map((path) => new URL(path, app.origin).pathname.slice(1));
+
 export default defineConfig({
+	define: { __BUILTIN_PROFILE__: JSON.stringify(ephProfile) },
 	plugins: [
 		react(),
 		{
@@ -67,9 +82,16 @@ export default defineConfig({
 		},
 		tailwindcss(),
 		{
-			name: "bago-i-post-license",
+			name: "release-assets",
 			apply: "build",
 			generateBundle() {
+				for (const fileName of publicFiles) {
+					this.emitFile({
+						type: "asset",
+						fileName,
+						source: readFileSync(new URL("./public/" + fileName, import.meta.url)),
+					});
+				}
 				this.emitFile({
 					type: "asset",
 					fileName: "licenses/bago-i-post.txt",
@@ -78,6 +100,27 @@ export default defineConfig({
 			},
 		},
 	],
-	build: { license: { fileName: "licenses/dependencies.md" } },
+
+	build: {
+		copyPublicDir: false,
+		license: { fileName: "licenses/dependencies.md" },
+		rolldownOptions: {
+			output: {
+				codeSplitting: {
+					groups: [
+						{ name: "react", test: /[/\\]node_modules[/\\](?:react|react-dom|scheduler)[/\\]/u },
+						{
+							name: "radix",
+							test: /[/\\]node_modules[/\\](?:radix-ui|@radix-ui|@floating-ui)[/\\]/u,
+						},
+						{
+							name: "i18n",
+							test: /[/\\]node_modules[/\\](?:i18next|i18next-browser-languagedetector|react-i18next)[/\\]/u,
+						},
+					],
+				},
+			},
+		},
+	},
 	resolve: { alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) } },
 });

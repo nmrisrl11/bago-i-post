@@ -35,11 +35,20 @@
 			]
 		},
 		{
-			"source": "/(icons|brand)/(.*)",
+			"source": "/(icons/.*|brand/.*|favicon\\.ico|favicon\\.svg|favicon-dark\\.svg|apple-touch-icon\\.png)",
 			"headers": [
 				{
 					"key": "Cache-Control",
 					"value": "public, max-age=3600, must-revalidate"
+				}
+			]
+		},
+		{
+			"source": "/(index\\.html|fil|fil/|fil/index\\.html|404\\.html|site\\.webmanifest|robots\\.txt|sitemap\\.xml|llms\\.txt)?",
+			"headers": [
+				{
+					"key": "Cache-Control",
+					"value": "public, max-age=0, must-revalidate"
 				}
 			]
 		}

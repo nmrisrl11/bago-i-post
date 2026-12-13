@@ -1,3 +1,4 @@
+import { memo } from "react";
 import { Presence, presenceEnabled } from "@/features/presence/presence";
 import { useTranslation } from "react-i18next";
 import type { ReactNode } from "react";
@@ -83,7 +84,7 @@ function FooterDialog({
 	);
 }
 
-export function AppFooter({ group }: { group: string }) {
+export const AppFooter = memo(function AppFooter({ group }: { group: string }) {
 	const { t } = useTranslation();
 	const about = t("about", { returnObjects: true });
 	const help = t("help", { returnObjects: true, group });
@@ -135,4 +136,4 @@ export function AppFooter({ group }: { group: string }) {
 			</div>
 		</footer>
 	);
-}
+});

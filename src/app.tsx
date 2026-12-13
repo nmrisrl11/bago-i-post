@@ -8,9 +8,11 @@ import { ReviewPanel } from "@/features/editor/review-panel";
 import { DraftEditor } from "@/features/editor/draft-editor";
 import { checkDraft } from "./lib/rules/check-draft";
 import { trackAction } from "./lib/analytics";
-import { ephProfile as profile } from "./lib/rules/eph";
-import type { Mode } from "./lib/rules/profile";
+import type { Mode, RulesProfile } from "./lib/rules/profile";
 import { EditorBoundary } from "./components/layout/editor-boundary";
+
+declare const __BUILTIN_PROFILE__: RulesProfile;
+const profile = __BUILTIN_PROFILE__;
 
 export function App() {
 	const [draft, setDraft] = useState("");

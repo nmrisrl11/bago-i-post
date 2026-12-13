@@ -1,3 +1,4 @@
+import { memo } from "react";
 import { QrDialog } from "@/features/qr/qr-dialog";
 import { LanguageSelect } from "@/components/language-select";
 import { ThemeSelect } from "@/components/theme-select";
@@ -5,7 +6,13 @@ import { app } from "@/data/content";
 import { RulesGuide } from "@/features/editor/rules-guide";
 import type { Mode, RulesProfile } from "@/lib/rules/profile";
 
-export function AppHeader({ profile, mode }: { profile: RulesProfile; mode: Mode }) {
+export const AppHeader = memo(function AppHeader({
+	profile,
+	mode,
+}: {
+	profile: RulesProfile;
+	mode: Mode;
+}) {
 	return (
 		<header className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-1 px-3 py-2 max-[359px]:px-1.5 sm:px-6 sm:py-3 xl:px-0">
 			<a
@@ -31,4 +38,4 @@ export function AppHeader({ profile, mode }: { profile: RulesProfile; mode: Mode
 			</div>
 		</header>
 	);
-}
+});
