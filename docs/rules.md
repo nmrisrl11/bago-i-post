@@ -33,4 +33,4 @@ The tag picker reserves remaining slots for the official minimum. Pasted text ma
 1. Check the current admin source and record its title, verification date, and member-access link if appropriate.
 2. Update only the affected rules and raise the content revision. Preserve the distinction between confirmed guidance and review items.
 3. Verify a matching and a nonmatching case using synthetic drafts. Review for misplaced post-only rules and duplicates.
-4. Rebuild the app and verify the updated rules. Anyone with access to the build can read the lists. Confirm redistribution with admins before public release. Keep original guides and tracking URLs private.
+4. Rebuild the app and verify the updated rules. Anyone with access to the build can read the lists. The profile is also in public Git history. Redistribution permission remains unconfirmed. Consult the group admins before further distribution. Keep original guides and tracking URLs private.

@@ -60,10 +60,10 @@ Keep the count and roster. Live pointers are out of scope. See the [release revi
 - [x] Add the repository link to About, production page counts to Privacy and Search Console verification to both pages.
 - [x] Cover missing pages, failed startup and in-memory draft recovery in both languages.
 - [x] Audit source references, test-only helpers, assets, documentation links and release claims.
-- [x] Confirm signed-out GitHub access returns 404. The About link indicates that access is required.
+- [x] Verify public GitHub visibility and MIT license detection. About links to the source in both languages.
 - [ ] Verify [hosted recovery and metadata](development.md#release-smoke-checks) on both routes, including the new share image and missing-page responses.
 - [ ] Confirm page views in Vercel and site ownership in Google Search Console.
-- [ ] Confirm permission to distribute the bundled EPH lists before public release.
+- [ ] Resolve redistribution of the EPH lists and guide summaries already visible in the public repository and its history. Confirm separate terms for the two owner-maintained skills.
 - [x] Keep ordinary link warnings in both modes. Leave bare bracketed and spaced addresses unflagged. The 43 app-added keyword forms remain distinct from official entries.
 - [x] Limit planned sharing to EPH. Native outside shares require manual review. Anyone with the URL can read the bundled lists. Check redistribution guidance before wider sharing.
 - [x] Configure [Lefthook and parallel CI checks](development.md#git-hooks-and-ci).

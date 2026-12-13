@@ -10,7 +10,7 @@ Open the [English](https://bago-i-post.vercel.app/) or [Filipino](https://bago-i
 
 A helpful answer is easier to find when people can search for the words they would normally type. Replacing letters with numbers or symbols to get around a rule can make posts and comments harder to read, especially for someone new to the topic.
 
-Bago I-post helps members spot potential issues, rephrase a sentence in their own words, and choose a relevant official hashtag. Clear wording and consistent tags help the next person find the discussion. The **About** dialog explains this goal and links to the [GitHub repository](https://github.com/nmrisrl11/bago-i-post) for people with access. **Review** and **View rules** link to the group’s latest guidance on Facebook in a new tab.
+Bago I-post helps members spot potential issues, rephrase a sentence in their own words, and choose a relevant official hashtag. Clear wording and consistent tags help the next person find the discussion. The **About** dialog explains this goal and links to the [public source code](https://github.com/nmrisrl11/bago-i-post). **Review** and **View rules** link to the group’s latest guidance on Facebook in a new tab.
 
 ## What you can do
 
@@ -159,4 +159,8 @@ Run `npm run build` to generate the files in `dist/`. Run `npm run preview` and 
 
 ## Ownership and license
 
-Bago I-post is maintained by [Nomer Icban Israel](https://github.com/nmrisrl11). Its original software and documentation are available under the [MIT License](LICENSE). See [Third-party notices](THIRD_PARTY_NOTICES.md) for bundled fonts, adapted UI components, and installed agent skills.
+Bago I-post is maintained by [Nomer Icban Israel](https://github.com/nmrisrl11). Its original software and documentation are available under the [MIT License](LICENSE). Keep the copyright and permission notice with copies or substantial portions of the software. The production build includes the license at `/licenses/bago-i-post.txt`.
+
+The project license does not grant rights to third-party material. See [Third-party notices](THIRD_PARTY_NOTICES.md) for fonts, components, skills and group content. Permission to redistribute the El PatronHUB lists remains unconfirmed. Use a synthetic or separately authorized profile for your own distribution.
+
+When reporting a problem, use a fictional draft. Leave real posts, private guides, credentials and identifying screenshots out of public issues and pull requests.

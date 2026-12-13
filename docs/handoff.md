@@ -10,7 +10,7 @@ The update through `db393a4` adds production page counts, a GitHub link in About
 
 1. Check the latest main workflow and follow the [release smoke checks](development.md#release-smoke-checks). Verify both routes, recovery, the rendered share image, analytics and Search Console. Check that the editor still works if presence or analytics is unavailable.
 2. The owner will review the iOS and Android installed icons and the rendered Facebook share card. Fetching the JPEG alone does not test the card. Screen and paper QR scans were confirmed. Native paste, selection, copy, zoom, VoiceOver and TalkBack were waived and remain unverified.
-3. Confirm distribution rights for the bundled EPH profile. Sharing the URL only in EPH leaves the lists readable by anyone with the link. Keep source guides private. The [repository](https://github.com/nmrisrl11/bago-i-post) returned 404 when signed out. The About link requires access. Review history and skill licenses before any visibility change.
+3. Confirm distribution rights for the bundled EPH profile. Sharing the URL only in EPH leaves the lists readable by anyone with the link. Keep source guides private. The [repository](https://github.com/nmrisrl11/bago-i-post) is public and GitHub identifies the MIT license. Group lists and guide summaries are visible in history. Review the [outstanding permissions](../THIRD_PARTY_NOTICES.md#group-content) with the owner.
 4. The owner decides when to announce the app. Gather feedback on Filipino wording and mobile dialogs. Track remaining work in the [release checklist](todo.md) and keep private notes in `docs/todo.local.md`.
 
 ## Implementation notes
@@ -21,6 +21,8 @@ The update through `db393a4` adds production page counts, a GitHub link in About
 - The main bundle still exceeds Vite’s 500 kB warning threshold. Defer splitting and offline launch decisions until after the freeze.
 
 ## Last verification
+
+Run 5 for `6823584` stopped before deployment. The saved-theme test expected a blank page after startup failed. The simulated host tried to load Vercel’s analytics script from disk. Updated tests check the visible fallback and supply an offline response for that script. After the fixes and About update, the production build, formatting, lint, all 88 editor tests and all 18 presence tests passed locally. Verify the next workflow before marking the release live.
 
 Before the final cleanup, the local production build, lint, formatting, 20 unit tests and 12 targeted [recovery cases](../tests/e2e/recovery.spec.ts) passed. The recovery review covered desktop and emulated mobile Chromium, both languages, missing assets and enlarged text. A simulated production origin exercised the page view filter. Live dashboard receipt remains unverified. See the latest CI run for the final snapshot.
 
