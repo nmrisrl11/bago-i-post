@@ -14,20 +14,20 @@
 	},
 	"about": {
 		"title": "About",
-		"heading": "Why we built {{name}}",
-		"description": "We built {{name}} to help group members write clear posts and comments that follow the group’s guidelines.",
+		"heading": "About {{name}}",
+		"description": "Check your Facebook group post or comment before you share it. Your draft stays in this tab.",
 		"items": [
 			{
-				"title": "Keep everyday words readable",
-				"description": "Swapping letters for numbers or symbols to dodge a rule can make a comment hard to read. If a word is flagged, try saying what you mean another way."
+				"title": "Write in your own words",
+				"description": "If a word gets flagged, try another way to say it. Clear spelling helps others find your post later."
 			},
 			{
-				"title": "Make good answers easier to find",
-				"description": "Use plain spelling and a relevant official hashtag so someone searching the group later can find the same question and its answers."
+				"title": "You decide what to share",
+				"description": "Review the suggestions and choose what to change. Only group admins can decide what’s allowed."
 			},
 			{
-				"title": "Review before you share",
-				"description": "Check the latest guidance and decide what to change. You choose what to publish, and group admins make the final moderation decisions."
+				"title": "Open source",
+				"description": "The app’s code is available under the MIT License. You can read it, suggest a fix or build on it."
 			}
 		]
 	},
@@ -246,7 +246,7 @@
 		"title": "Online count",
 		"description": "Tabs in this browser share a temporary name. The online count service limits connections by IP address and session code. Other visitors see only your temporary name and avatar."
 	},
-	"repository": "GitHub (access required)",
+	"repository": "View source on GitHub",
 	"errors": {
 		"missing": "We can’t find that page",
 		"detail": "The link may be incomplete or out of date.",

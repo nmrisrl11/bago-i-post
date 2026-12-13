@@ -8,8 +8,8 @@ import {
 	InfoIcon,
 	UsersIcon,
 	BookOpenIcon,
-	SearchIcon,
-	CheckIcon,
+	ListChecksIcon,
+	CodeXmlIcon,
 	CircleHelpIcon,
 	LockKeyholeIcon,
 	ClipboardIcon,
@@ -105,7 +105,7 @@ export function AppFooter({ group }: { group: string }) {
 						</span>
 					}
 					icon={InfoIcon}
-					icons={[BookOpenIcon, SearchIcon, CheckIcon]}
+					icons={[BookOpenIcon, ListChecksIcon, CodeXmlIcon]}
 				>
 					<Button asChild variant="outline" className="h-auto min-h-11 whitespace-normal">
 						<a href={app.repository} target="_blank" rel="noopener noreferrer">

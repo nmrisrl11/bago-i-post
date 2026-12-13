@@ -19,6 +19,7 @@ for (const language of ["en", "fil"] as const) {
 				app.googleVerification,
 			);
 			await page.getByRole("button", { name: copy.about.title, exact: true }).click();
+			await expect(page.getByRole("dialog")).toContainText("MIT License");
 			await expect(page.getByRole("link", { name: copy.repository })).toHaveAttribute(
 				"href",
 				app.repository,

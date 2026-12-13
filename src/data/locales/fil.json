@@ -14,20 +14,20 @@
 	},
 	"about": {
 		"title": "Tungkol",
-		"heading": "Bakit namin ginawa ang {{name}}",
-		"description": "Ginawa namin ang {{name}} para matulungan ang mga miyembro na magsulat ng malinaw na post at komento na sumusunod sa mga patakaran ng grupo.",
+		"heading": "Tungkol sa {{name}}",
+		"description": "Suriin ang post o komento mo sa grupo sa Facebook bago mo ito ibahagi. Sa tab na ito lang mananatili ang draft mo.",
 		"items": [
 			{
-				"title": "Gawing madaling basahin",
-				"description": "Mahirap basahin ang mga salitang ginagamitan ng numero o simbolo para makalusot sa patakaran. Kung may nakitang bawal na salita, subukang sabihin ito sa ibang paraan."
+				"title": "Gamitin ang sarili mong salita",
+				"description": "Kung may salitang minarkahan, subukang sabihin ito sa ibang paraan. Mas madaling hanapin ang post mo kapag tama ang baybay."
 			},
 			{
-				"title": "Tulungang mahanap ang mga sagot",
-				"description": "Gumamit ng tamang baybay at angkop na opisyal na hashtag para madaling mahanap ng iba ang tanong at mga sagot dito."
+				"title": "Ikaw ang magpapasya",
+				"description": "Piliin kung aling mga mungkahi ang susundin mo. Ang mga admin ng grupo ang magpapasya kung ano ang puwede."
 			},
 			{
-				"title": "Suriin bago ibahagi",
-				"description": "Basahin ang pinakabagong mga patakaran at piliin kung ano ang babaguhin. Ikaw ang magpapasya kung ano ang ipo-post. Ang mga admin ang may huling pasya kung papayagan ito."
+				"title": "Open source",
+				"description": "Sakop ng MIT License ang code ng app. Puwede mo itong basahin, magmungkahi ng pagbabago o gamitin sa sarili mong proyekto."
 			}
 		]
 	},
@@ -246,7 +246,7 @@
 		"title": "Bilang ng online",
 		"description": "Iisa ang pansamantala mong pangalan sa mga tab ng browser na ito. Ginagamit ang IP address at session code para limitahan ang mga koneksyon. Pangalan at avatar mo lang ang nakikita ng iba."
 	},
-	"repository": "GitHub (kailangan ng access)",
+	"repository": "Tingnan ang code sa GitHub",
 	"errors": {
 		"missing": "Hindi namin makita ang pahina",
 		"detail": "Baka kulang o luma na ang link.",
