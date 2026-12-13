@@ -14,7 +14,6 @@
 | [Development](development.md) | Local commands, agent skills, tests, and deployment verification |
 | [Roadmap](roadmap.md) | Feedback collection and features beyond the MVP |
 | [Handoff](handoff.md) | Current state, owner decisions, and where to start |
-
 | [Third-party notices](../THIRD_PARTY_NOTICES.md) | License scope, attribution, and files shipped with the build |
 
 Start with the [agent instructions](../AGENTS.md), then read the MVP and the guide that applies to your change.
