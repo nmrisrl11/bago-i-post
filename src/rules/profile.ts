@@ -98,28 +98,3 @@ export const profileSchema = z
 
 export type RulesProfile = z.infer<typeof profileSchema>;
 export type Mode = "post" | "comment";
-
-export const sampleProfile: RulesProfile = {
-	schemaVersion: 1,
-	id: "sample",
-	name: "Sample rules",
-	revision: "1",
-	verifiedOn: "2026-12-13",
-	sources: [{ id: "sample-guide", title: "Example profile" }],
-	keywords: [
-		{
-			id: "sample-promo",
-			text: "promo",
-			match: "whole-term",
-			scope: "both",
-			sourceId: "sample-guide",
-		},
-	],
-	hashtags: {
-		official: ["#ask", "#tip", "#share"],
-		minimumOfficial: 1,
-		totalLimit: 3,
-		sourceId: "sample-guide",
-	},
-	links: { post: "review", comment: "review" },
-};

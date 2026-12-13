@@ -4,13 +4,14 @@ import { AppFooter } from "@/components/layout/app-footer";
 import { ReviewPanel } from "@/features/editor/review-panel";
 import { DraftEditor } from "@/features/editor/draft-editor";
 import { checkDraft } from "./rules/check-draft";
-import { sampleProfile, type Mode, type RulesProfile } from "./rules/profile";
+import { ephProfile as profile } from "./rules/eph";
+import type { Mode } from "./rules/profile";
 
 export function App() {
+	const [previous, setPrevious] = useState<string | null>(null);
 	const [draft, setDraft] = useState("");
 	const [query, setQuery] = useState("");
 	const [mode, setMode] = useState<Mode>("post");
-	const [profile, setProfile] = useState<RulesProfile>(sampleProfile);
 	const [findings, setFindings] = useState<ReturnType<typeof checkDraft> | null>(null);
 	const [needsCheck, setNeedsCheck] = useState(false);
 	const [status, setStatus] = useState({ message: "", error: false });
@@ -21,18 +22,34 @@ export function App() {
 	}
 
 	function invalidateCheck() {
+		setPrevious(null);
 		setNeedsCheck(needsCheck || findings !== null);
 		setFindings(null);
 		announce("");
 	}
 
-	function updateDraft(text: string) {
+	function updateDraft(text: string, pasted = false) {
 		setDraft(text);
 		invalidateCheck();
+		if (pasted && text.trim()) check(text);
+		if (!text.trim()) setNeedsCheck(false);
 	}
 
-	function check() {
-		const result = checkDraft(draft, mode, profile);
+	function applyEdit(text: string, undo = false) {
+		setPrevious(undo ? null : draft);
+		setDraft(text);
+		setQuery("");
+		if (text.trim()) check(text);
+		else {
+			setFindings(null);
+			setNeedsCheck(false);
+			announce("Draft cleared.");
+		}
+		textarea.current?.focus();
+	}
+
+	function check(text: string) {
+		const result = checkDraft(text, mode, profile);
 		setFindings(result);
 		setNeedsCheck(false);
 		announce(
@@ -55,18 +72,11 @@ export function App() {
 
 	return (
 		<div className="flex min-h-dvh flex-col">
-			<AppHeader
-				profileName={profile.name}
-				onLoad={(next) => {
-					setProfile(next);
-					setQuery("");
-					invalidateCheck();
-				}}
-			/>
-			<main className="workspace mx-2 flex flex-1 flex-col justify-center rounded-2xl border border-border px-3 py-6 sm:mx-3 sm:px-8 sm:py-10">
+			<AppHeader profile={profile} mode={mode} />
+			<main className="workspace mx-2 flex flex-1 flex-col justify-center rounded-[1.75rem] border border-border p-3 sm:mx-3 sm:p-8">
 				<div className="mx-auto w-full max-w-6xl">
 					<h1 className="sr-only">Check your draft before you post.</h1>
-					<div className="grid min-w-0 overflow-clip rounded-xl border border-border bg-card shadow-sm lg:grid-cols-[minmax(0,1.9fr)_minmax(19rem,1fr)]">
+					<div className="grid min-w-0 overflow-clip rounded-2xl border border-border bg-card shadow-sm sm:rounded-3xl lg:grid-cols-[minmax(0,1.9fr)_minmax(19rem,1fr)]">
 						<DraftEditor
 							textarea={textarea}
 							draft={draft}
@@ -80,7 +90,9 @@ export function App() {
 								invalidateCheck();
 							}}
 							onCopy={copy}
-							onCheck={check}
+							onCheck={() => check(draft)}
+							onApply={applyEdit}
+							onUndo={previous === null ? undefined : () => applyEdit(previous, true)}
 							status={status}
 						/>
 						<ReviewPanel
@@ -88,6 +100,9 @@ export function App() {
 							mode={mode}
 							findings={findings}
 							needsCheck={needsCheck}
+							onReplace={(start, end, replacement) =>
+								applyEdit(draft.slice(0, start) + replacement + draft.slice(end))
+							}
 							onSelect={(start, end) => {
 								textarea.current?.focus();
 								textarea.current?.setSelectionRange(start, end);
