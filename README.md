@@ -23,7 +23,7 @@ Bago I-post helps members spot potential issues, rephrase a sentence in their ow
 | **Post and Comment modes** | Switch the checks to match what you're writing. The draft stays in the editor when you switch modes. |
 | **Keyword review** | Open **View rules** to browse the profile. Pasting checks the draft automatically. The checker flags 52 listed terms and 43 related forms. Related forms are extra warnings from the app. Select a match in Review to jump to it and rephrase it yourself. |
 | **Official hashtags** | Choose from up to three suggestions based on words in your post. Search the 70 official tags or type a custom tag in the same field. The picker reserves room for required official tags. Post mode checks the minimum number of distinct official tags and the total cap. |
-| **Link review** | Flag HTTP(S), www and common bare domains according to each mode’s policy. Remove individual links on request. |
+| **Link review** | Flag HTTP(S), www and common bare domains according to each mode’s policy. In Post and Comment, `example.com` is flagged while `example[.]com` and `example . com` are left alone. Remove individual links on request. |
 | **Draft tools** | Preview the exact text, confirm spacing and duplicate post tag cleanup with **Normalize**, or clear the draft. **Undo** restores the last tool edit before further editing. |
 | **Copy draft** | Copy the current plain text, including its spacing and line breaks. The button shows **Copied** on success. If automatic copying is unavailable, **Copy manually** opens with the exact draft selected. |
 | **Theme** | Choose Light, Dark, or System. Both palettes use neutral backgrounds, focus outlines and text selection. System follows the device setting. The flat tab icon follows the active theme in browsers that support SVG favicons. |
@@ -105,7 +105,7 @@ Local installs set up [Lefthook](lefthook.yml) for staged checks and pre-push ve
 | `npm run build` | Write the static production site to `dist/` |
 | `npm run preview` | Serve the production build locally |
 
-Install Playwright's browser binary once with `npx playwright install chromium --only-shell` before running its suite. The browser suite covers checking drafts, recovering from denied clipboard writes, switching modes, reloading rules, selecting matches, comparing cleanup changes, canceling edits, undoing changes, and using the footer and theme controls. See the [release checklist](docs/todo.md) for physical-device and installation checks. For editor setup, fix commands, and project-local Codex skills, see the [development guide](docs/development.md).
+Install Playwright's browser binary once with `npx playwright install chromium --only-shell` before running its suite. The browser suite covers checking drafts, recovering from denied clipboard writes, switching modes, reloading rules, selecting matches, comparing cleanup changes, canceling edits, undoing changes, and using the footer and theme controls. The [release review](docs/release-review.md) covers enlarged text, reduced motion, stale announcements and long drafts. See the [release checklist](docs/todo.md) for installed icons and the Facebook preview. For editor setup, fix commands, and project-local Codex skills, see the [development guide](docs/development.md).
 
 A static host can serve the build from `dist/`. Keep `dist/licenses/` with the published files. GitHub Actions deploys the tested static files to Vercel. The presence Worker stays outside this deployment.
 

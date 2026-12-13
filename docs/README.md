@@ -1,6 +1,6 @@
 # Bago I-post documentation
 
-**Status** · The bilingual editor is deployed on Vercel. Profile review and the community announcement remain open.
+**Status** · The bilingual editor and hosted presence are live. Features are frozen. The owner will check installed icons and the Facebook preview later.
 
 | Guide | Use it for |
 | --- | --- |
@@ -12,8 +12,9 @@
 | [Data schema](data-schema.md) | Rule profiles, profile validation, and checker results |
 | [Implementation plan](implementation-plan.md) | Build sequence and phase exit criteria |
 | [Development](development.md) | Local commands, agent skills, tests, and deployment verification |
-| [Presence audit](presence-audit.md) | Local stress test, payload measurements and free-tier estimates |
+| [Presence audit](presence-audit.md) | Local stress tests, hosted rate limits, measured usage and free-tier estimates |
 | [Roadmap](roadmap.md) | Feedback collection and features beyond the MVP |
+| [Release review](release-review.md) | Accessibility findings, Filipino copy, long drafts and device checks |
 | [Todo](todo.md) | Completed editor work and remaining release checks |
 | [Handoff](handoff.md) | Current state, owner decisions, and where to start |
 | [Third-party notices](../THIRD_PARTY_NOTICES.md) | License scope, attribution, and files shipped with the build |

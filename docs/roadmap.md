@@ -2,6 +2,8 @@
 
 ## First release and feedback
 
+New features are frozen for the community release. Keep presence limited to the count and roster. Live visitor pointers are out of scope. Prioritize the [release review](release-review.md) and regression checks.
+
 The owner will polish the app and share it with El PatronHUB members if it is ready. The first question is whether members can check and improve a draft on their own. Useful feedback includes a word flagged in context, a confusing result, a missing group rule, or a mobile editing issue. Ask for a short example when needed and encourage members to remove personal information.
 
 ## Candidate follow-ups
