@@ -12,7 +12,11 @@
 | Primary type | Instrument Sans with a system sans-serif fallback |
 | Monospace type | IBM Plex Mono with a system monospace fallback |
 
-Use CSS custom properties and Tailwind v4 theme tokens for shared styling, shadcn/ui with Radix for primitives, and CSS Modules for bespoke styles. Verify contrast for actual text and control states before committing color combinations.
+Use CSS custom properties and Tailwind v4 theme tokens for shared styling, shadcn/ui with Radix for primitives, and the main stylesheet's components layer for review accents. Verify contrast for actual text and control states before committing color combinations.
+
+The editor defaults to System and follows changes to the device appearance. The header's **Theme** control also offers Light and Dark. Both palettes have semantic colors for scrollbars, selected text, review messages, and focus.
+
+On fine-pointer devices, the page and draft editor use rounded scrollbar thumbs on transparent tracks where supported. Hover and drag use stronger theme colors. The page reserves its scrollbar gutter to keep the layout steady as results appear. Touch and forced-colors modes use native scrollbars. Forced-colors mode also uses native text selection colors.
 
 ## Typography
 
@@ -27,7 +31,7 @@ Use CSS custom properties and Tailwind v4 theme tokens for shared styling, shadc
 
 Use Instrument Sans with tabular numerals for the hashtag counter. Keep editable drafts and full finding explanations in Instrument Sans. Use system fallbacks while fonts load.
 
-For the web build, self-host the Instrument Sans variable WOFF2 in normal style and the IBM Plex Mono regular WOFF2. Include their license notices and use font-display: swap. Check the wordmark, editor, and status labels on mobile and at browser zoom.
+For the web build, self-host the Instrument Sans variable WOFF2 in normal style and the IBM Plex Mono regular WOFF2. Include their license notices. Preload the Latin Instrument Sans face used by the initial screen. Use `font-display: optional` so slow font loads leave text in the system fallback for that page view. Check the wordmark, editor, and status labels on mobile and at browser zoom.
 
 ## Icons
 

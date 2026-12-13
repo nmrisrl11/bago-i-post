@@ -16,6 +16,7 @@ The core editor is ready to try locally with the included **Sample rules** profi
 | **Link review** | Flag URL-like text beginning with `https://`, `http://`, or `www.` when link review is enabled for the current mode. |
 | **Local rules import** | Load a versioned group JSON file. A failed import gives an explanation and keeps the current profile active. |
 | **Copy draft** | Copy the current plain text, including its spacing and line breaks. If the browser blocks clipboard access, the app selects the draft for manual copying. |
+| **Theme** | Use Light, Dark, or System appearance. System follows the device setting. |
 
 ## Try the sample workflow
 
@@ -32,7 +33,7 @@ The bundled profile is synthetic. To check another group's guidance, select **Lo
 
 El PatronHUB inspired the app. Its member-only rules profile is intended for local import once its distribution is agreed. See the [rules guide](docs/rules.md) for the verified policy notes, remaining link questions, and profile maintenance workflow.
 
-Drafts and imported profiles stay in memory in the current browser tab. Reloading clears them. The checker works without a Facebook login, and you decide what to paste and publish. The checks cover plain text and the active profile. Attachments, Facebook share cards, link previews, and whether a tag suits the topic require human review. Group admins make the final moderation decisions.
+Drafts and imported profiles stay in memory in the current browser tab. Reloading clears them. Your browser saves the theme preference locally. The checker works without a Facebook login, and you decide what to paste and publish. The checks cover plain text and the active profile. Attachments, Facebook share cards, link previews, and whether a tag suits the topic require human review. Group admins make the final moderation decisions.
 
 ## Run locally
 
@@ -57,7 +58,7 @@ Open the URL printed by Vite. If PowerShell blocks the npm script shim, use `npm
 | `npm run build` | Write the static production site to `dist/` |
 | `npm run preview` | Serve the production build locally |
 
-Install Playwright's browser binary once with `npx playwright install chromium --only-shell` before running its suite. The browser scenarios cover checking and revising a draft, copying it, switching modes, and recovering from an invalid profile import. For editor setup, fix commands, and project-local Codex skills, see the [development guide](docs/development.md).
+Install Playwright's browser binary once with `npx playwright install chromium --only-shell` before running its suite. The browser scenarios cover checking and revising a draft, copying it, switching modes, recovering from an invalid profile import, and restoring and switching themes. For editor setup, fix commands, and project-local Codex skills, see the [development guide](docs/development.md).
 
 A static host can serve the build from `dist/`. Keep `dist/licenses/` with the published files. Deployment and automation are tracked as release work.
 
@@ -66,7 +67,7 @@ A static host can serve the build from `dist/`. Keep `dist/licenses/` with the p
 | Area | Tools |
 | --- | --- |
 | App and build | React 19, TypeScript, Vite, and browser-local React state |
-| Interface | Tailwind CSS v4, shadcn/ui with Radix, Lucide, and CSS Modules |
+| Interface | Tailwind CSS v4, shadcn/ui with Radix, and Lucide |
 | Rules and validation | TypeScript matchers and Zod for v1 profile imports |
 | Fonts | Self-hosted Instrument Sans and IBM Plex Mono |
 | Quality | Oxfmt, Oxlint, Tailwind lint, Vitest, and Playwright |
@@ -80,7 +81,7 @@ The [editor](src/app.tsx) manages draft state, profile selection, and clipboard 
 | [Documentation index](docs/README.md) | Full map of product, design, and engineering guides |
 | [MVP](docs/mvp.md) and [implementation plan](docs/implementation-plan.md) | Member flow, acceptance cases, and release phases |
 | [Rules guide](docs/rules.md) and [data schema](docs/data-schema.md) | Rule behavior and the import format |
-| [Brand](docs/brand.md) and [design system](docs/design-system.md) | Voice, typography, palette, and interface conventions |
+| [Brand](docs/brand.md), [visual sheet](docs/brand-sheet.png), and [design system](docs/design-system.md) | Hashtag Check artwork, voice, typography, palette, and interface conventions |
 | [Architecture](docs/architecture.md) and [development](docs/development.md) | Code layout, data flow, tooling, and checks |
 | [Roadmap](docs/roadmap.md) and [handoff](docs/handoff.md) | Current status and release priorities |
 | [Agent instructions](AGENTS.md) | Project conventions and skill selection |

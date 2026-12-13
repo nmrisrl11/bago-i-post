@@ -2,7 +2,7 @@
 
 ## Stack
 
-React and TypeScript provide the editor and results interface. Vite produces a static build. Use npm, Tailwind CSS v4 through its Vite plugin, and shadcn/ui Radix Nova primitives. CSS Modules handle the logo and review accents. Zod validates imported profiles, Lucide supplies interface icons, and Fontsource serves the brand fonts locally. Vitest tests the checker and Playwright tests the browser flow. GitHub and Vercel are the proposed source and hosting workflow. Figma is the design workspace when visual mockups are needed.
+React and TypeScript provide the editor and results interface. Vite produces a static build. Use npm, Tailwind CSS v4 through its Vite plugin, and shadcn/ui Radix Nova primitives. The header pairs the Hashtag Check WebP with live text. The main stylesheet holds review accents. Zod validates imported profiles, Lucide supplies interface icons, and Fontsource serves the brand fonts locally. Vitest tests the checker and Playwright tests the browser flow. GitHub and Vercel are the proposed source and hosting workflow. Figma is the design workspace when visual mockups are needed.
 
 ## Source layout
 
@@ -12,9 +12,11 @@ src/
   components/ui/  Local shadcn components
   rules/        Profile types, import validation, matching, and synthetic sample
   styles/
-    index.css   Tailwind entry point and global defaults
+    index.css   Tailwind entry point, global defaults, and editor component styles
     tokens.css  Brand tokens and Tailwind theme mappings
-    app.module.css  Wordmark and review styles
+    browser.css  Page canvas and selection styles
+    scrollbars.css  Page and draft scrollbar styles
+    fonts.css   Self-hosted font faces and loading behavior
 tests/
   unit/         Profile and matcher behavior
   e2e/          Member workflow and recovery
@@ -35,3 +37,5 @@ Use React component state for the draft, active profile, mode, and review. This 
 ## Privacy and deployment
 
 Drafts and imported files stay local and in memory in the first release. A reload clears them. The public host serves the site, fonts, and approved bundled assets. A review of the production build should confirm that draft text and imported profile contents stay out of requests and that only intended rules ship. Keep authentication and a hosted database for a later, owner-approved admin workflow.
+
+The theme preference is stored locally under `bago-i-post-theme`. The document head restores an explicit preference before the stylesheet paints. CSS follows the system preference when System is selected or storage is unavailable. The stylesheet link uses Vite's `?direct` request in development so the response is served as CSS. The production build rewrites it to a hashed CSS asset.

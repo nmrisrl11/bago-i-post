@@ -17,6 +17,8 @@ Use Node.js 24 or newer and run npm ci to install the project's pinned dependenc
 
 Use `npm run lint:all` to run both Oxlint and tailwind-lint. Oxfmt handles formatting. Install the headless Chromium build with `npx playwright install chromium --only-shell` before the browser suite. Use `npm run ui -- add <component>` to install additional shadcn components only as needed. The lockfile records the exact dependency graph.
 
+If a refresh shows another project's tab title and an unstyled editor, check **Application → Service workers** in Chromium DevTools. A worker from a previous project can still control the same localhost port. Test with **Bypass for network**, then restore the setting. If that resolves the issue, use a different port or unregister the obsolete worker for that origin.
+
 The npm overrides keep tailwind-lint's language service on patched PostCSS and selector parser versions. Recheck the lint command and advisory report when updating tailwind-lint. The browser checker uses no CSS parsing of member drafts.
 
 ## Editor and formatting
@@ -56,7 +58,7 @@ Review updated skill files and the lockfile together. App dependencies are manag
 
 ## Current test coverage
 
-Vitest covers whole-term matching and UTF-16 offsets, hashtag limits and modes, link findings and URL fragments, and profile validation. Playwright runs two scenarios in desktop and mobile Chromium configurations. The tests cover the check, edit, and copy flow, switching modes, and keeping the active profile after an invalid import.
+Vitest covers whole-term matching and UTF-16 offsets, hashtag limits and modes, link findings and URL fragments, and profile validation. Playwright runs the check, edit, and copy flow, mode changes, invalid import recovery, and theme behavior in desktop and mobile Chromium. The theme tests cover system changes, manual overrides, selection and scrollbar colors, and restoring a saved theme before the editor loads.
 
 ## Release verification
 
