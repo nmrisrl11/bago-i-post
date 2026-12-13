@@ -2,9 +2,32 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @import "./tokens.css";
+@import "./fonts.css";
+@import "./browser.css";
+@import "./scrollbars.css";
+
+@custom-variant dark {
+	&:where([data-theme="dark"], [data-theme="dark"] *) {
+		@slot;
+	}
+
+	@media (prefers-color-scheme: dark) {
+		&:where(:root:not([data-theme]), :root:not([data-theme]) *) {
+			@slot;
+		}
+	}
+}
 
 @layer base {
 	body {
 		@apply bg-background font-sans text-foreground antialiased;
+	}
+}
+
+@layer components {
+	.review-finding {
+		border-color: var(--review-border);
+		background: var(--review);
+		color: var(--review-ink);
 	}
 }

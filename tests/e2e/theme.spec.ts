@@ -1,0 +1,75 @@
+import { expect, test } from "@playwright/test";
+
+test("follows the system theme and keeps the draft when switching", async ({ page }) => {
+	await page.emulateMedia({ colorScheme: "light" });
+	await page.goto("/");
+	const theme = page.getByRole("combobox", { name: "Theme" });
+	const root = page.locator("html");
+	const draft = page.getByRole("textbox", { name: "Your draft" });
+	await expect(theme).toHaveValue("system");
+	await expect(root).toHaveCSS("background-color", "rgb(247, 246, 242)");
+	const lightSelection = await draft.evaluate(
+		(element) => getComputedStyle(element, "::selection").backgroundColor,
+	);
+	expect(lightSelection).toBe("rgb(189, 232, 220)");
+
+	await draft.fill("Any tips for organizing photos?");
+	await page.emulateMedia({ colorScheme: "dark" });
+	await expect(root).toHaveCSS("background-color", "rgb(21, 32, 29)");
+	const darkSelection = await draft.evaluate(
+		(element) => getComputedStyle(element, "::selection").backgroundColor,
+	);
+	expect(darkSelection).toBe("rgb(164, 229, 212)");
+
+	await theme.selectOption("light");
+	await expect(root).toHaveCSS("background-color", "rgb(247, 246, 242)");
+	await theme.selectOption("dark");
+	await page.emulateMedia({ colorScheme: "light" });
+	await expect(root).toHaveCSS("background-color", "rgb(21, 32, 29)");
+	await theme.selectOption("system");
+	await expect(root).toHaveCSS("background-color", "rgb(247, 246, 242)");
+	await expect(draft).toHaveValue("Any tips for organizing photos?");
+});
+
+test("styles page and draft scrollbars for fine pointers", async ({ page, isMobile }) => {
+	await page.emulateMedia({ colorScheme: "light" });
+	await page.goto("/");
+	const root = page.locator("html");
+	const draft = page.getByRole("textbox", { name: "Your draft" });
+	await expect(root).toHaveCSS("scrollbar-gutter", isMobile ? "auto" : "stable");
+
+	const scrollbar = await draft.evaluate((element) => {
+		const track = getComputedStyle(element, "::-webkit-scrollbar");
+		const thumb = getComputedStyle(element, "::-webkit-scrollbar-thumb");
+		return { width: track.width, color: thumb.backgroundColor, radius: thumb.borderTopLeftRadius };
+	});
+	if (isMobile) {
+		expect(scrollbar.width).toBe("auto");
+		return;
+	}
+
+	expect(scrollbar).toEqual({ width: "12px", color: "rgb(117, 134, 124)", radius: "9999px" });
+	await page.emulateMedia({ colorScheme: "dark" });
+	expect(
+		await draft.evaluate(
+			(element) => getComputedStyle(element, "::-webkit-scrollbar-thumb").backgroundColor,
+		),
+	).toBe("rgb(145, 168, 156)");
+	await page.emulateMedia({ forcedColors: "active" });
+	await expect(root).toHaveCSS("scrollbar-gutter", "auto");
+});
+
+test("applies a saved theme before the editor JavaScript runs", async ({ page }) => {
+	await page.emulateMedia({ colorScheme: "light" });
+	await page.goto("/");
+	await page.getByRole("combobox", { name: "Theme" }).selectOption("dark");
+
+	await page.route("**/assets/*.js", (route) => route.abort());
+	await page.reload();
+	await expect(page.locator("#root")).toBeEmpty();
+	await expect(page.locator("html")).toHaveCSS("background-color", "rgb(21, 32, 29)");
+
+	await page.unroute("**/assets/*.js");
+	await page.reload();
+	await expect(page.getByRole("combobox", { name: "Theme" })).toHaveValue("dark");
+});

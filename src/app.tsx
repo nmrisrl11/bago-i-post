@@ -1,11 +1,11 @@
 import { useRef, useState, type ChangeEvent } from "react";
 import { CheckIcon, ClipboardIcon, HashIcon, TriangleAlertIcon, UploadIcon } from "lucide-react";
+import { ThemeSelect } from "./components/theme-select";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { checkDraft, hashtagCount } from "./rules/check-draft";
 import { profileSchema, sampleProfile, type Mode, type RulesProfile } from "./rules/profile";
-import styles from "./styles/app.module.css";
 
 export function App() {
 	const [draft, setDraft] = useState("");
@@ -109,6 +109,7 @@ export function App() {
 						<Button variant="outline" type="button" onClick={() => fileInput.current?.click()}>
 							<UploadIcon aria-hidden="true" /> Load rules
 						</Button>
+						<ThemeSelect />
 					</div>
 				</div>
 			</header>
@@ -236,7 +237,7 @@ export function App() {
 											return (
 												<li
 													key={finding.id}
-													className={`${styles.review} flex gap-2.5 rounded-md border p-3 text-sm`}
+													className="review-finding flex gap-2.5 rounded-md border p-3 text-sm"
 												>
 													<TriangleAlertIcon
 														className="mt-0.5 shrink-0"

@@ -1,0 +1,12 @@
+@layer base {
+	:root {
+		background-color: var(--background);
+	}
+
+	@media (forced-colors: none) {
+		::selection {
+			background-color: var(--selection);
+			color: var(--selection-ink);
+		}
+	}
+}
