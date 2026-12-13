@@ -33,7 +33,8 @@ Keep the count and roster. Live pointers are out of scope. See the [release revi
 - [x] Cover paste review, literal fragments, per-mode links, mixed tags, preview, normalization and undo.
 - [x] Cover blocked clipboard access, read-only selection, recovery, stale requests and button feedback in Playwright.
 - [x] Record the owner’s decision to skip native paste, selection, copy, zoom, VoiceOver and TalkBack checks for this release. These remain unverified.
-- [ ] Verify the home screen icon on iOS and the masked launcher icon on Android.
+- [x] Owner verified the iOS Home Screen and Android masked launcher icons.
+- [ ] Retest the installed iPhone header in both themes after deploying the safe area change.
 
 ## Local presence
 
@@ -54,6 +55,15 @@ Keep the count and roster. Live pointers are out of scope. See the [release revi
 - [x] Obtain rollout approval and configure VITE_PRESENCE_URL for Vercel Production only.
 - [x] Verify [6268454 in production](handoff.md#last-verification) on both routes at 320 and 1280 px, including privacy, roster sharing, keyboard focus, offline editing, reconnects and a simulated Worker outage.
 
+## EPH redistribution
+
+- [ ] Confirm permission for public source, history and hosted distribution of the EPH lists and guide summaries. The decision is pending. Keep original guides private.
+- [x] Owner approved public inclusion of both owner-maintained skills in this repository.
+
+**Proposed fallback if permission is declined** · Keep the open-source app and remove EPH material from the default build, source and docs. Use synthetic test data. Keep generic writing tools, link detection and hashtag cleanup. Remove claims that group rules or official tags were checked when no profile is active. Consider optional local import of independently authorized profiles later. Drafts must stay in the browser.
+
+With owner approval, plan cleanup of Git history, historical deployments, releases and caches. Check forks and copies separately. Removing files from the latest commit alone leaves older versions available.
+
 ## First community release
 
 - [x] Refresh the slogan, localized descriptions, Open Graph artwork, brand sheet and CI asset checks.
@@ -61,9 +71,10 @@ Keep the count and roster. Live pointers are out of scope. See the [release revi
 - [x] Cover missing pages, failed startup and in-memory draft recovery in both languages.
 - [x] Audit source references, test-only helpers, assets, documentation links and release claims.
 - [x] Verify public GitHub visibility and MIT license detection. About links to the source in both languages.
-- [ ] Verify [hosted recovery and metadata](development.md#release-smoke-checks) on both routes, including the new share image and missing-page responses.
-- [ ] Confirm page views in Vercel and site ownership in Google Search Console.
-- [ ] Resolve redistribution of the EPH lists and guide summaries already visible in the public repository and its history. Confirm separate terms for the two owner-maintained skills.
+- [x] Verify [run 6](https://github.com/nmrisrl11/bago-i-post/actions/runs/49110217982) deployed `0453ff2`. Both live routes passed About, GitHub link, verification tag, share URL and localized missing-page checks.
+- [x] Owner verified the hosted JPEG.
+- [ ] Finish the [release smoke checks](development.md#release-smoke-checks) for production recovery and outgoing analytics with a synthetic draft.
+- [x] Owner confirmed Vercel page views and Google Search Console ownership.
 - [x] Keep ordinary link warnings in both modes. Leave bare bracketed and spaced addresses unflagged. The 43 app-added keyword forms remain distinct from official entries.
 - [x] Limit planned sharing to EPH. Native outside shares require manual review. Anyone with the URL can read the bundled lists. Check redistribution guidance before wider sharing.
 - [x] Configure [Lefthook and parallel CI checks](development.md#git-hooks-and-ci).
@@ -71,7 +82,7 @@ Keep the count and roster. Live pointers are out of scope. See the [release revi
 - [x] Confirm the [first hosted run](https://github.com/nmrisrl11/bago-i-post/actions/runs/49092338913) deployed once through Actions after all checks passed.
 - [x] Verify npm, TypeScript and Chromium cache reuse and a single successful production deployment on the [follow-up run](https://github.com/nmrisrl11/bago-i-post/actions/runs/49092707362).
 - [x] Verify localized titles, canonical URLs, share image and discovery files on the deployed host.
-- [ ] Check the rendered share card in Facebook before the group announcement.
+- [x] Owner verified the rendered Facebook share card.
 - [x] Verify the [production rollout](https://github.com/nmrisrl11/bago-i-post/actions/runs/49102127959), both language pages, asset caching and discovery files.
 - [ ] Owner decides when to announce the app and invite feedback.
 
