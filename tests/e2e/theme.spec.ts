@@ -6,7 +6,7 @@ test("follows the system theme and keeps the draft when switching", async ({ pag
 	const theme = page.getByRole("combobox", { name: "Theme" });
 	const root = page.locator("html");
 	const draft = page.getByRole("textbox", { name: "Your draft" });
-	await expect(theme).toHaveValue("system");
+	await expect(theme).toHaveText("System");
 	await expect(root).toHaveCSS("background-color", "rgb(250, 250, 250)");
 	await expect(draft).toHaveCSS("background-color", "rgb(255, 255, 255)");
 	const lightSelection = await draft.evaluate(
@@ -23,12 +23,15 @@ test("follows the system theme and keeps the draft when switching", async ({ pag
 	);
 	expect(darkSelection).toBe("rgb(164, 229, 212)");
 
-	await theme.selectOption("light");
+	await theme.click();
+	await page.getByRole("option", { name: "Light" }).click();
 	await expect(root).toHaveCSS("background-color", "rgb(250, 250, 250)");
-	await theme.selectOption("dark");
+	await theme.click();
+	await page.getByRole("option", { name: "Dark" }).click();
 	await page.emulateMedia({ colorScheme: "light" });
 	await expect(root).toHaveCSS("background-color", "rgb(10, 10, 10)");
-	await theme.selectOption("system");
+	await theme.click();
+	await page.getByRole("option", { name: "System" }).click();
 	await expect(root).toHaveCSS("background-color", "rgb(250, 250, 250)");
 	await expect(draft).toHaveValue("Any tips for organizing photos?");
 });
@@ -64,7 +67,8 @@ test("styles page and draft scrollbars for fine pointers", async ({ page, isMobi
 test("applies a saved theme before the editor JavaScript runs", async ({ page }) => {
 	await page.emulateMedia({ colorScheme: "light" });
 	await page.goto("/");
-	await page.getByRole("combobox", { name: "Theme" }).selectOption("dark");
+	await page.getByRole("combobox", { name: "Theme" }).click();
+	await page.getByRole("option", { name: "Dark" }).click();
 
 	await page.route("**/assets/*.js", (route) => route.abort());
 	await page.reload();
@@ -73,5 +77,5 @@ test("applies a saved theme before the editor JavaScript runs", async ({ page })
 
 	await page.unroute("**/assets/*.js");
 	await page.reload();
-	await expect(page.getByRole("combobox", { name: "Theme" })).toHaveValue("dark");
+	await expect(page.getByRole("combobox", { name: "Theme" })).toHaveText("Dark");
 });
