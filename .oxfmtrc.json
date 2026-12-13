@@ -1,0 +1,33 @@
+{
+	"$schema": "./node_modules/oxfmt/configuration_schema.json",
+	"endOfLine": "lf",
+	"printWidth": 100,
+	"tabWidth": 2,
+	"useTabs": true,
+	"semi": true,
+	"singleQuote": false,
+	"jsxSingleQuote": false,
+	"trailingComma": "all",
+	"bracketSpacing": true,
+	"arrowParens": "always",
+	"sortTailwindcss": {
+		"stylesheet": "./src/styles/index.css",
+		"functions": ["clsx", "cn", "cva"],
+		"preserveWhitespace": true
+	},
+	"ignorePatterns": [
+		".agents/**",
+		"node_modules/**",
+		"dist/**",
+		"coverage/**",
+		"playwright-report/**",
+		"test-results/**",
+		"blob-report/**",
+		"docs/**",
+		"AGENTS.md",
+		"README.md",
+		"package-lock.json",
+		"skills-lock.json",
+		"public/licenses/**"
+	]
+}
