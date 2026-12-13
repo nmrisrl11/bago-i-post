@@ -1,6 +1,6 @@
 # Bago I-post documentation
 
-**Status** · Scaffold and sample checker are in place. The first community release is pending.
+**Status** · The editor and built-in El PatronHUB checks are in place. The first community release is pending.
 
 | Guide | Use it for |
 | --- | --- |
@@ -9,7 +9,7 @@
 | [Brand](brand.md) · [Visual sheet](brand-sheet.png) | Product identity, voice, logo, favicon, and discovery copy |
 | [Design system](design-system.md) | Tokens, layout, editor, and accessibility |
 | [Architecture](architecture.md) | Stack, browser data flow, and module boundaries |
-| [Data schema](data-schema.md) | Rule profiles, import validation, and checker results |
+| [Data schema](data-schema.md) | Rule profiles, profile validation, and checker results |
 | [Implementation plan](implementation-plan.md) | Build sequence and phase exit criteria |
 | [Development](development.md) | Local commands, agent skills, tests, and deployment verification |
 | [Roadmap](roadmap.md) | Feedback collection and features beyond the MVP |

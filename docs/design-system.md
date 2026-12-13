@@ -11,15 +11,18 @@
 | Primary button text | #FFFFFF | #171717 |
 | Secondary text | #525252 | #A3A3A3 |
 | Panel borders | #E5E5E5 | #292929 |
-| Input borders | #929292 | #696969 |
-| Focus and selected mode | #0F766E | #5EEAD4 |
+| Input borders | #D2D2D2 | #424242 |
+| Focus ring | #525252 | #D4D4D4 |
+| Active tab | #FFFFFF | #404040 |
+| Selected text background | #D4D4D4 | #525252 |
+| Dialog backdrop | Black at 26% | Black at 54% |
 | Clean result text | #166534 | #86EFAC |
 | Review text | #65400C | #FFDB9C |
 | Error text | #A8271C | #FFAAA0 |
 
-Use neutral surfaces to keep the draft prominent. Teal identifies keyboard focus, selected text and the current mode. Pair green clean results and amber review findings with icons and explanations. Explain failed imports and copy actions in red status text.
+Use a 2 px focus outline with a 1 px offset on text fields. Increase input border contrast when the device requests it. Use neutral surfaces to keep the draft prominent. Use neutral contrast for focus, selection and active tabs. Use a theme-aware tint without blur on all modal backdrops. Pair green clean results and amber review findings with icons and explanations. Explain copy failures in red status text.
 
-Use CSS custom properties and Tailwind v4 theme tokens for shared styling, shadcn/ui with Radix for primitives, and the main stylesheet's components layer for review accents. Verify contrast for actual text and control states before committing color combinations.
+Use CSS custom properties and Tailwind v4 theme tokens for shared styling, shadcn/ui with Radix for primitives, and semantic theme tokens for review accents. Verify contrast for actual text and control states before committing color combinations.
 
 The editor defaults to System and follows changes to the device appearance. The header's **Theme** control also offers Light and Dark. Both palettes have semantic colors for scrollbars, selected text, review messages, and focus.
 
@@ -54,14 +57,15 @@ Set aria-hidden on decorative icons beside a visible label such as **Copy draft*
 
 ## Layout and interaction
 
-Use a compact header with the brand link, profile name, Load rules and Theme. At narrow widths, place the profile and import action on a second row. Frame the main workspace with a rounded inset and subtle dot pattern. Keep the draft and review on a single surface with a divider. The footer opens Privacy and How it works in accessible dialogs.
+Use a compact header with the brand link, profile name, View rules and Theme. At narrow widths, place the group name and rules action on a second row. Use a 28 px workspace radius and a 16 px inner panel radius with 12 px padding on narrow screens. Increase the panel radius to 24 px on larger screens. Frame the main workspace with a rounded inset and subtle dot pattern. Keep the draft and review on a single surface with a divider. The footer opens Privacy with icon-led explanations and How it works with numbered steps.
 
 - Put the rules label, mode, draft field, check, and copy in a predictable order. Use a single-column layout on narrow screens. Align the results beside the textarea only when both columns remain comfortable.
-- Give the textarea a visible label and preserve native keyboard selection and undo. Use text and a short snippet in each finding. A jump control focuses the textarea and selects the precise occurrence.
-- Keep the hashtag picker searchable and operable with keyboard and touch. Display count and cap together in Post mode and use the current profile's label.
+- Keep Preview, Normalize, Clear and one-step Undo beside the textarea. Review includes a quiet reminder to check official posts. Group findings by category and show shared guidance once. Keep every match selectable. Pair each link with its own Remove action and keep the full address accessible when truncated.
+- Let the draft field grow with its content using `field-sizing-content` and `resize-none`. Give the textarea a visible label and preserve native keyboard selection and undo. Use text and a short snippet in each finding. A jump control focuses the textarea and selects the precise occurrence.
+- Use shadcn Scroll Area for hashtag choices and rules. Keep search above the scrolling content. Use the same rounded hashtag shape for picker buttons and read-only badges. Separate post keywords and hashtags into searchable tabs. Sort both lists A–Z, ignoring case and punctuation. Use spacing to separate keywords and the rules reminder. Keep the hashtag picker searchable and operable with keyboard and touch. Display count and cap together in Post mode and use the current profile's label.
 - Provide visible focus, readable text at zoom, and sufficient touch target spacing. Color pairs with words or icons for status. Announce a completed check or copy through a polite live region, and avoid announcements on every keystroke.
 - Use a brief, restrained transition for state changes and honor reduced-motion preferences. Keep action labels visible where an icon would be ambiguous.
 
 ## States to design
 
-Sketch the empty editor, checked draft, findings, stale result, missing profile, import failure, and clipboard failure. Check the mobile layout with the keyboard open and the editor populated with several paragraphs. Use synthetic text in Figma and shared screenshots.
+Sketch the empty editor, checked draft, findings, stale result, and clipboard failure. Check the mobile layout with the keyboard open and the editor populated with several paragraphs. Use synthetic text in Figma and shared screenshots.

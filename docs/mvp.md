@@ -6,19 +6,19 @@ Help a member draft a readable Facebook post or comment, see which published gro
 
 ## Member flow
 
-1. Open the editor and see the active rules profile. First-time visitors can try an explicitly labeled sample or load a locally shared group profile.
+1. Open the editor and see the active rules profile. El PatronHUB checks apply immediately. Open **View rules** for the current mode.
 2. Choose **Post** or **Comment**. Type or paste plain text. Switching modes preserves the draft and clears stale results.
-3. Select **Check draft**. Show the findings with matched text, a short reason, and the applicable source where available. A user can jump to a reported match.
+3. Paste to check automatically or select **Check draft** after typing. Show the findings with matched text, a short reason, and the applicable source where available. A user can jump to a reported match.
 4. In Post mode, search the official hashtag list and choose a tag to insert. Show the current count and flag a missing official tag or a count above the active limit.
 5. Edit and check again. If matches are pending a recheck, say so. Keep **Copy draft** available for nonempty drafts even with findings.
 6. Copy the exact current plain text. If clipboard access fails, keep the text selected or give clear manual-copy instructions.
 
 ## First release
 
-- One responsive editor with post and comment modes, local rules-profile import, findings, and copy feedback.
-- Known keyword checks, official hashtag checks for posts, and review findings for HTTP, HTTPS, and `www.` text when enabled in the profile.
-- Empty, unchecked, needs recheck, clean, findings, import error, and copy error states.
-- Browser-only rules and draft processing. A synthetic sample profile is suitable for public builds. EPH distribution follows [the rules guide](rules.md).
+- One responsive editor with post and comment modes, built-in EPH rules, findings, and copy feedback.
+- Known keyword checks, official hashtag checks for posts, and review findings for HTTP, HTTPS, `www.` and common bare domains when enabled in the profile.
+- Empty, unchecked, needs recheck, clean, findings, and copy error states.
+- Browser-only rules and draft processing. EPH distribution follows [the rules guide](rules.md).
 
 ## Acceptance
 
@@ -29,10 +29,11 @@ Help a member draft a readable Facebook post or comment, see which published gro
 | Post with three personal tags | Missing official tag finding |
 | Post with four tags including an official one | Hashtag count finding |
 | Comment with zero hashtags | No hashtag requirement |
+| Related form in a post or comment | Show the listed term and select the full matched form. Leave unrelated longer words clear. |
 | Draft with a listed word in ordinary usage | Shows the occurrence and links to the source when the profile supplies a URL |
 | Draft with a clickable URL under uncertain policy | Review finding with clear wording |
 | Draft edited after checking | Previous result is cleared or marked stale |
-| Invalid profile import | Describes the issue and keeps the previously active profile |
+| Refresh | Draft clears and El PatronHUB checks remain active |
 | Clipboard failure | Draft remains available and manual copy is possible |
 
-Text cleanup, templates, approved link-format guidance, and a profile maintenance workflow are candidates for later releases. See the [roadmap](roadmap.md).
+Preview, confirmed whitespace and duplicate post tag cleanup, clear and one-step undo are available. Templates, approved link-format guidance, and a profile maintenance workflow are candidates for later releases. See the [roadmap](roadmap.md).

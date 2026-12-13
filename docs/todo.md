@@ -2,10 +2,15 @@
 
 ## Editor
 
+- [x] Check selected keyword variants in posts and comments while preserving original text ranges.
+- [x] Soften field borders, align inset radii, group review messages and restructure Privacy and How it works.
+- [x] Use neutral controls, tinted dialog backdrops, and shadcn scroll areas for the picker and rules browser.
 - [x] Separate shared layout, editor components and reusable shadcn controls.
 - [x] Add the inset workspace, responsive header, and Privacy and How it works dialogs.
-- [x] Test local profile loading, mode changes, stale results, match selection and dialog focus in desktop and emulated mobile Chromium.
-- [ ] Test clipboard denial, literal keyword fragments and per-mode link settings.
+- [x] Test built-in El PatronHUB checks on first load and refresh, mode changes, stale results, match selection and dialog focus in desktop and emulated mobile Chromium.
+- [x] Cover paste review, literal fragments, per-mode links, mixed tags, preview, normalization and undo.
+- [ ] Test clipboard denial.
+- [ ] Investigate the Vite warning for the main JavaScript bundle over 500 kB before compression.
 - [ ] Check mobile paste, selection and copy on physical devices. Review zoom, screen-reader announcements and long drafts.
 
 ## First community release

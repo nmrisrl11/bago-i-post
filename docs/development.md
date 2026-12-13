@@ -58,12 +58,12 @@ Review updated skill files and the lockfile together. App dependencies are manag
 
 ## Current test coverage
 
-Vitest covers whole-term matching and UTF-16 offsets, hashtag limits and modes, link findings and URL fragments, and profile validation. Playwright runs the check, edit, and copy flow, keyboard mode changes, profile imports and recovery, stale results, match selection, dialog focus, and theme behavior in desktop and mobile Chromium. The theme tests cover system changes, manual overrides, selection and scrollbar colors, and restoring a saved theme before the editor loads.
+Vitest covers normalization, literal fragments, link policies, whole-term variants, false positives and UTF-16 offsets, hashtag limits and modes, link findings and URL fragments, and profile validation. Playwright runs paste checks, per-match edits, custom tag insertion, preview, normalization, clear, undo and the copy flow, keyboard mode changes, first load and reload, stale results, match selection, dialog focus, and theme behavior in desktop and mobile Chromium. The theme tests cover system changes, manual overrides, selection and scrollbar colors, and restoring a saved theme before the editor loads.
 
 ## Release verification
 
 - Unit-test keyword boundaries and phrases, punctuation, Unicode and offsets, hashtag counting and case, links in both modes, profile validation, and stable results.
-- Cover invalid-import recovery, check-to-edit staleness, hashtag insertion, and copy in browser tests. Test clipboard failure without losing the current draft.
+- Cover built-in rules, check-to-edit staleness, hashtag insertion, and copy in browser tests. Test clipboard failure without losing the current draft.
 - Manually verify typing, pasting, and zoom on mobile, plus keyboard focus and selection on desktop. Confirm the active profile and caveats are clear to a first-time member.
 - Before a live release, inspect the production assets and network activity using synthetic drafts. Verify the public bundle contains only approved profiles, metadata is correct, and a refresh behaves as described.
 - The owner controls the deploy and Facebook announcement. Use the actual deployment URL in canonical and social metadata once it is chosen.

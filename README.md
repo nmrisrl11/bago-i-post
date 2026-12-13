@@ -2,21 +2,21 @@
 
 **Check muna, then post.**
 
-Bago I-post is a browser-based draft checker for Facebook groups. Write or paste a post or comment, review matches against the active group's rules profile, and copy your draft back to Facebook. The editor keeps your original wording in plain text, so posts can stay readable and searchable.
+Bago I-post is a browser-based draft checker for Facebook groups. Write or paste a post or comment, review matches against El PatronHUB’s built-in checks, and copy your draft back to Facebook. The editor keeps your original wording in plain text, so posts can stay readable and searchable.
 
-The core editor is ready to try locally with the included **Sample rules** profile. The first community release is pending.
+Open the editor and paste a draft. El PatronHUB checks are active immediately. The first community release is pending.
 
 ## What you can do
 
 | Feature | What it does |
 | --- | --- |
 | **Post and Comment modes** | Switch the checks to match what you're writing. The draft stays in the editor when you switch modes. |
-| **Keyword review** | Find configured words, phrases, or literal fragments. Select a match in the review panel to jump to it in your draft. |
-| **Official hashtags** | Search and insert tags from the active profile. Post mode checks the minimum number of distinct official tags and the total cap. |
-| **Link review** | Flag URL-like text beginning with `https://`, `http://`, or `www.` when link review is enabled for the current mode. |
-| **Local rules import** | Load a versioned group JSON file. A failed import gives an explanation and keeps the current profile active. |
+| **Keyword review** | Open **View rules** to browse the profile. Pasting checks the draft automatically. The checker flags 52 listed terms and 43 related forms. Related forms are extra warnings from the app. Select a match in Review to jump to it and rephrase it yourself. |
+| **Official hashtags** | Search the 70 official tags or type a custom tag in the same field. The picker reserves room for required official tags. Post mode checks the minimum number of distinct official tags and the total cap. |
+| **Link review** | Flag HTTP(S), www and common bare domains according to each mode’s policy. Remove individual links on request. |
+| **Draft tools** | Preview the exact text, confirm spacing and duplicate post tag cleanup with **Normalize**, or clear the draft. **Undo** restores the last tool edit before further editing. |
 | **Copy draft** | Copy the current plain text, including its spacing and line breaks. If the browser blocks clipboard access, the app selects the draft for manual copying. |
-| **Theme** | Choose Light, Dark, or System. Both palettes use neutral backgrounds and teal focus and selection cues. System follows the device setting. |
+| **Theme** | Choose Light, Dark, or System. Both palettes use neutral backgrounds, focus outlines and text selection. System follows the device setting. |
 
 ## Try the sample workflow
 
@@ -25,15 +25,13 @@ The core editor is ready to try locally with the included **Sample rules** profi
 3. Select **#ask** under **Official hashtags**, then select **Check draft** again. The review should say **No issues found in the published checks**.
 4. Select **Copy draft** and paste the result where you want to use it. **Comment** mode skips the hashtag requirement.
 
-Edits, mode changes, and profile changes clear the previous review. Run the check again when the draft is ready.
+Typing and mode changes clear the previous review. Pasting and applying draft tools run a fresh check on nonempty text. Run the check again when the draft is ready.
 
 ## Rules profiles and privacy
 
-The bundled profile is synthetic. To check another group's guidance, select **Load rules** and choose a compatible JSON file of up to 250 KB. Confirm the loaded name beside the book icon in the header. The [v1 rules schema](docs/data-schema.md#example-profile) includes a synthetic JSON example to try.
+Rules can change. Check the latest official El PatronHUB posts before sharing. **View rules** shows the built-in list and its review date. Updates require a new build. See the [rules guide](docs/rules.md) for maintenance and distribution notes.
 
-El PatronHUB inspired the app. Its member-only rules profile is intended for local import once its distribution is agreed. See the [rules guide](docs/rules.md) for the verified policy notes, remaining link questions, and profile maintenance workflow.
-
-Drafts and imported profiles stay in memory in the current browser tab. Reloading clears them. Your browser saves the theme preference locally. The checker works without a Facebook login, and you decide what to paste and publish. The checks cover plain text and the active profile. Attachments, Facebook share cards, link previews, and whether a tag suits the topic require human review. Group admins make the final moderation decisions.
+Drafts stay in memory in the current browser tab. Reloading clears them. Your browser saves the theme preference locally. The checker works without a Facebook login, and you decide what to paste and publish. The checks cover plain text and the active profile. Attachments, Facebook share cards, link previews, and whether a tag suits the topic require human review. Group admins make the final moderation decisions.
 
 ## Run locally
 
@@ -58,7 +56,7 @@ Open the URL printed by Vite. If PowerShell blocks the npm script shim, use `npm
 | `npm run build` | Write the static production site to `dist/` |
 | `npm run preview` | Serve the production build locally |
 
-Install Playwright's browser binary once with `npx playwright install chromium --only-shell` before running its suite. The browser scenarios cover checking and revising a draft, copying it, switching modes, loading profiles, recovering from an invalid import, selecting matches, using footer dialogs, and restoring and switching themes. For editor setup, fix commands, and project-local Codex skills, see the [development guide](docs/development.md).
+Install Playwright's browser binary once with `npx playwright install chromium --only-shell` before running its suite. The browser scenarios cover checking and revising a draft, copying it, switching modes, checking built-in rules on first load and refresh, selecting matches, using footer dialogs, and restoring and switching themes. For editor setup, fix commands, and project-local Codex skills, see the [development guide](docs/development.md).
 
 A static host can serve the build from `dist/`. Keep `dist/licenses/` with the published files. Deployment and automation are tracked as release work.
 
@@ -68,7 +66,7 @@ A static host can serve the build from `dist/`. Keep `dist/licenses/` with the p
 | --- | --- |
 | App and build | React 19, TypeScript, Vite, and browser-local React state |
 | Interface | Tailwind CSS v4, shadcn/ui with Radix, and Lucide |
-| Rules and validation | TypeScript matchers and Zod for v1 profile imports |
+| Rules and validation | TypeScript matchers and Zod for the built-in v1 profile |
 | Fonts | Self-hosted Instrument Sans and IBM Plex Mono |
 | Quality | Oxfmt, Oxlint, Tailwind lint, Vitest, and Playwright |
 
@@ -80,7 +78,7 @@ The [app](src/app.tsx) manages draft state, the active profile, and clipboard ac
 | --- | --- |
 | [Documentation index](docs/README.md) | Full map of product, design, and engineering guides |
 | [MVP](docs/mvp.md) and [implementation plan](docs/implementation-plan.md) | Member flow, acceptance cases, and release phases |
-| [Rules guide](docs/rules.md) and [data schema](docs/data-schema.md) | Rule behavior and the import format |
+| [Rules guide](docs/rules.md) and [data schema](docs/data-schema.md) | Rule behavior and the profile format |
 | [Brand](docs/brand.md), [visual sheet](docs/brand-sheet.png), and [design system](docs/design-system.md) | Hashtag Check artwork, voice, typography, palette, and interface conventions |
 | [Architecture](docs/architecture.md) and [development](docs/development.md) | Code layout, data flow, tooling, and checks |
 | [Roadmap](docs/roadmap.md) and [handoff](docs/handoff.md) | Current status and release priorities |

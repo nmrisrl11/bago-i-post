@@ -3,9 +3,9 @@
 | Phase | Status | Current work and exit criteria |
 | --- | --- | --- |
 | 0 · Scaffold | Complete | React, TypeScript, Vite, styling, local npm checks, and a responsive editor are in place. |
-| 1 · Rules | Baseline complete | The v1 schema, sample profile, JSON import, and core checks are implemented. Expand test cases and verify the El PatronHUB profile before distribution. |
-| 2 · Editor | Baseline complete | The paste-to-copy flow, findings, hashtag picker, and recovery messages are implemented. Cover successful profile import, rechecking after edits, and blocked clipboard access in browser tests. |
+| 1 · Rules | Baseline complete | The v1 schema, built-in EPH profile, and core checks are implemented. Expand test cases and verify the El PatronHUB profile before distribution. |
+| 2 · Editor | Baseline complete | The paste-to-copy flow, findings, hashtag picker, and recovery messages are implemented. Paste checks, review actions, preview, normalization and undo are covered. Test blocked clipboard access next. |
 | 3 · Polish | Open | Neutral themes, first-paint work and brand assets are complete. Finalize metadata, caching, keyboard and touch checks, and release automation. Verify the production build and its included profiles. |
 | 4 · Member feedback | Open | Deploy a testable build. The owner decides when to share it with the group and uses member feedback to prioritize follow-up work. |
 
-Keep unresolved link and outside-share policies at manual review until the group supplies verified guidance. Use the [development guide](development.md) for verification and the [handoff](handoff.md) for current release context.
+The owner requests no-link warnings for both modes. Confirm this policy with admins and keep uncertain outside shares at manual review. Use the [development guide](development.md) for verification and the [handoff](handoff.md) for current release context.

@@ -12,19 +12,25 @@ The owner supplied three private Facebook guide posts. They were reviewed in Bra
 
 ### Pending confirmation
 
-Clickable links in comments, outside Facebook shares, QR codes, bracketed or spaced-out domains, and any required post template still need a rule source. A spaced-out domain in an announcement shows usage. Treat link format and share eligibility as review items pending clarification. The hashtag guide's example fields are an example. Member pre-approval is outside the checker.
+The owner requested no-link warnings in both modes. The local profile uses that setting. The supplied guides do not explicitly establish a blanket ban. Admin confirmation of link policy, outside Facebook shares, QR codes, bracketed or spaced-out domains, and any required post template still need a rule source. A spaced-out domain in an announcement shows usage. Treat link format and share eligibility as review items pending clarification. The hashtag guide's example fields are an example. Member pre-approval is outside the checker.
 
 ## Implemented checks
 
-- Keyword checks are case-insensitive. Whole-term matches use Unicode-aware boundaries. Literal fragments can match inside longer text, which is useful for entries such as email-domain strings.
+- Keyword checks are case-insensitive. Whole-term matches use Unicode-aware boundaries. Revision 2 adds 43 explicitly selected forms to the 52 source entries. These extra forms are app warnings, not verified Facebook triggers. The checker uses complete forms rather than matching arbitrary word endings. For example, “kills” and “killed” match “kill” while “skills” does not. Literal fragments can match inside longer text, which is useful for entries such as email-domain strings.
 - Matching preserves the draft and uses offsets into the original textarea text.
 - Post mode counts hashtag occurrences, including duplicates, toward the total limit. It compares tags to the official list case-insensitively and counts distinct official tags toward the minimum. URL fragments are excluded from the hashtag count.
-- Link review flags plain text starting with `https://`, `http://`, or `www.` in enabled modes. The checker works from the draft without fetching URLs. Attachments, native Facebook share cards, link previews, and destination permissions require manual review.
+- Link checks flag HTTP(S), www and common bare domains in enabled modes. Detection is heuristic and excludes ordinary email domains. A profile may prohibit links, request review or disable the check for each mode. The checker works from the draft without fetching URLs. Attachments, native Facebook share cards, link previews, and destination permissions require manual review.
 - Findings show a source link when the profile includes one for the matched rule. A clean result describes the active checks. Group admins make moderation decisions.
+
+## Built-in profile and edits
+
+The built-in El PatronHUB profile contains the 52 visible screenshot entries and 70 distinct tags from the official section of the supplied guide. It excludes personal examples. The two email suffixes use fragment matching. Other entries use whole terms in both modes. The sources provide no approved replacements. The app validates [eph.json](../src/rules/eph.json) at startup. Members can browse the list through **View rules**. Searching a related form shows the listed term and its checked forms. Official group posts take precedence.
+
+The tag picker reserves remaining slots for the official minimum. Pasted text may exceed the cap and receives a finding. **Normalize** previews whitespace cleanup and case-insensitive duplicate post tag removal, preserving the first occurrence. Members choose relevant tags, review terms and remove individual links explicitly. Every applied edit rechecks remaining nonempty text.
 
 ## Updating a profile
 
 1. Check the current admin source and record its title, verification date, and member-access link if appropriate.
 2. Update only the affected rules and raise the content revision. Preserve the distinction between confirmed guidance and review items.
 3. Verify a matching and a nonmatching case using synthetic drafts. Review for misplaced post-only rules and duplicates.
-4. Share the revised file through the owner's chosen channel. A public static build exposes bundled data. Bundle EPH entries only if their redistribution is approved.
+4. Rebuild the app and verify the updated rules. Anyone with access to the build can read the lists. Confirm redistribution with admins before public release. Keep original guides and tracking URLs private.

@@ -23,7 +23,7 @@ Use [sync-and-push](.agents/skills/sync-and-push/SKILL.md) when the user request
 2. Build the initial app with React, TypeScript, Vite, Tailwind CSS v4, shadcn/ui with Radix, shared styles in src/styles, and a native textarea. Keep the checker deterministic and independent of React, the DOM, and the group name. Maintain one versioned rule profile contract.
 3. Treat listed keyword matches as findings. Keep official hashtag checks scoped to Post mode. Treat uncertain link, outside-share, and attachment rules as manual review. Use the rules guide as the source for implemented behavior.
 4. Preserve the user's draft, including whitespace, casing, and line breaks, when checking it. Apply edits only through explicit user actions. The checker must never publish content or interact with Facebook on a member's behalf.
-5. Keep private guide material out of public assets, test fixtures, and release bundles unless redistribution is approved. A generic sample profile and local JSON import are the default distribution design. Validate imported profiles and surface understandable errors.
+5. Keep private guide material out of public assets, test fixtures, and release bundles unless redistribution is approved. The owner requested the built-in El PatronHUB profile in src/rules/eph.json. Validate it against the v1 schema. Keep source guides private and confirm redistribution before public release.
 6. Keep outcomes accessible through labels, text, and visible focus. Preserve keyboard editing and mobile paste, selection, and copy. Use "No issues found in the published checks" for a clean result when active checks ran successfully.
 
 ## Code and UI conventions

@@ -10,7 +10,7 @@
 | Homepage heading | **Check your draft before you post.** |
 | Page title | **Bago I-post — Facebook Group Draft Checker** |
 | Short description | Paste a post or comment to check for group keyword triggers, find the right hashtag, and keep your draft readable and searchable. |
-| Profile label | Show the loaded name beside the book icon. Include **Active rules** for screen readers. |
+| Profile label | Show El PatronHUB in the header. Include **Active rules** for screen readers. |
 | Companion notice | This companion tool checks drafts against the active group's published guidelines. Group admins make the final moderation decisions. |
 
 The group name belongs in the profile label and related copy. Keep the app name usable when the group is renamed or another profile is added.
@@ -25,8 +25,8 @@ Use concise, conversational English for rules and actions. The brand can use lig
 | Actions | Check draft · Copy draft |
 | Missing tag | Add an official hashtag that fits your post. |
 | Cap | This post has four hashtags. The limit is three. |
-| Keyword | This term appears on the active keyword list. |
-| Link | Check this link with a group admin. |
+| Keyword | Select a term to find and rephrase it in your draft. |
+| Link | Links are not allowed. |
 | Clean | No issues found in the published checks. |
 | Stale | Draft changed. Check it again. |
 | Copied | Draft copied. |
@@ -43,7 +43,7 @@ Woven teal bands form the hashtag. The bright green check completes its lower-ri
 
 ### Interface and artwork
 
-Use neutral light and dark surfaces around the cream Hashtag Check tile. Choose dark lettering for light backgrounds and near-white lettering for dark backgrounds. The social preview uses the dark palette. Reserve teal in the editor for focus and selection, green for clean checks, amber for review and red for failures. Pair each status with text.
+Use neutral light and dark surfaces around the cream Hashtag Check tile. Choose dark lettering for light backgrounds and near-white lettering for dark backgrounds. The social preview uses the dark palette. Keep focus, selection and tabs neutral. Reserve green for clean checks, amber for review and red for failures. Pair each status with text.
 
 ### Logo and wordmark
 

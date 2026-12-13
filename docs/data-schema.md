@@ -1,6 +1,6 @@
 # Bago I-post — Rules data contract
 
-Use **Load rules** to import a v1 JSON profile. The file can be up to 250 KB. The imported profile stays in memory for the current tab.
+Maintainers update [eph.json](../src/rules/eph.json) and rebuild the app. The editor validates the v1 profile once at startup.
 
 | Profile field | v1 meaning |
 | --- | --- |
@@ -8,21 +8,21 @@ Use **Load rules** to import a v1 JSON profile. The file can be up to 250 KB. Th
 | `id`, `name` | Stable profile key and editable display name. |
 | `revision`, `verifiedOn` | Content revision and ISO calendar date for source verification. |
 | `sources` | Source records with ID, title, and optional HTTPS reference. |
-| `keywords` | Stable ID, text, matching mode (`whole-term` or `literal-fragment`), scope, and source ID. |
+| `keywords` | Stable ID, text, matching mode (`whole-term` or `literal-fragment`), scope, source ID, optional whole-term `variants` (up to 32 literal strings of 1–200 characters) and optional single-line `replacement` (1–200 characters). |
 | `hashtags` | Official tag list, minimum official tags, total cap, and source ID. Applies to posts. |
-| `links` | Set each mode to `review` to flag URL-like text or `off` to skip the link check. |
+| `links` | Set each mode to `prohibited` for a no-links warning, `review` to flag URL-like text or `off` to skip the link check. |
 
-Validate the structure and supported version, scopes, unique IDs, source references, nonempty terms, case-insensitive duplicate hashtags, and coherent hashtag limits. A bad import should explain the offending field and preserve the active profile. Keep synthetic fixture values in the repository.
+Validate the structure and supported version, scopes, unique IDs, source references, nonempty terms, case-insensitive duplicate hashtags, and coherent hashtag limits. Validate changes before release. Keep synthetic fixture values in the repository.
 
 ## Checker result
 
-A finding contains an `id` and a user-facing `message`. Text findings include `text` and a `range`. Findings tied to a profile source include its `sourceId`. The editor uses the same hashtag tokenizer as the checker for the live count.
+A finding contains an `id`, a `kind` (keyword, link or hashtag) and a user-facing `message`. Text findings include `text` and a `range`. Findings tied to a profile source include its `sourceId`. Variants must be unique ignoring case and must not duplicate a whole-term entry. A variant match includes `variantOf` with the listed term and retains the exact draft spelling in `text`. It does not inherit the base replacement. A finding may carry a `replacement` for its range. An empty replacement removes a link. The editor uses the same hashtag tokenizer as the checker for the live count.
 
-Use half-open UTF-16 offsets to match textarea selection. Sort text findings by source position and use a stable order for findings without ranges. The editor invalidates the previous findings when the draft, mode, or active profile changes. The app never stores a draft inside a rules profile.
+Use half-open UTF-16 offsets to match textarea selection. Sort text findings by source position and use a stable order for findings without ranges. The editor invalidates the previous findings when the draft or mode changes. The app never stores a draft inside a rules profile.
 
 ## Example profile
 
-Copy this synthetic example into a JSON file to try local import.
+This synthetic example illustrates the maintainer format.
 
 ~~~json
 {
@@ -33,7 +33,7 @@ Copy this synthetic example into a JSON file to try local import.
   "verifiedOn": "2026-12-13",
   "sources": [{ "id": "demo", "title": "Example guidance" }],
   "keywords": [
-    { "id": "demo-promo", "text": "promo", "match": "whole-term", "scope": "both", "sourceId": "demo" }
+    { "id": "demo-promo", "text": "promo", "replacement": "offer", "match": "whole-term", "scope": "both", "sourceId": "demo" }
   ],
   "hashtags": {
     "official": ["#ask", "#tip", "#share"],
