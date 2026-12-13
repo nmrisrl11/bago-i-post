@@ -59,7 +59,7 @@ Set aria-hidden on decorative icons beside a visible label such as **Copy draft*
 
 ## Layout and interaction
 
-Align the header and footer to the desktop editor width. Order header controls as View rules, QR code, Language and Theme opposite the brand. Use compact icons with accessible labels on narrow screens. Show both language names in their own language and keep the current selection visible in the menu. Use a 28 px logo below 359 px. Use a 28 px workspace radius and a 16 px inner panel radius with 12 px padding on narrow screens. Increase the panel radius to 24 px on larger screens. Frame the main workspace with a rounded inset and subtle dot pattern. Keep the draft and review on a single surface with a divider. Group About, How it works and Privacy in the footer. Center them above the slogan on phones.
+Align the header and footer to the desktop editor width. Order header controls as View rules, QR code, Language and Theme opposite the brand. Use compact icons with accessible labels on narrow screens. Show both language names in their own language and keep the current selection visible in the menu. Use a 28 px logo below 359 px. Use a 28 px workspace radius and a 16 px inner panel radius with 12 px padding on narrow screens. Increase the panel radius to 24 px on larger screens. Frame the main workspace with a rounded inset and subtle dot pattern. Keep the draft and review on a single surface with a divider. Group About, How it works and Privacy in the footer. Center them above the slogan on phones. Link to the GitHub repository from About and disclose production page counts in Privacy.
 
 - Put the rules label, mode, draft field, check, and copy in a predictable order. Use a single-column layout on narrow screens. Align the results beside the textarea only when both columns remain comfortable.
 - Keep Preview, Normalize, Clear and one-step Undo beside the textarea. Review includes a quiet reminder to check official posts. Group findings by category and show shared guidance once. Keep every match selectable. Pair each link with its own Remove action and keep the full address accessible when truncated.
@@ -97,3 +97,7 @@ Sketch the empty editor, checked draft, findings, stale result, and clipboard fa
 ## Presence
 
 Place the optional online count beside the footer slogan. Show the current visitor first with a text label and a geometric avatar. Keep the roster scrollable by keyboard after five rows. Use the same codename and avatar in both languages.
+
+## Missing pages and interrupted drafts
+
+Use the same centered, card-free layout for an old link, a page that cannot open and an interrupted draft. Keep the brand above one plain-language heading, a short explanation and one action. Keep status codes out of the visible copy. When a draft is available, lead with that reassurance and show the exact text for manual copying. Keep the recovery styles inline so both languages remain readable without the main stylesheet.

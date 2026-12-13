@@ -1,9 +1,24 @@
+import { missingPage } from "./src/lib/missing-page.ts";
+import { paths } from "./src/data/content.ts";
+import type { Connect } from "vite";
 import { localizeHtml, discoveryFiles } from "./src/lib/discovery.ts";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
+
+const handleMissing: Connect.NextHandleFunction = (req, res, next) => {
+	const path = req.url?.split("?")[0] ?? "/";
+	if (
+		/\.(?!html$)[^/]+$/i.test(path) ||
+		!req.headers.accept?.includes("text/html") ||
+		[paths.en, paths.fil, "/fil", "/index.html", "/fil/index.html"].includes(path)
+	)
+		return next();
+	res.writeHead(404, { "Content-Type": "text/html; charset=utf-8" });
+	res.end(missingPage());
+};
 
 export default defineConfig({
 	plugins: [
@@ -20,7 +35,11 @@ export default defineConfig({
 					);
 				},
 			},
+			configurePreviewServer(server) {
+				server.middlewares.use(handleMissing);
+			},
 			configureServer(server) {
+				server.middlewares.use(handleMissing);
 				for (const file of discoveryFiles)
 					server.middlewares.use("/" + file.fileName, (_req, res) => {
 						res.setHeader("Content-Type", file.type + "; charset=utf-8");
@@ -34,6 +53,7 @@ export default defineConfig({
 					const index = bundle["index.html"];
 					if (index?.type !== "asset") this.error("Missing index.html");
 					const html = String(index.source);
+					this.emitFile({ type: "asset", fileName: "404.html", source: missingPage() });
 					index.source = localizeHtml(html, "en");
 					this.emitFile({
 						type: "asset",

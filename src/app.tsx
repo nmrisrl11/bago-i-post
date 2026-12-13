@@ -9,12 +9,32 @@ import { DraftEditor } from "@/features/editor/draft-editor";
 import { checkDraft } from "./lib/rules/check-draft";
 import { ephProfile as profile } from "./lib/rules/eph";
 import type { Mode } from "./lib/rules/profile";
+import { EditorBoundary } from "./components/layout/editor-boundary";
 
 export function App() {
-	const [previous, setPrevious] = useState<string | null>(null);
 	const [draft, setDraft] = useState("");
-	const [query, setQuery] = useState("");
 	const [mode, setMode] = useState<Mode>("post");
+	return (
+		<EditorBoundary draft={draft}>
+			<Editor draft={draft} setDraft={setDraft} mode={mode} setMode={setMode} />
+		</EditorBoundary>
+	);
+}
+
+function Editor({
+	draft,
+	setDraft,
+	mode,
+	setMode,
+}: {
+	draft: string;
+	setDraft: (value: string) => void;
+	mode: Mode;
+	setMode: (value: Mode) => void;
+}) {
+	const [previous, setPrevious] = useState<string | null>(null);
+	const [query, setQuery] = useState("");
+
 	const { t } = useTranslation();
 	const [review, setReview] = useState<"idle" | "checked" | "stale" | "cleared">("idle");
 	const findings = useMemo(

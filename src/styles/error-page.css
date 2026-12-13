@@ -1,0 +1,101 @@
+/* Keep the page usable when the main stylesheet is unavailable. */
+body:has(.error-page:not([hidden])) {
+	margin: 0;
+}
+.error-page:not([hidden]) {
+	box-sizing: border-box;
+	min-height: 100vh;
+	min-height: 100dvh;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	place-items: center;
+	padding: clamp(1rem, 5vw, 3rem);
+	font:
+		1rem/1.5 "Instrument Sans Variable",
+		system-ui,
+		sans-serif;
+	text-align: center;
+	overflow-wrap: anywhere;
+	color: var(--foreground, light-dark(#171717, #fafafa));
+	background: var(--background, light-dark(#fafafa, #0a0a0a));
+}
+.error-content {
+	width: min(100%, 44rem);
+	min-width: 0;
+}
+.error-brand {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.65rem;
+	font-size: 1.375rem;
+	line-height: 1.2;
+	font-weight: 650;
+	letter-spacing: -0.04em;
+	margin-bottom: clamp(1.75rem, 5vh, 2.75rem);
+}
+.error-brand img {
+	border-radius: 23%;
+	outline: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+	outline-offset: -1px;
+}
+.error-content h1 {
+	margin: 0;
+	font-size: clamp(2rem, 5vw, 3.5rem);
+	letter-spacing: -0.045em;
+	font-weight: 650;
+	line-height: 1.08;
+	text-wrap: balance;
+}
+.error-content h1:focus {
+	outline: none;
+}
+.error-content p {
+	margin: 1rem auto 2rem;
+	max-width: 43ch;
+	font-size: clamp(1rem, 2vw, 1.125rem);
+	line-height: 1.55;
+	color: var(--muted-foreground, light-dark(#525252, #b5b5b5));
+	text-wrap: balance;
+}
+.error-content :is(a, button) {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.625rem;
+	box-sizing: border-box;
+	min-height: 3rem;
+	height: auto;
+	max-width: 100%;
+	white-space: normal;
+	padding: 0.75rem 1.5rem;
+	color: var(--primary-foreground, light-dark(white, #171717));
+	background: var(--primary, light-dark(#171717, #fafafa));
+	border-radius: 0.875rem;
+	font-size: 1rem;
+	font-weight: 600;
+	text-decoration: none;
+}
+.error-content :is(a, button):hover {
+	opacity: 0.88;
+}
+.error-content :is(a, button):focus-visible {
+	outline: 3px solid var(--ring, CanvasText);
+	outline-offset: 4px;
+}
+.error-content svg {
+	flex: none;
+}
+.error-content textarea {
+	max-width: 32rem;
+	margin-inline: auto;
+}
+@media (max-width: 24rem) {
+	.error-brand {
+		font-size: 1.125rem;
+	}
+	.error-brand img {
+		width: 36px;
+		height: 36px;
+	}
+}

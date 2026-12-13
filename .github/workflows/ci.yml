@@ -116,7 +116,7 @@ jobs:
       - name: Verify localized pages and discovery assets
         if: matrix.suite == 'editor'
         run: |
-          for file in index.html fil/index.html robots.txt sitemap.xml llms.txt site.webmanifest brand/og-image.jpg; do
+          for file in index.html fil/index.html 404.html robots.txt sitemap.xml llms.txt site.webmanifest brand/og-image.jpg; do
             test -s "dist/$file" || { echo "::error::Missing dist/$file"; exit 1; }
           done
       # Use the installed version to identify the matching browser binaries.

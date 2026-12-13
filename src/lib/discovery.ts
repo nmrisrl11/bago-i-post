@@ -1,3 +1,4 @@
+import { errorStyle } from "./missing-page.ts";
 import { app, manifest, paths, locales, pageMeta, type Language } from "../data/content.ts";
 import { pageHead } from "./page-head.ts";
 export const discoveryFiles = [
@@ -51,10 +52,16 @@ export function localizeHtml(html: string, language: Language) {
 		canonical,
 		name: app.name,
 		themeKey: app.themeKey,
+		logo: app.logo,
+		home: paths[language],
+		loadHint: locales[language].errors.hint,
+		loadError: locales[language].errors.load,
+		retry: locales[language].errors.retry,
 		faviconLight: app.favicon.light,
 		faviconDark: app.favicon.dark,
 	};
 	const head = [
+		errorStyle,
 		...Object.entries(tags).map(
 			([key, value]) =>
 				`<meta ${key.startsWith("og:") ? "property" : "name"}="${key}" content="${escape(value)}" />`,
