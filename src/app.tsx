@@ -56,10 +56,10 @@ export function App() {
 	return (
 		<div className="flex min-h-dvh flex-col">
 			<AppHeader profile={profile} mode={mode} />
-			<main className="workspace mx-2 flex flex-1 flex-col justify-center rounded-[1.75rem] border border-border p-3 sm:mx-3 sm:p-8">
-				<div className="mx-auto w-full max-w-6xl">
+			<main className="workspace mx-[min(0.5rem,2.5vw)] flex flex-1 flex-col justify-center rounded-[1.75rem] border border-border p-[min(0.75rem,3.75vw)] sm:mx-3 sm:p-8">
+				<div className="@container/editor mx-auto w-full max-w-6xl">
 					<h1 className="sr-only">{t("meta.heading")}</h1>
-					<div className="grid min-w-0 overflow-clip rounded-2xl border border-border bg-card shadow-sm sm:rounded-3xl lg:grid-cols-[minmax(0,1.9fr)_minmax(19rem,1fr)]">
+					<div className="grid min-w-0 overflow-clip rounded-2xl border border-border bg-card shadow-sm sm:rounded-3xl lg:@4xl/editor:grid-cols-[minmax(0,1.9fr)_minmax(19rem,1fr)]">
 						<DraftEditor
 							clipboard={clipboard}
 							group={profile.name}

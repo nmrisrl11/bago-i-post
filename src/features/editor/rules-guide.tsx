@@ -144,17 +144,19 @@ export function RulesGuide({ profile, mode }: { profile: RulesProfile; mode: Mod
 					<Tabs defaultValue="keywords" className="min-w-0 gap-3">
 						<TabsList
 							aria-label={t("ruleCategories")}
-							className="w-full group-data-horizontal/tabs:h-9"
+							className="w-full flex-wrap group-data-horizontal/tabs:h-auto"
 						>
-							<TabsTrigger value="keywords" className="max-sm:text-xs">
-								{t("keywords")}{" "}
-								<span className="text-xs text-muted-foreground tabular-nums">
-									{keywords.length}
-								</span>
+							<TabsTrigger
+								value="keywords"
+								className="h-auto min-h-7.5 flex-auto flex-wrap whitespace-normal max-sm:text-xs"
+							>
+								{t("keywords")} <span className="text-xs tabular-nums">{keywords.length}</span>
 							</TabsTrigger>
-							<TabsTrigger value="hashtags" className="max-sm:text-xs">
-								{t("hashtags")}{" "}
-								<span className="text-xs text-muted-foreground tabular-nums">{tags.length}</span>
+							<TabsTrigger
+								value="hashtags"
+								className="h-auto min-h-7.5 flex-auto flex-wrap whitespace-normal max-sm:text-xs"
+							>
+								{t("hashtags")} <span className="text-xs tabular-nums">{tags.length}</span>
 							</TabsTrigger>
 						</TabsList>
 						<TabsContent value="keywords" tabIndex={-1}>

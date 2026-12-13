@@ -128,7 +128,7 @@ export function ReviewPanel({
 	};
 	return (
 		<section
-			className="flex min-w-0 flex-col gap-5 border-t border-border bg-background p-4 sm:p-7 lg:border-t-0 lg:border-l"
+			className="flex min-w-0 flex-col gap-5 border-t border-border bg-background p-[min(1rem,5vw)] sm:p-7 lg:@4xl/editor:border-t-0 lg:@4xl/editor:border-l"
 			aria-labelledby="review-title"
 		>
 			<h2
@@ -137,7 +137,13 @@ export function ReviewPanel({
 			>
 				{t("review")}
 			</h2>
-			{needsCheck && <p className="text-sm text-muted-foreground">{t("staleResult")}</p>}
+			<p
+				aria-live="polite"
+				aria-atomic="true"
+				className="text-sm text-muted-foreground empty:sr-only"
+			>
+				{needsCheck ? t("staleResult") : null}
+			</p>
 			{findings?.length === 0 ? (
 				<p className="flex items-center gap-2 rounded-lg bg-success p-3 text-sm text-success-ink">
 					<CheckIcon className="shrink-0" size={18} aria-hidden="true" /> {t("cleanResult")}

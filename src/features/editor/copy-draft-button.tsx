@@ -40,7 +40,7 @@ export function CopyDraftButton({
 				ref={trigger}
 				size="lg"
 				variant="ghost"
-				className="w-28 font-medium text-muted-foreground max-[360px]:w-24 max-[360px]:px-1 pointer-coarse:min-h-11 max-[360px]:[&_svg]:hidden"
+				className="w-28 max-w-full font-medium text-muted-foreground max-[360px]:w-24 max-[360px]:px-1 pointer-coarse:min-h-11 max-[360px]:[&_svg]:hidden"
 				disabled={!draft.trim()}
 				aria-disabled={pending}
 				aria-busy={pending}

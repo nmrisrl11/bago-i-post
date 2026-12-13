@@ -65,7 +65,7 @@ function FooterDialog({
 								>
 									{ItemIcon ? <ItemIcon className="size-4" /> : index + 1}
 								</span>
-								<div className="flex flex-col gap-1">
+								<div className="flex min-w-0 flex-col gap-1">
 									<h3 className="font-semibold">{heading}</h3>
 									<p className="leading-5 text-muted-foreground sm:leading-relaxed">{body}</p>
 								</div>
@@ -85,7 +85,7 @@ export function AppFooter({ group }: { group: string }) {
 	const steps = t("steps", { returnObjects: true });
 	const privacy = t("privacy", { returnObjects: true });
 	return (
-		<footer className="mx-auto flex w-full max-w-6xl flex-col-reverse items-center justify-between gap-1 px-2 py-2 text-sm text-muted-foreground sm:flex-row sm:px-6 xl:px-0">
+		<footer className="mx-auto flex w-full max-w-6xl flex-col-reverse flex-wrap items-center justify-between gap-1 px-2 py-2 text-sm text-muted-foreground sm:flex-row sm:px-6 xl:px-0">
 			<div className="flex flex-wrap items-center justify-center gap-2">
 				<p>{app.slogan}</p>
 				{presenceEnabled && <Presence />}

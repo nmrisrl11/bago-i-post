@@ -23,7 +23,7 @@ export function AppHeader({ profile, mode }: { profile: RulesProfile; mode: Mode
 					{app.name}
 				</span>
 			</a>
-			<div className="flex items-center gap-1 max-[389px]:gap-0 sm:gap-2 max-[389px]:[&>button]:w-10 max-[389px]:[&>button>svg:last-child]:hidden">
+			<div className="flex max-w-full flex-wrap items-center gap-1 max-[389px]:gap-0 sm:gap-2 max-[389px]:[&>button]:w-10 max-[389px]:[&>button]:max-w-1/4 max-[389px]:[&>button>svg:last-child]:hidden">
 				<RulesGuide profile={profile} mode={mode} />
 				<QrDialog />
 				<LanguageSelect />

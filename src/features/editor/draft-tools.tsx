@@ -27,7 +27,7 @@ type Props = {
 
 const dialogStyle = "grid-cols-[minmax(0,1fr)] rounded-2xl sm:max-w-lg";
 const footerStyle =
-	"flex-row flex-wrap justify-end border-border [&_button]:min-h-10 pointer-coarse:[&_button]:min-h-11";
+	"flex-row flex-wrap justify-end border-border [&_button]:h-auto [&_button]:min-h-10 [&_button]:max-w-full [&_button]:whitespace-normal pointer-coarse:[&_button]:min-h-11";
 function NormalizeContent({ draft, mode, onApply }: Pick<Props, "draft" | "mode" | "onApply">) {
 	const { t } = useTranslation();
 	const { cleaned, removedTags, spacingChanged } = planNormalization(draft, mode);
@@ -66,9 +66,22 @@ function NormalizeContent({ draft, mode, onApply }: Pick<Props, "draft" | "mode"
 						)}
 					</ul>
 					<Tabs defaultValue="after" className="min-w-0 gap-3">
-						<TabsList aria-label={t("compare")} className="w-full group-data-horizontal/tabs:h-10">
-							<TabsTrigger value="before">{t("before")}</TabsTrigger>
-							<TabsTrigger value="after">{t("after")}</TabsTrigger>
+						<TabsList
+							aria-label={t("compare")}
+							className="w-full flex-wrap group-data-horizontal/tabs:h-auto"
+						>
+							<TabsTrigger
+								value="before"
+								className="h-auto min-h-8.5 min-w-0 flex-auto wrap-anywhere whitespace-normal"
+							>
+								{t("before")}
+							</TabsTrigger>
+							<TabsTrigger
+								value="after"
+								className="h-auto min-h-8.5 min-w-0 flex-auto wrap-anywhere whitespace-normal"
+							>
+								{t("after")}
+							</TabsTrigger>
 						</TabsList>
 						{(["before", "after"] as const).map((version) => (
 							<TabsContent

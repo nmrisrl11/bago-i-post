@@ -49,7 +49,7 @@ export function DraftEditor({
 	const { t } = useTranslation();
 	const canUseDraft = draft.trim().length > 0;
 	return (
-		<section aria-labelledby="draft-title" className="min-w-0 p-4 sm:p-7">
+		<section aria-labelledby="draft-title" className="min-w-0 p-[min(1rem,5vw)] sm:p-7">
 			<Tabs
 				className="gap-5"
 				value={mode}
@@ -61,11 +61,20 @@ export function DraftEditor({
 					<h2 id="draft-title" className="text-xl font-semibold tracking-tight">
 						<label htmlFor="draft">{t("yourDraft")}</label>
 					</h2>
-					<TabsList aria-label={t("draftType")}>
-						<TabsTrigger value="post" className="px-3">
+					<TabsList
+						aria-label={t("draftType")}
+						className="max-w-full flex-wrap group-data-horizontal/tabs:h-auto"
+					>
+						<TabsTrigger
+							value="post"
+							className="h-auto min-h-6.5 min-w-0 flex-auto px-3 wrap-anywhere whitespace-normal"
+						>
 							{t("post")}
 						</TabsTrigger>
-						<TabsTrigger value="comment" className="px-3">
+						<TabsTrigger
+							value="comment"
+							className="h-auto min-h-6.5 min-w-0 flex-auto px-3 wrap-anywhere whitespace-normal"
+						>
 							{t("comment")}
 						</TabsTrigger>
 					</TabsList>
@@ -77,7 +86,7 @@ export function DraftEditor({
 								aria-describedby="draft-count"
 								ref={textarea}
 								id="draft"
-								className="max-h-[clamp(11rem,36svh,22rem)] min-h-38 resize-none overflow-y-auto border-0 px-4 pt-4 pb-0 text-base leading-relaxed wrap-anywhere focus-visible:outline-none sm:min-h-54 lg:max-h-[clamp(15rem,100svh-44rem,24rem)]"
+								className="max-h-[clamp(11rem,36svh,22rem)] min-h-38 resize-none overflow-y-auto border-0 px-[min(1rem,5vw)] pt-4 pb-0 text-base leading-relaxed wrap-anywhere focus-visible:outline-none sm:min-h-54 lg:@4xl/editor:max-h-[clamp(15rem,100svh-44rem,24rem)]"
 								placeholder={t("draftPlaceholder")}
 								value={draft}
 								onChange={(event) =>
@@ -111,14 +120,14 @@ export function DraftEditor({
 					)}
 				</TabsContent>
 				<Separator />
-				<div className="flex items-center justify-end gap-2">
+				<div className="flex flex-wrap items-center justify-end gap-2">
 					<p role="status" className="mr-auto text-sm text-muted-foreground max-sm:sr-only">
 						{status}
 					</p>
 					<CopyDraftButton clipboard={clipboard} draft={draft} />
 					<Button
 						size="lg"
-						className="max-[360px]:px-2 max-sm:flex-1 pointer-coarse:min-h-11 max-[360px]:[&_svg]:hidden"
+						className="max-[360px]:px-2 max-sm:flex-auto pointer-coarse:min-h-11 max-[360px]:[&_svg]:hidden"
 						disabled={!canUseDraft}
 						onClick={onCheck}
 					>
