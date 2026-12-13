@@ -15,7 +15,7 @@ Use Node.js 24 or newer and run npm ci to install the project's pinned dependenc
 | `npm run preview` | Serve the production build locally |
 | `npm run test:e2e` | Playwright workflow tests against the configured build preview |
 
-Use `npm run lint:all` to run both Oxlint and tailwind-lint. Oxfmt handles formatting. Install the headless Chromium build with `npx playwright install chromium --only-shell` before the browser suite. Use `npm run ui -- add <component>` to install additional shadcn components only as needed. The lockfile records the exact dependency graph.
+Use `npm run lint:all` to run both Oxlint and tailwind-lint. Oxfmt handles formatting. Install the headless Chromium build with `npx playwright install chromium --only-shell` before the browser suite. Check `src/components/ui` and installed dependencies first. Compose existing controls before adding a new one. Use `npm run ui -- add <component>` for missing shadcn primitives. Review the diff for existing overrides, Lucide exports, the `@/lib/utils` import and unintended dependencies. Keep page layout in `src/components/layout` and draft-specific interactions in `src/features/editor`. The lockfile records the exact dependency graph.
 
 If a refresh shows another project's tab title and an unstyled editor, check **Application → Service workers** in Chromium DevTools. A worker from a previous project can still control the same localhost port. Test with **Bypass for network**, then restore the setting. If that resolves the issue, use a different port or unregister the obsolete worker for that origin.
 
@@ -58,7 +58,7 @@ Review updated skill files and the lockfile together. App dependencies are manag
 
 ## Current test coverage
 
-Vitest covers whole-term matching and UTF-16 offsets, hashtag limits and modes, link findings and URL fragments, and profile validation. Playwright runs the check, edit, and copy flow, mode changes, invalid import recovery, and theme behavior in desktop and mobile Chromium. The theme tests cover system changes, manual overrides, selection and scrollbar colors, and restoring a saved theme before the editor loads.
+Vitest covers whole-term matching and UTF-16 offsets, hashtag limits and modes, link findings and URL fragments, and profile validation. Playwright runs the check, edit, and copy flow, keyboard mode changes, profile imports and recovery, stale results, match selection, dialog focus, and theme behavior in desktop and mobile Chromium. The theme tests cover system changes, manual overrides, selection and scrollbar colors, and restoring a saved theme before the editor loads.
 
 ## Release verification
 

@@ -9,7 +9,9 @@ React and TypeScript provide the editor and results interface. Vite produces a s
 ```text
 src/
   app.tsx       Shell, active profile, editor mode, and composition
-  components/ui/  Local shadcn components
+  components/layout/  AppHeader with profile import and theme, AppFooter with help and privacy
+  components/ui/  Reusable shadcn primitives
+  features/editor/  DraftEditor, HashtagPicker, and ReviewPanel
   rules/        Profile types, import validation, matching, and synthetic sample
   styles/
     index.css   Tailwind entry point, global defaults, and editor component styles

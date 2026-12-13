@@ -29,7 +29,7 @@ Edits, mode changes, and profile changes clear the previous review. Run the chec
 
 ## Rules profiles and privacy
 
-The bundled profile is synthetic. To check another group's guidance, select **Load rules** and choose a compatible JSON file of up to 250 KB. Confirm the loaded name beside **Active rules**. The [v1 rules schema](docs/data-schema.md#example-profile) includes a synthetic JSON example to try.
+The bundled profile is synthetic. To check another group's guidance, select **Load rules** and choose a compatible JSON file of up to 250 KB. Confirm the loaded name beside the book icon in the header. The [v1 rules schema](docs/data-schema.md#example-profile) includes a synthetic JSON example to try.
 
 El PatronHUB inspired the app. Its member-only rules profile is intended for local import once its distribution is agreed. See the [rules guide](docs/rules.md) for the verified policy notes, remaining link questions, and profile maintenance workflow.
 
@@ -58,7 +58,7 @@ Open the URL printed by Vite. If PowerShell blocks the npm script shim, use `npm
 | `npm run build` | Write the static production site to `dist/` |
 | `npm run preview` | Serve the production build locally |
 
-Install Playwright's browser binary once with `npx playwright install chromium --only-shell` before running its suite. The browser scenarios cover checking and revising a draft, copying it, switching modes, recovering from an invalid profile import, and restoring and switching themes. For editor setup, fix commands, and project-local Codex skills, see the [development guide](docs/development.md).
+Install Playwright's browser binary once with `npx playwright install chromium --only-shell` before running its suite. The browser scenarios cover checking and revising a draft, copying it, switching modes, loading profiles, recovering from an invalid import, selecting matches, using footer dialogs, and restoring and switching themes. For editor setup, fix commands, and project-local Codex skills, see the [development guide](docs/development.md).
 
 A static host can serve the build from `dist/`. Keep `dist/licenses/` with the published files. Deployment and automation are tracked as release work.
 
@@ -72,7 +72,7 @@ A static host can serve the build from `dist/`. Keep `dist/licenses/` with the p
 | Fonts | Self-hosted Instrument Sans and IBM Plex Mono |
 | Quality | Oxfmt, Oxlint, Tailwind lint, Vitest, and Playwright |
 
-The [editor](src/app.tsx) manages draft state, profile selection, and clipboard actions. The [rules modules](src/rules) validate profiles and check drafts independently of the UI. The [styles directory](src/styles) holds the Tailwind entry, shared tokens, and editor-specific styles.
+The [app](src/app.tsx) manages draft state, the active profile, and clipboard actions. The [layout components](src/components/layout) provide the header and footer. The [editor components](src/features/editor) handle drafting, hashtag selection, and review. The [rules modules](src/rules) validate profiles and check drafts independently of the UI. The [styles directory](src/styles) holds the Tailwind entry, shared tokens, and editor-specific styles.
 
 ## Documentation
 

@@ -10,7 +10,7 @@
 | Homepage heading | **Check your draft before you post.** |
 | Page title | **Bago I-post — Facebook Group Draft Checker** |
 | Short description | Paste a post or comment to check for group keyword triggers, find the right hashtag, and keep your draft readable and searchable. |
-| Profile label | **Active rules · El PatronHUB** when that profile is loaded |
+| Profile label | Show the loaded name beside the book icon. Include **Active rules** for screen readers. |
 | Companion notice | This companion tool checks drafts against the active group's published guidelines. Group admins make the final moderation decisions. |
 
 The group name belongs in the profile label and related copy. Keep the app name usable when the group is renamed or another profile is added.
@@ -47,7 +47,7 @@ Use neutral light and dark surfaces around the cream Hashtag Check tile. Choose 
 
 ### Logo and wordmark
 
-Use the cream tile in both themes. Pair it with **Bago I-post** in Instrument Sans Bold (700) with −0.025 em tracking. In the header, use a 40 px tile, a 12 px gap and a 24 px wordmark on desktop. On narrow screens use an 8 px gap and a 20 px wordmark. Keep the name on one line. Leave at least a quarter of the tile width clear around the combination. Use the standalone symbol in tight spaces. Preserve the aspect ratio, weave, cream field and attached green check.
+Use the cream tile in both themes. Pair it with **Bago I-post** in Instrument Sans Bold (700) with −0.025 em tracking. In the header, use a 40 px tile, a 12 px gap and a 24 px wordmark on desktop. On narrow screens use an 8 px gap and a 20 px wordmark (18 px below 360 px). Keep the name on one line. Leave at least a quarter of the tile width clear around the combination. Use the standalone symbol in tight spaces. Preserve the aspect ratio, weave, cream field and attached green check.
 
 | Artwork | Use |
 | --- | --- |

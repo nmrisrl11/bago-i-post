@@ -54,6 +54,8 @@ Set aria-hidden on decorative icons beside a visible label such as **Copy draft*
 
 ## Layout and interaction
 
+Use a compact header with the brand link, profile name, Load rules and Theme. At narrow widths, place the profile and import action on a second row. Frame the main workspace with a rounded inset and subtle dot pattern. Keep the draft and review on a single surface with a divider. The footer opens Privacy and How it works in accessible dialogs.
+
 - Put the rules label, mode, draft field, check, and copy in a predictable order. Use a single-column layout on narrow screens. Align the results beside the textarea only when both columns remain comfortable.
 - Give the textarea a visible label and preserve native keyboard selection and undo. Use text and a short snippet in each finding. A jump control focuses the textarea and selects the precise occurrence.
 - Keep the hashtag picker searchable and operable with keyboard and touch. Display count and cap together in Post mode and use the current profile's label.

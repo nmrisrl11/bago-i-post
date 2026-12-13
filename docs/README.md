@@ -13,6 +13,7 @@
 | [Implementation plan](implementation-plan.md) | Build sequence and phase exit criteria |
 | [Development](development.md) | Local commands, agent skills, tests, and deployment verification |
 | [Roadmap](roadmap.md) | Feedback collection and features beyond the MVP |
+| [Todo](todo.md) | Completed editor work and remaining release checks |
 | [Handoff](handoff.md) | Current state, owner decisions, and where to start |
 | [Third-party notices](../THIRD_PARTY_NOTICES.md) | License scope, attribution, and files shipped with the build |
 
