@@ -1,11 +1,12 @@
+import { appCopy } from "@/data/content";
 import { hashtagStyles } from "./hashtag-styles";
 import { cn } from "@/lib/utils";
-import { draftTags } from "@/rules/check-draft";
+import { draftTags } from "@/lib/rules/check-draft";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { CheckIcon, SearchIcon } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import type { RulesProfile } from "@/rules/profile";
+import type { RulesProfile } from "@/lib/rules/profile";
 type PickerProps = {
 	hashtags: RulesProfile["hashtags"];
 	draft: string;
@@ -31,10 +32,10 @@ export function HashtagPicker({ hashtags, draft, query, onQueryChange, onInsert 
 		<section aria-labelledby="tags-title" className="flex flex-col gap-3">
 			<div className="flex items-center justify-between gap-2 text-sm">
 				<label id="tags-title" className="font-semibold" htmlFor="tag-filter">
-					Official hashtags
+					{appCopy.officialHashtags}
 				</label>
 				<span className="text-muted-foreground tabular-nums">
-					{count} / {hashtags.totalLimit} total
+					{count} / {hashtags.totalLimit} {appCopy.total}
 				</span>
 			</div>
 			<div className="flex flex-wrap items-center gap-2">
@@ -46,13 +47,17 @@ export function HashtagPicker({ hashtags, draft, query, onQueryChange, onInsert 
 					<Input
 						id="tag-filter"
 						className="h-9 bg-editor pl-9"
-						placeholder="Find a hashtag"
+						placeholder={appCopy.findAHashtag}
 						value={query}
 						onChange={(event) => onQueryChange(event.target.value)}
 					/>
 				</div>
 			</div>
-			<ScrollArea key={needle} viewportLabel="Hashtag choices" className="h-30 min-w-0 rounded-lg">
+			<ScrollArea
+				key={needle}
+				viewportLabel={appCopy.hashtagChoices}
+				className="h-30 min-w-0 rounded-lg"
+			>
 				<div className="flex flex-wrap gap-2 py-1 pr-4 pl-1">
 					{canAddCustom && (
 						<Button
@@ -61,7 +66,7 @@ export function HashtagPicker({ hashtags, draft, query, onQueryChange, onInsert 
 							className={hashtagStyles}
 							onClick={() => onInsert(custom)}
 						>
-							Add {custom}
+							{appCopy.add} {custom}
 						</Button>
 					)}
 					{matches.map((tag) => (
@@ -76,23 +81,23 @@ export function HashtagPicker({ hashtags, draft, query, onQueryChange, onInsert 
 							data-added={selected.has(tag.toLowerCase())}
 							onClick={() => onInsert(tag)}
 						>
-							{selected.has(tag.toLowerCase()) && <CheckIcon aria-label="Added" />}
+							{selected.has(tag.toLowerCase()) && <CheckIcon aria-label={appCopy.added} />}
 							{tag}
 						</Button>
 					))}
 					{!canAddCustom && matches.length === 0 && (
-						<p className="text-sm text-muted-foreground">No matching hashtags.</p>
+						<p className="text-sm text-muted-foreground">{appCopy.noMatchingHashtags}</p>
 					)}
 				</div>
 			</ScrollArea>
 			<p className="text-sm text-muted-foreground">
 				{full
-					? "Tag limit reached. Edit the draft to change tags."
+					? appCopy.tagLimitReached
 					: reserved
-						? "Choose an official tag for the last spot."
+						? appCopy.reservedTag
 						: officialCount
-							? "You can add another official tag or your own."
-							: "Choose at least one official tag. You can also add your own."}
+							? appCopy.extraTag
+							: appCopy.tagHint}
 			</p>
 		</section>
 	);

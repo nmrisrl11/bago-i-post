@@ -1,3 +1,4 @@
+import { appCopy } from "../../data/content";
 import type { Mode, RulesProfile } from "./profile";
 
 type TextRange = { start: number; end: number };
@@ -27,7 +28,7 @@ function urlMatches(text: string) {
 	});
 }
 
-function hashtagMatches(text: string, urls = urlMatches(text)) {
+export function hashtagMatches(text: string, urls = urlMatches(text)) {
 	const ranges = urls.map(rangeOf);
 	return [...text.matchAll(/(?<![\p{L}\p{M}\p{N}_#])#[\p{L}\p{M}\p{N}_]+/gu)].filter(
 		(tag) =>
@@ -63,7 +64,7 @@ export function checkDraft(text: string, mode: Mode, profile: RulesProfile): Fin
 				text: match[0],
 				range,
 				sourceId: rule.sourceId,
-				message: "Select a term to find and rephrase it in your draft.",
+				message: appCopy.keywordGuidance,
 				variantOf: variant ? rule.text : undefined,
 				replacement: variant ? undefined : rule.replacement,
 			});
@@ -77,9 +78,7 @@ export function checkDraft(text: string, mode: Mode, profile: RulesProfile): Fin
 				kind: "link",
 				id: `url:${range.start}`,
 				message:
-					profile.links[mode] === "prohibited"
-						? "Links are not allowed."
-						: "Check with a group admin before sharing links.",
+					profile.links[mode] === "prohibited" ? appCopy.linksAreNotAllowed : appCopy.reviewLinks,
 				replacement: "",
 				text: url[0],
 				range,
@@ -101,8 +100,8 @@ export function checkDraft(text: string, mode: Mode, profile: RulesProfile): Fin
 				sourceId,
 				message:
 					minimumOfficial === 1
-						? "Add an official hashtag that fits your post."
-						: `Use at least ${minimumOfficial} different official hashtags.`,
+						? appCopy.addAnOfficialHashtag
+						: appCopy.minimumTags(minimumOfficial),
 			});
 		}
 		if (tags.length > totalLimit) {
@@ -110,14 +109,15 @@ export function checkDraft(text: string, mode: Mode, profile: RulesProfile): Fin
 				kind: "hashtag",
 				id: "hashtag-limit",
 				sourceId,
-				message: `This post has ${tags.length} hashtags. The limit is ${totalLimit}.`,
+				message: appCopy.tooManyTags(tags.length, totalLimit),
 			});
 		}
 	}
 	return findings;
 }
 
-export function normalizeDraft(text: string, mode: Mode) {
+export function planNormalization(text: string, mode: Mode) {
+	let removedTags = 0;
 	let result = text;
 	if (mode === "post") {
 		const seen = new Set<string>();
@@ -126,6 +126,7 @@ export function normalizeDraft(text: string, mode: Mode) {
 		for (const tag of hashtagMatches(text)) {
 			const key = tag[0].toLowerCase();
 			if (seen.has(key)) {
+				removedTags++;
 				const { start, end } = rangeOf(tag);
 				parts.push(text.slice(cursor, start));
 				cursor = end;
@@ -135,10 +136,14 @@ export function normalizeDraft(text: string, mode: Mode) {
 		parts.push(text.slice(cursor));
 		result = parts.join("");
 	}
-	return result
+	const cleaned = result
 		.split("\n")
 		.map((line) => line.trim().replace(/[ \t]+/gu, " "))
 		.join("\n")
 		.replace(/\n{3,}/gu, "\n\n")
 		.trim();
+	return { cleaned, removedTags, spacingChanged: result !== cleaned };
+}
+export function normalizeDraft(text: string, mode: Mode) {
+	return planNormalization(text, mode).cleaned;
 }

@@ -1,11 +1,12 @@
+import { app, appCopy } from "@/data/content";
 import { useRef, useState } from "react";
 import { AppHeader } from "@/components/layout/app-header";
 import { AppFooter } from "@/components/layout/app-footer";
 import { ReviewPanel } from "@/features/editor/review-panel";
 import { DraftEditor } from "@/features/editor/draft-editor";
-import { checkDraft } from "./rules/check-draft";
-import { ephProfile as profile } from "./rules/eph";
-import type { Mode } from "./rules/profile";
+import { checkDraft } from "./lib/rules/check-draft";
+import { ephProfile as profile } from "./lib/rules/eph";
+import type { Mode } from "./lib/rules/profile";
 
 export function App() {
 	const [previous, setPrevious] = useState<string | null>(null);
@@ -43,7 +44,7 @@ export function App() {
 		else {
 			setFindings(null);
 			setNeedsCheck(false);
-			announce("Draft cleared.");
+			announce(appCopy.draftCleared);
 		}
 		textarea.current?.focus();
 	}
@@ -52,21 +53,17 @@ export function App() {
 		const result = checkDraft(text, mode, profile);
 		setFindings(result);
 		setNeedsCheck(false);
-		announce(
-			result.length === 0
-				? "No issues found in the published checks."
-				: `${result.length} ${result.length === 1 ? "item" : "items"} to review.`,
-		);
+		announce(result.length === 0 ? appCopy.cleanResult : appCopy.reviewCount(result.length));
 	}
 
 	async function copy() {
 		try {
 			await navigator.clipboard.writeText(draft);
-			announce("Draft copied.");
+			announce(appCopy.draftCopied);
 		} catch {
 			textarea.current?.focus();
 			textarea.current?.select();
-			announce("Clipboard access was unavailable. Copy the selected draft manually.", true);
+			announce(appCopy.copyFailure, true);
 		}
 	}
 
@@ -75,9 +72,10 @@ export function App() {
 			<AppHeader profile={profile} mode={mode} />
 			<main className="workspace mx-2 flex flex-1 flex-col justify-center rounded-[1.75rem] border border-border p-3 sm:mx-3 sm:p-8">
 				<div className="mx-auto w-full max-w-6xl">
-					<h1 className="sr-only">Check your draft before you post.</h1>
+					<h1 className="sr-only">{app.heading}</h1>
 					<div className="grid min-w-0 overflow-clip rounded-2xl border border-border bg-card shadow-sm sm:rounded-3xl lg:grid-cols-[minmax(0,1.9fr)_minmax(19rem,1fr)]">
 						<DraftEditor
+							group={profile.name}
 							textarea={textarea}
 							draft={draft}
 							mode={mode}
@@ -111,7 +109,7 @@ export function App() {
 					</div>
 				</div>
 			</main>
-			<AppFooter />
+			<AppFooter group={profile.name} />
 		</div>
 	);
 }

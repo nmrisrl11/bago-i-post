@@ -1,3 +1,5 @@
+import { appCopy } from "@/data/content";
+import { OfficialPosts } from "./official-posts";
 import { hashtagStyles } from "./hashtag-styles";
 import { useState } from "react";
 import { BookOpenIcon, HashIcon, Link2OffIcon, SearchIcon } from "lucide-react";
@@ -14,7 +16,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import type { Mode, RulesProfile } from "@/rules/profile";
+import type { Mode, RulesProfile } from "@/lib/rules/profile";
 
 const formatDate = new Intl.DateTimeFormat("en", { dateStyle: "medium", timeZone: "UTC" });
 
@@ -32,7 +34,7 @@ function RuleList({
 			text.toLowerCase().includes(needle) ||
 			variants?.some((form) => form.toLowerCase().includes(needle)),
 	);
-	const label = hashtags ? "Official hashtags" : "Prohibited keywords";
+	const label = hashtags ? appCopy.officialHashtags : appCopy.prohibitedKeywords;
 	return (
 		<div className="flex min-w-0 flex-col gap-3">
 			<div className="relative">
@@ -42,8 +44,8 @@ function RuleList({
 				/>
 				<Input
 					type="search"
-					aria-label="Search rules"
-					placeholder={hashtags ? "Search hashtags" : "Search keywords"}
+					aria-label={appCopy.searchRules}
+					placeholder={hashtags ? appCopy.searchHashtags : appCopy.searchKeywords}
 					value={search}
 					onChange={(e) => setSearch(e.target.value)}
 					className="h-9 bg-editor pl-9"
@@ -55,9 +57,7 @@ function RuleList({
 				className="h-[clamp(7rem,min(38dvh,100dvh-25rem),20rem)] min-w-0 rounded-md"
 			>
 				{results.length === 0 ? (
-					<p className="py-8 text-center text-muted-foreground">
-						No matches. Try a shorter search.
-					</p>
+					<p className="py-8 text-center text-muted-foreground">{appCopy.noRulesFound}</p>
 				) : (
 					<ul
 						className={
@@ -77,7 +77,7 @@ function RuleList({
 										<span>{item}</span>
 										{needle && variants?.length && (
 											<span className="mt-1 block text-xs font-normal text-muted-foreground">
-												Also checks {variants.join(", ")}
+												{appCopy.alsoChecks} {variants.join(", ")}
 											</span>
 										)}
 									</>
@@ -98,18 +98,18 @@ export function RulesGuide({ profile, mode }: { profile: RulesProfile; mode: Mod
 	return (
 		<Dialog>
 			<DialogTrigger asChild>
-				<Button size="sm" variant="outline">
-					<BookOpenIcon aria-hidden="true" />
-					View rules
+				<Button variant="outline" className="min-h-9 pointer-coarse:min-h-11">
+					<BookOpenIcon className="max-[360px]:hidden" aria-hidden="true" />
+					{appCopy.viewRules}
 				</Button>
 			</DialogTrigger>
 			<DialogContent className="grid-cols-[minmax(0,1fr)] gap-3 p-4 sm:max-w-xl sm:gap-4 sm:p-6">
 				<DialogHeader className="gap-1 pr-6">
 					<DialogTitle className="text-lg font-semibold tracking-tight sm:text-xl">
-						{profile.name} {post ? "post" : "comment"} rules
+						{appCopy.rulesTitle(profile.name, mode)}
 					</DialogTitle>
 					<DialogDescription>
-						Updated{" "}
+						{appCopy.updated}{" "}
 						<time dateTime={profile.verifiedOn}>
 							{formatDate.format(new Date(profile.verifiedOn))}
 						</time>
@@ -119,18 +119,14 @@ export function RulesGuide({ profile, mode }: { profile: RulesProfile; mode: Mod
 					{profile.links[mode] !== "off" && (
 						<li className="flex gap-2.5">
 							<Link2OffIcon aria-hidden="true" />
-							{profile.links[mode] === "prohibited"
-								? "Leave links out of your draft."
-								: "Check with an admin before sharing links."}
+							{profile.links[mode] === "prohibited" ? appCopy.noLinks : appCopy.confirmLinks}
 						</li>
 					)}
 					{post && (
 						<li className="flex gap-2.5">
 							<HashIcon aria-hidden="true" />
 							<span>
-								Use up to <strong>{profile.hashtags.totalLimit} hashtags</strong>, including at
-								least <strong>{profile.hashtags.minimumOfficial} official tag</strong> that fits
-								your post.
+								{appCopy.tagLimits(profile.hashtags.minimumOfficial, profile.hashtags.totalLimit)}
 							</span>
 						</li>
 					)}
@@ -138,17 +134,17 @@ export function RulesGuide({ profile, mode }: { profile: RulesProfile; mode: Mod
 				{post ? (
 					<Tabs defaultValue="keywords" className="min-w-0 gap-3">
 						<TabsList
-							aria-label="Rule categories"
+							aria-label={appCopy.ruleCategories}
 							className="w-full group-data-horizontal/tabs:h-9"
 						>
 							<TabsTrigger value="keywords" className="max-sm:text-xs">
-								Keywords{" "}
+								{appCopy.keywords}{" "}
 								<span className="text-xs text-muted-foreground tabular-nums">
 									{keywords.length}
 								</span>
 							</TabsTrigger>
 							<TabsTrigger value="hashtags" className="max-sm:text-xs">
-								Hashtags{" "}
+								{appCopy.hashtags}{" "}
 								<span className="text-xs text-muted-foreground tabular-nums">{tags.length}</span>
 							</TabsTrigger>
 						</TabsList>
@@ -161,12 +157,14 @@ export function RulesGuide({ profile, mode }: { profile: RulesProfile; mode: Mod
 					</Tabs>
 				) : (
 					<div className="flex flex-col gap-3">
-						<h3 className="font-semibold">Prohibited keywords ({keywords.length})</h3>
+						<h3 className="font-semibold">
+							{appCopy.prohibitedKeywords} ({keywords.length})
+						</h3>
 						<RuleList items={keywords} />
 					</div>
 				)}
 				<p className="pt-1 text-sm text-muted-foreground">
-					Check official group posts for the latest rules.
+					<OfficialPosts profile={profile} />
 				</p>
 			</DialogContent>
 		</Dialog>

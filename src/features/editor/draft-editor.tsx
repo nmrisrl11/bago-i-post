@@ -1,3 +1,4 @@
+import { appCopy } from "@/data/content";
 import type { RefObject } from "react";
 import { ClipboardIcon, ListChecksIcon } from "lucide-react";
 import { HashtagPicker } from "@/features/editor/hashtag-picker";
@@ -6,9 +7,10 @@ import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { DraftTools } from "./draft-tools";
-import type { Mode, RulesProfile } from "@/rules/profile";
+import type { Mode, RulesProfile } from "@/lib/rules/profile";
 
 type EditorProps = {
+	group: string;
 	textarea: RefObject<HTMLTextAreaElement | null>;
 	draft: string;
 	mode: Mode;
@@ -25,6 +27,7 @@ type EditorProps = {
 };
 
 export function DraftEditor({
+	group,
 	textarea,
 	draft,
 	mode,
@@ -51,14 +54,14 @@ export function DraftEditor({
 			>
 				<div className="flex flex-wrap items-center justify-between gap-2">
 					<h2 id="draft-title" className="text-xl font-semibold tracking-tight">
-						<label htmlFor="draft">Your draft</label>
+						<label htmlFor="draft">{appCopy.yourDraft}</label>
 					</h2>
-					<TabsList aria-label="Draft type">
+					<TabsList aria-label={appCopy.draftType}>
 						<TabsTrigger value="post" className="px-3">
-							Post
+							{appCopy.post}
 						</TabsTrigger>
 						<TabsTrigger value="comment" className="px-3">
-							Comment
+							{appCopy.comment}
 						</TabsTrigger>
 					</TabsList>
 				</div>
@@ -68,7 +71,7 @@ export function DraftEditor({
 							ref={textarea}
 							id="draft"
 							className="min-h-48 resize-none p-4 text-base leading-relaxed sm:min-h-64"
-							placeholder="Paste or write your draft…"
+							placeholder={appCopy.draftPlaceholder}
 							value={draft}
 							onChange={(event) =>
 								onDraftChange(
@@ -78,7 +81,13 @@ export function DraftEditor({
 							}
 						/>
 						<div className="flex flex-wrap items-center justify-between gap-1">
-							<DraftTools draft={draft} mode={mode} onApply={onApply} onUndo={onUndo} />
+							<DraftTools
+								group={group}
+								draft={draft}
+								mode={mode}
+								onApply={onApply}
+								onUndo={onUndo}
+							/>
 							<p
 								className={
 									status.error
@@ -107,11 +116,11 @@ export function DraftEditor({
 				<div className="grid shrink-0 grid-cols-2 gap-2 sm:flex sm:justify-end [&_button]:max-sm:px-1 [&_svg]:max-[360px]:hidden">
 					<Button variant="outline" size="lg" disabled={!canUseDraft} onClick={onCopy}>
 						<ClipboardIcon aria-hidden="true" />
-						Copy draft
+						{appCopy.copyDraft}
 					</Button>
 					<Button size="lg" disabled={!canUseDraft} onClick={onCheck}>
 						<ListChecksIcon aria-hidden="true" />
-						Check draft
+						{appCopy.checkDraft}
 					</Button>
 				</div>
 			</Tabs>

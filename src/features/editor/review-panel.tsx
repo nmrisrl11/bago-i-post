@@ -1,8 +1,10 @@
+import { appCopy } from "@/data/content";
+import { OfficialPosts } from "./official-posts";
 import { CheckIcon, HashIcon, LinkIcon, TextSearchIcon, Trash2Icon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import type { Finding } from "@/rules/check-draft";
-import type { Mode, RulesProfile } from "@/rules/profile";
+import type { Finding } from "@/lib/rules/check-draft";
+import type { Mode, RulesProfile } from "@/lib/rules/profile";
 
 type ReviewProps = {
 	profile: RulesProfile;
@@ -14,9 +16,9 @@ type ReviewProps = {
 };
 
 const categories = [
-	{ kind: "keyword", title: "Keywords", icon: TextSearchIcon },
-	{ kind: "link", title: "Links", icon: LinkIcon },
-	{ kind: "hashtag", title: "Hashtags", icon: HashIcon },
+	{ kind: "keyword", title: appCopy.keywords, icon: TextSearchIcon },
+	{ kind: "link", title: appCopy.links, icon: LinkIcon },
+	{ kind: "hashtag", title: appCopy.hashtags, icon: HashIcon },
 ] as const;
 
 function MatchActions({
@@ -49,7 +51,7 @@ function MatchActions({
 			>
 				{link ? <span className="truncate">{text}</span> : text}
 				{finding.variantOf && (
-					<span className="font-sans font-normal">form of “{finding.variantOf}”</span>
+					<span className="font-sans font-normal">{appCopy.variant(finding.variantOf)}</span>
 				)}
 			</Button>
 			{replacement !== undefined && (
@@ -62,16 +64,16 @@ function MatchActions({
 							? "min-h-8 text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
 							: "h-auto min-h-8 max-w-full wrap-anywhere whitespace-normal"
 					}
-					aria-label={link ? `Remove link ${text}` : undefined}
+					aria-label={link ? appCopy.removeLink(text ?? "") : undefined}
 					onClick={() => onReplace(range.start, range.end, replacement)}
 				>
 					{link ? (
 						<>
 							<Trash2Icon aria-hidden="true" />
-							Remove
+							{appCopy.remove}
 						</>
 					) : (
-						`Replace with “${replacement}”`
+						appCopy.replaceWith(replacement)
 					)}
 				</Button>
 			)}
@@ -90,18 +92,15 @@ export function ReviewPanel({
 	const { minimumOfficial, totalLimit } = profile.hashtags;
 	const guidance = {
 		keyword: profile.keywords.some((rule) => rule.scope === mode || rule.scope === "both")
-			? "Paste a draft to flag prohibited terms."
+			? appCopy.keywordHint
 			: null,
 		link:
 			profile.links[mode] === "off"
 				? null
 				: profile.links[mode] === "prohibited"
-					? "Leave links out of your draft."
-					: "Check links with a group admin.",
-		hashtag:
-			mode === "post"
-				? `${minimumOfficial > 0 ? `At least ${minimumOfficial} official ${minimumOfficial === 1 ? "tag" : "tags"}. ` : ""}Up to ${totalLimit} total.`
-				: null,
+					? appCopy.noLinks
+					: appCopy.linkHint,
+		hashtag: mode === "post" ? appCopy.tagLimits(minimumOfficial, totalLimit) : null,
 	};
 	return (
 		<section
@@ -112,17 +111,12 @@ export function ReviewPanel({
 				id="review-title"
 				className="flex min-h-8 items-center text-xl font-semibold tracking-tight"
 			>
-				Review
+				{appCopy.review}
 			</h2>
-			{needsCheck && (
-				<p className="text-sm text-muted-foreground">
-					Check again after changing your draft or mode.
-				</p>
-			)}
+			{needsCheck && <p className="text-sm text-muted-foreground">{appCopy.staleResult}</p>}
 			{findings?.length === 0 ? (
 				<p className="flex items-center gap-2 rounded-lg bg-success p-3 text-sm text-success-ink">
-					<CheckIcon className="shrink-0" size={18} aria-hidden="true" /> No issues found in the
-					published checks.
+					<CheckIcon className="shrink-0" size={18} aria-hidden="true" /> {appCopy.cleanResult}
 				</p>
 			) : (
 				<div className="flex flex-col gap-6 text-sm">
@@ -139,11 +133,10 @@ export function ReviewPanel({
 							<section key={kind} className="flex min-w-0 flex-col gap-2">
 								<h3 className="flex items-center gap-2 font-semibold">
 									<Icon aria-hidden="true" className="size-4 text-muted-foreground" />
-									{items && kind === "keyword" ? "Keyword matches" : title}
+									{items && kind === "keyword" ? appCopy.keywordMatches : title}
 									{items && (
 										<Badge className="bg-review text-review-ink tabular-nums">
-											{items.length}
-											{kind === "hashtag" && (items.length === 1 ? " issue" : " issues")}
+											{kind === "hashtag" ? appCopy.issueCount(items.length) : items.length}
 										</Badge>
 									)}
 								</h3>
@@ -181,7 +174,7 @@ export function ReviewPanel({
 				</div>
 			)}
 			<p className="mt-auto pt-2 text-sm text-muted-foreground">
-				Rules can change. Check the latest official {profile.name} posts before sharing.
+				<OfficialPosts profile={profile} />
 			</p>
 		</section>
 	);

@@ -1,3 +1,4 @@
+import { appCopy } from "@/data/content";
 import * as React from "react";
 import { cn } from "@/lib/utils";
 import { Dialog as DialogPrimitive } from "radix-ui";
@@ -59,9 +60,13 @@ function DialogContent({
 				{children}
 				{showCloseButton && (
 					<DialogPrimitive.Close data-slot="dialog-close" asChild>
-						<Button variant="ghost" className="absolute top-2 right-2" size="icon-sm">
+						<Button
+							variant="ghost"
+							className="absolute top-2 right-2 pointer-coarse:size-10"
+							size="icon-sm"
+						>
 							<XIcon />
-							<span className="sr-only">Close</span>
+							<span className="sr-only">{appCopy.close}</span>
 						</Button>
 					</DialogPrimitive.Close>
 				)}
@@ -96,7 +101,7 @@ function DialogFooter({
 			{children}
 			{showCloseButton && (
 				<DialogPrimitive.Close asChild>
-					<Button variant="outline">Close</Button>
+					<Button variant="outline">{appCopy.close}</Button>
 				</DialogPrimitive.Close>
 			)}
 		</div>

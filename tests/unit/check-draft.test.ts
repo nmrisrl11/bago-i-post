@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { checkDraft, hashtagCount, normalizeDraft } from "../../src/rules/check-draft";
-import { profileSchema, type RulesProfile } from "../../src/rules/profile";
+import { checkDraft, hashtagCount, normalizeDraft } from "../../src/lib/rules/check-draft";
+import { profileSchema, type RulesProfile } from "../../src/lib/rules/profile";
 
 const sampleProfile: RulesProfile = {
 	schemaVersion: 1,

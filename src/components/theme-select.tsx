@@ -1,3 +1,4 @@
+import { app, appCopy } from "@/data/content";
 import { MonitorIcon, MoonIcon, SunIcon } from "lucide-react";
 import {
 	Select,
@@ -21,29 +22,32 @@ export function ThemeSelect() {
 			?.setAttribute("content", theme === "system" ? "light dark" : theme);
 
 		try {
-			localStorage.setItem("bago-i-post-theme", theme);
+			localStorage.setItem(app.themeKey, theme);
 		} catch {
 			// The current tab can still use the selected theme.
 		}
 	}
 	return (
 		<Select defaultValue={root.dataset.theme ?? "system"} onValueChange={changeTheme}>
-			<SelectTrigger aria-label="Theme" className="border-transparent hover:bg-muted">
+			<SelectTrigger
+				aria-label={appCopy.theme}
+				className="min-h-9 w-12 justify-center gap-1 border-transparent px-1 hover:bg-muted aria-expanded:bg-muted *:data-[slot=select-value]:shrink-0 sm:w-28 sm:justify-between sm:px-2 pointer-coarse:min-h-11 [&_[data-slot=select-value]>span]:max-sm:sr-only"
+			>
 				<SelectValue />
 			</SelectTrigger>
-			<SelectContent position="popper" align="end">
+			<SelectContent position="popper" align="end" collisionPadding={8} sideOffset={6}>
 				<SelectGroup>
 					<SelectItem value="system">
 						<MonitorIcon aria-hidden="true" />
-						System
+						<span>{appCopy.system}</span>
 					</SelectItem>
 					<SelectItem value="light">
 						<SunIcon aria-hidden="true" />
-						Light
+						<span>{appCopy.light}</span>
 					</SelectItem>
 					<SelectItem value="dark">
 						<MoonIcon aria-hidden="true" />
-						Dark
+						<span>{appCopy.dark}</span>
 					</SelectItem>
 				</SelectGroup>
 			</SelectContent>

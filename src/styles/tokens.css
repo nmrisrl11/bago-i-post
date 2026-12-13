@@ -21,6 +21,7 @@
 	--success-ink: light-dark(#166534, #86efac);
 	--destructive: light-dark(#a8271c, #ffaaa0);
 	--radius: 0.75rem;
+	--preview-tag: light-dark(#175bb5, #8abaff);
 	--review: light-dark(#fff0d5, #3d3020);
 	--review-ink: light-dark(#65400c, #ffdb9c);
 	--selection: light-dark(#d4d4d4, #525252);
@@ -43,6 +44,7 @@
 }
 
 @theme inline {
+	--color-preview-tag: var(--preview-tag);
 	--color-review: var(--review);
 	--color-review-ink: var(--review-ink);
 	--font-sans: "Instrument Sans Variable", system-ui, sans-serif;

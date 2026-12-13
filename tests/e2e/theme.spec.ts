@@ -79,3 +79,26 @@ test("applies a saved theme before the editor JavaScript runs", async ({ page })
 	await page.reload();
 	await expect(page.getByRole("combobox", { name: "Theme" })).toHaveText("Dark");
 });
+
+test("keeps the header on one row and returns focus after dismissing Theme", async ({ page }) => {
+	await page.goto("/");
+	const theme = page.getByRole("combobox", { name: "Theme" });
+	for (const width of [320, 360, 390, 768, 1440]) {
+		await page.setViewportSize({ width, height: 800 });
+		const header = page.getByRole("banner");
+		expect(
+			await header.evaluate((el) => el.scrollWidth <= el.clientWidth && el.clientHeight <= 70),
+		).toBe(true);
+	}
+	await page.setViewportSize({ width: 320, height: 640 });
+	await theme.press("Enter");
+	await expect(page.getByRole("option", { name: "System" })).toHaveAttribute(
+		"aria-selected",
+		"true",
+	);
+	await page.keyboard.press("ArrowDown");
+	await expect(page.getByRole("option", { name: "Light" })).toBeFocused();
+	await page.keyboard.press("Escape");
+	await expect(theme).toBeFocused();
+	await expect(theme).toHaveText("System");
+});
