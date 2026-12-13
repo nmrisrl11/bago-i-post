@@ -1,3 +1,5 @@
+import { topicHints } from "@/data/content";
+import { suggestTags } from "@/lib/suggest-tags";
 import { useTranslation } from "react-i18next";
 
 import { hashtagStyles } from "./hashtag-styles";
@@ -29,6 +31,7 @@ export function HashtagPicker({ hashtags, draft, query, onQueryChange, onInsert 
 		!selected.has(custom.toLowerCase());
 	const reserved = hashtags.totalLimit - count <= hashtags.minimumOfficial - officialCount;
 	const needle = query.trim().toLowerCase();
+	const suggested = needle || full ? [] : suggestTags(draft, hashtags.official, topicHints);
 	const matches = hashtags.official.filter((tag) => tag.toLowerCase().includes(needle));
 	return (
 		<section aria-labelledby="tags-title" className="flex flex-col gap-3">
@@ -55,6 +58,25 @@ export function HashtagPicker({ hashtags, draft, query, onQueryChange, onInsert 
 					/>
 				</div>
 			</div>
+			{suggested.length > 0 && (
+				<div
+					className="flex flex-wrap items-center gap-1.5"
+					role="group"
+					aria-label={t("suggested")}
+				>
+					<span className="mr-1 text-xs font-medium text-muted-foreground">{t("suggested")}</span>
+					{suggested.map((tag) => (
+						<Button
+							key={tag}
+							variant="outline"
+							className={hashtagStyles}
+							onClick={() => onInsert(tag)}
+						>
+							{tag}
+						</Button>
+					))}
+				</div>
+			)}
 			<ScrollArea
 				key={needle}
 				viewportLabel={t("hashtagChoices")}
@@ -71,22 +93,24 @@ export function HashtagPicker({ hashtags, draft, query, onQueryChange, onInsert 
 							{t("add")} {custom}
 						</Button>
 					)}
-					{matches.map((tag) => (
-						<Button
-							key={tag}
-							variant={selected.has(tag.toLowerCase()) ? "default" : "secondary"}
-							disabled={full || selected.has(tag.toLowerCase())}
-							className={cn(
-								hashtagStyles,
-								"underline-offset-2 enabled:hover:underline data-[added=true]:opacity-100",
-							)}
-							data-added={selected.has(tag.toLowerCase())}
-							onClick={() => onInsert(tag)}
-						>
-							{selected.has(tag.toLowerCase()) && <CheckIcon aria-label={t("added")} />}
-							{tag}
-						</Button>
-					))}
+					{matches
+						.filter((tag) => !suggested.includes(tag))
+						.map((tag) => (
+							<Button
+								key={tag}
+								variant={selected.has(tag.toLowerCase()) ? "default" : "secondary"}
+								disabled={full || selected.has(tag.toLowerCase())}
+								className={cn(
+									hashtagStyles,
+									"underline-offset-2 enabled:hover:underline data-[added=true]:opacity-100",
+								)}
+								data-added={selected.has(tag.toLowerCase())}
+								onClick={() => onInsert(tag)}
+							>
+								{selected.has(tag.toLowerCase()) && <CheckIcon aria-label={t("added")} />}
+								{tag}
+							</Button>
+						))}
 					{!canAddCustom && matches.length === 0 && (
 						<p className="text-sm text-muted-foreground">{t("noMatchingHashtags")}</p>
 					)}

@@ -16,7 +16,7 @@ export function DraftCount({ draft }: { draft: string }) {
 	return (
 		<span
 			id="draft-count"
-			className="pointer-events-none block px-4 pt-2 pb-3 text-right text-xs text-muted-foreground tabular-nums select-none"
+			className="pointer-events-none block px-4 py-0.5 text-right text-xs text-muted-foreground tabular-nums select-none"
 		>
 			{t("characters", { count })}
 		</span>

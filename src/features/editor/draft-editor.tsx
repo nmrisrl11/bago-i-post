@@ -1,3 +1,4 @@
+import { PostTemplates } from "./post-templates";
 import { DraftCount } from "./draft-count";
 import { useTranslation } from "react-i18next";
 
@@ -86,7 +87,14 @@ export function DraftEditor({
 									)
 								}
 							/>
-							<DraftCount draft={draft} />
+							<div className="flex flex-wrap items-center justify-end gap-1 py-2 pl-2">
+								{mode === "post" && (
+									<div className="mr-auto">
+										<PostTemplates draft={draft} onApply={onApply} />
+									</div>
+								)}
+								<DraftCount draft={draft} />
+							</div>
 						</div>
 						<DraftTools group={group} draft={draft} mode={mode} onApply={onApply} onUndo={onUndo} />
 					</div>

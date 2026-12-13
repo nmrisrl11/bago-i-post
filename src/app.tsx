@@ -80,6 +80,7 @@ export function App() {
 							status={status}
 						/>
 						<ReviewPanel
+							draft={draft}
 							profile={profile}
 							mode={mode}
 							findings={findings}

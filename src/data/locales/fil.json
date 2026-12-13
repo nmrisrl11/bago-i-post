@@ -170,5 +170,25 @@
 	"duplicates_other": "Alisin ang {{count}} nauulit na hashtag",
 	"tagLimits_zero": "Hanggang {{max}} lahat.",
 	"tagLimits_one": "Gumamit ng kahit {{count}} opisyal na hashtag. Hanggang {{max}} lahat.",
-	"tagLimits_other": "Kailangan ng kahit {{count}} opisyal na hashtag. Hanggang {{max}} lahat."
+	"tagLimits_other": "Kailangan ng kahit {{count}} opisyal na hashtag. Hanggang {{max}} lahat.",
+	"templateButton": "Mga gabay",
+	"templateTitle": "Mga gabay sa pagsulat",
+	"startHint": "Pumili ng balangkas at idagdag ang mga detalye.",
+	"appendHint": "Idagdag sa dulo ng draft. Puwedeng ibalik bago mag-edit.",
+	"templates": [
+		{
+			"label": "Humingi ng tulong",
+			"body": "Ang tanong ko\n\nAng nasubukan ko na\n\nKung saan ako nahihirapan"
+		},
+		{
+			"label": "Magbahagi ng tip",
+			"body": "Maikling tip\n\nKailan ito magagamit\n\nMga hakbang"
+		},
+		{
+			"label": "Humingi ng mungkahi",
+			"body": "Ang hinahanap ko\n\nAng kailangan ko\n\nBadyet o limitasyon ko"
+		}
+	],
+	"suggested": "Mungkahi",
+	"line": "Linya {{number}}"
 }

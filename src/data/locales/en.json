@@ -170,5 +170,25 @@
 	"duplicates_other": "Remove {{count}} repeated hashtags",
 	"tagLimits_zero": "Up to {{max}} total.",
 	"tagLimits_one": "At least {{count}} official tag. Up to {{max}} total.",
-	"tagLimits_other": "At least {{count}} official tags. Up to {{max}} total."
+	"tagLimits_other": "At least {{count}} official tags. Up to {{max}} total.",
+	"templateButton": "Templates",
+	"templateTitle": "Post templates",
+	"startHint": "Choose a starting point, then add your details.",
+	"appendHint": "Add a template below your draft. You can undo before editing.",
+	"templates": [
+		{
+			"label": "Ask for help",
+			"body": "My question\n\nWhat I’ve tried\n\nWhere I’m stuck"
+		},
+		{
+			"label": "Share a tip",
+			"body": "Quick tip\n\nWhen it helps\n\nSteps to follow"
+		},
+		{
+			"label": "Request a recommendation",
+			"body": "I’m looking for\n\nWhat I need\n\nMy budget or limits"
+		}
+	],
+	"suggested": "Suggested",
+	"line": "Line {{number}}"
 }

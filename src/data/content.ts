@@ -50,3 +50,14 @@ export const manifest = {
 	background_color: "#FAFAFA",
 	theme_color: "#0A0A0A",
 };
+
+export const topicHints: Record<string, string[]> = {
+	ask: ["question", "tanong", "paano", "how"],
+	help: ["tulong", "stuck", "nahihirapan"],
+	request: ["recommendation", "looking", "hinahanap", "mungkahi"],
+	photography: ["photo", "photos", "larawan", "camera"],
+	movies: ["movie", "pelikula"],
+	books: ["book", "libro"],
+	tipsandtricks: ["tips", "tip"],
+	tutorial: ["steps", "hakbang"],
+};

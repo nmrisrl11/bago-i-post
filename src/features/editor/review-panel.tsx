@@ -8,6 +8,7 @@ import type { Finding } from "@/lib/rules/check-draft";
 import type { Mode, RulesProfile } from "@/lib/rules/profile";
 
 type ReviewProps = {
+	draft: string;
 	profile: RulesProfile;
 	mode: Mode;
 	findings: Finding[] | null;
@@ -17,10 +18,11 @@ type ReviewProps = {
 };
 
 function MatchActions({
+	line,
 	finding,
 	onSelect,
 	onReplace,
-}: Pick<ReviewProps, "onSelect" | "onReplace"> & { finding: Finding }) {
+}: Pick<ReviewProps, "onSelect" | "onReplace"> & { finding: Finding; line?: number }) {
 	const { t } = useTranslation();
 	const { text, range, replacement, kind } = finding;
 	if (!range) return null;
@@ -29,10 +31,15 @@ function MatchActions({
 		<li
 			className={
 				link
-					? "flex w-full min-w-0 items-center gap-2 rounded-lg bg-card py-1 pr-1 pl-2.5 ring-1 ring-border"
+					? "flex w-full min-w-0 items-center gap-2 rounded-lg bg-card py-1 pr-1 pl-2.5 ring-1 ring-border max-[399px]:flex-wrap"
 					: "flex max-w-full flex-wrap items-center gap-1"
 			}
 		>
+			{line && (
+				<span className="shrink-0 text-xs text-muted-foreground tabular-nums max-[399px]:w-full">
+					{t("line", { number: line })}
+				</span>
+			)}
 			<Button
 				type="button"
 				size="sm"
@@ -78,6 +85,7 @@ function MatchActions({
 }
 
 export function ReviewPanel({
+	draft,
 	profile,
 	mode,
 	findings,
@@ -86,6 +94,20 @@ export function ReviewPanel({
 	onReplace,
 }: ReviewProps) {
 	const { t } = useTranslation();
+	const lines = new Map<string, number>();
+	if (findings && draft.includes("\n")) {
+		// Findings arrive in source order. Walk the line breaks once.
+		let next = draft.indexOf("\n"),
+			line = 1;
+		for (const item of findings) {
+			if (!item.range) continue;
+			while (next !== -1 && next < item.range.start) {
+				line++;
+				next = draft.indexOf("\n", next + 1);
+			}
+			lines.set(item.id, line);
+		}
+	}
 	const categories = [
 		{ kind: "keyword", title: t("keywords"), icon: TextSearchIcon },
 		{ kind: "link", title: t("links"), icon: LinkIcon },
@@ -160,6 +182,7 @@ export function ReviewPanel({
 									>
 										{items.map((item) => (
 											<MatchActions
+												line={lines.get(item.id)}
 												key={item.id}
 												finding={item}
 												onSelect={onSelect}
