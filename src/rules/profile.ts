@@ -22,6 +22,14 @@ export const profileSchema = z
 				z.object({
 					id: z.string().trim().min(1),
 					text: z.string().trim().min(1).max(200),
+					variants: z.array(z.string().trim().min(1).max(200)).max(32).optional(),
+					replacement: z
+						.string()
+						.trim()
+						.min(1)
+						.max(200)
+						.regex(/^[^\r\n]+$/u)
+						.optional(),
 					match: z.enum(["whole-term", "literal-fragment"]),
 					scope,
 					sourceId,
@@ -34,11 +42,37 @@ export const profileSchema = z
 			totalLimit: z.int().min(1),
 			sourceId,
 		}),
-		links: z.object({ post: z.enum(["review", "off"]), comment: z.enum(["review", "off"]) }),
+		links: z.object({
+			post: z.enum(["review", "off", "prohibited"]),
+			comment: z.enum(["review", "off", "prohibited"]),
+		}),
 	})
 	.superRefine((profile, context) => {
 		const sources = new Set(profile.sources.map((source) => source.id));
 		const keywords = new Set(profile.keywords.map((keyword) => keyword.id));
+		const wholeTerms = new Set(
+			profile.keywords
+				.filter((rule) => rule.match === "whole-term")
+				.map((rule) => rule.text.toLowerCase()),
+		);
+		profile.keywords.forEach((rule, index) => {
+			if (!rule.variants?.length) return;
+			const path = ["keywords", index, "variants"];
+			if (rule.match !== "whole-term") {
+				context.addIssue({ code: "custom", path, message: "Only whole terms support variants." });
+				return;
+			}
+			for (const variant of rule.variants) {
+				const key = variant.toLowerCase();
+				if (wholeTerms.has(key))
+					context.addIssue({
+						code: "custom",
+						path,
+						message: "Variants must be unique and distinct from listed terms.",
+					});
+				wholeTerms.add(key);
+			}
+		});
 		const tags = new Set(profile.hashtags.official.map((tag) => tag.toLowerCase()));
 		if (sources.size !== profile.sources.length || keywords.size !== profile.keywords.length) {
 			context.addIssue({ code: "custom", message: "Source and keyword IDs must be unique." });

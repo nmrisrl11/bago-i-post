@@ -1,0 +1,489 @@
+{
+	"schemaVersion": 1,
+	"id": "el-patronhub",
+	"name": "El PatronHUB",
+	"revision": "2",
+	"verifiedOn": "2026-12-13",
+	"sources": [
+		{
+			"id": "terms",
+			"title": "Edit keywords screenshot"
+		},
+		{
+			"id": "tags",
+			"title": "Hashtag Guide"
+		}
+	],
+	"keywords": [
+		{
+			"id": "term-1",
+			"text": "kill",
+			"scope": "both",
+			"match": "whole-term",
+			"sourceId": "terms",
+			"variants": ["kills", "killed", "killing", "killings", "killer", "killers"]
+		},
+		{
+			"id": "term-2",
+			"text": "suicide",
+			"scope": "both",
+			"match": "whole-term",
+			"sourceId": "terms",
+			"variants": ["suicides"]
+		},
+		{
+			"id": "term-3",
+			"text": "premium",
+			"scope": "both",
+			"match": "whole-term",
+			"sourceId": "terms",
+			"variants": ["premiums"]
+		},
+		{
+			"id": "term-4",
+			"text": "crack",
+			"scope": "both",
+			"match": "whole-term",
+			"sourceId": "terms",
+			"variants": ["cracks", "cracking"]
+		},
+		{
+			"id": "term-5",
+			"text": "cracked",
+			"scope": "both",
+			"match": "whole-term",
+			"sourceId": "terms"
+		},
+		{
+			"id": "term-6",
+			"text": "pirated",
+			"scope": "both",
+			"match": "whole-term",
+			"sourceId": "terms"
+		},
+		{
+			"id": "term-7",
+			"text": "torrent",
+			"scope": "both",
+			"match": "whole-term",
+			"sourceId": "terms",
+			"variants": ["torrents", "torrented", "torrenting"]
+		},
+		{
+			"id": "term-8",
+			"text": "porn",
+			"scope": "both",
+			"match": "whole-term",
+			"sourceId": "terms"
+		},
+		{
+			"id": "term-9",
+			"text": "nazi",
+			"scope": "both",
+			"match": "whole-term",
+			"sourceId": "terms",
+			"variants": ["nazis"]
+		},
+		{
+			"id": "term-10",
+			"text": "drugs",
+			"scope": "both",
+			"match": "whole-term",
+			"sourceId": "terms",
+			"variants": ["drug"]
+		},
+		{
+			"id": "term-11",
+			"text": "druglord",
+			"scope": "both",
+			"match": "whole-term",
+			"sourceId": "terms",
+			"variants": ["druglords"]
+		},
+		{
+			"id": "term-12",
+			"text": "ho",
+			"scope": "both",
+			"match": "whole-term",
+			"sourceId": "terms"
+		},
+		{
+			"id": "term-13",
+			"text": "whore",
+			"scope": "both",
+			"match": "whole-term",
+			"sourceId": "terms",
+			"variants": ["whores"]
+		},
+		{
+			"id": "term-14",
+			"text": "license",
+			"scope": "both",
+			"match": "whole-term",
+			"sourceId": "terms",
+			"variants": ["licenses", "licensing", "licence", "licences"]
+		},
+		{
+			"id": "term-15",
+			"text": "licensed",
+			"scope": "both",
+			"match": "whole-term",
+			"sourceId": "terms"
+		},
+		{
+			"id": "term-16",
+			"text": "bold",
+			"scope": "both",
+			"match": "whole-term",
+			"sourceId": "terms",
+			"variants": ["bolder", "boldest", "bolded", "bolding"]
+		},
+		{
+			"id": "term-17",
+			"text": "pirate",
+			"scope": "both",
+			"match": "whole-term",
+			"sourceId": "terms",
+			"variants": ["pirates", "pirating"]
+		},
+		{
+			"id": "term-18",
+			"text": "modded",
+			"scope": "both",
+			"match": "whole-term",
+			"sourceId": "terms",
+			"variants": ["modding"]
+		},
+		{
+			"id": "term-19",
+			"text": "activated",
+			"scope": "both",
+			"match": "whole-term",
+			"sourceId": "terms"
+		},
+		{
+			"id": "term-20",
+			"text": "pablo escobar",
+			"scope": "both",
+			"match": "whole-term",
+			"sourceId": "terms"
+		},
+		{
+			"id": "term-21",
+			"text": "netflix",
+			"scope": "both",
+			"match": "whole-term",
+			"sourceId": "terms"
+		},
+		{
+			"id": "term-22",
+			"text": "giveaway",
+			"scope": "both",
+			"match": "whole-term",
+			"sourceId": "terms",
+			"variants": ["giveaways"]
+		},
+		{
+			"id": "term-23",
+			"text": "pornography",
+			"scope": "both",
+			"match": "whole-term",
+			"sourceId": "terms"
+		},
+		{
+			"id": "term-24",
+			"text": "hitler",
+			"scope": "both",
+			"match": "whole-term",
+			"sourceId": "terms"
+		},
+		{
+			"id": "term-25",
+			"text": "pussy",
+			"scope": "both",
+			"match": "whole-term",
+			"sourceId": "terms",
+			"variants": ["pussies"]
+		},
+		{
+			"id": "term-26",
+			"text": "tits",
+			"scope": "both",
+			"match": "whole-term",
+			"sourceId": "terms",
+			"variants": ["tit"]
+		},
+		{
+			"id": "term-27",
+			"text": "gago",
+			"scope": "both",
+			"match": "whole-term",
+			"sourceId": "terms"
+		},
+		{
+			"id": "term-28",
+			"text": "tanga",
+			"scope": "both",
+			"match": "whole-term",
+			"sourceId": "terms"
+		},
+		{
+			"id": "term-29",
+			"text": "bobo",
+			"scope": "both",
+			"match": "whole-term",
+			"sourceId": "terms"
+		},
+		{
+			"id": "term-30",
+			"text": "password",
+			"scope": "both",
+			"match": "whole-term",
+			"sourceId": "terms",
+			"variants": ["passwords"]
+		},
+		{
+			"id": "term-31",
+			"text": "@gmail.com",
+			"scope": "both",
+			"match": "literal-fragment",
+			"sourceId": "terms"
+		},
+		{
+			"id": "term-32",
+			"text": "taliban",
+			"scope": "both",
+			"match": "whole-term",
+			"sourceId": "terms"
+		},
+		{
+			"id": "term-33",
+			"text": "isis",
+			"scope": "both",
+			"match": "whole-term",
+			"sourceId": "terms"
+		},
+		{
+			"id": "term-34",
+			"text": "shit",
+			"scope": "both",
+			"match": "whole-term",
+			"sourceId": "terms",
+			"variants": ["shits", "shitting"]
+		},
+		{
+			"id": "term-35",
+			"text": "virus",
+			"scope": "both",
+			"match": "whole-term",
+			"sourceId": "terms",
+			"variants": ["viruses"]
+		},
+		{
+			"id": "term-36",
+			"text": "kupal",
+			"scope": "both",
+			"match": "whole-term",
+			"sourceId": "terms"
+		},
+		{
+			"id": "term-37",
+			"text": "@yahoo.com",
+			"scope": "both",
+			"match": "literal-fragment",
+			"sourceId": "terms"
+		},
+		{
+			"id": "term-38",
+			"text": "hack",
+			"scope": "both",
+			"match": "whole-term",
+			"sourceId": "terms",
+			"variants": ["hacks", "hacked"]
+		},
+		{
+			"id": "term-39",
+			"text": "bitch",
+			"scope": "both",
+			"match": "whole-term",
+			"sourceId": "terms",
+			"variants": ["bitches"]
+		},
+		{
+			"id": "term-40",
+			"text": "putangina",
+			"scope": "both",
+			"match": "whole-term",
+			"sourceId": "terms"
+		},
+		{
+			"id": "term-41",
+			"text": "puta",
+			"scope": "both",
+			"match": "whole-term",
+			"sourceId": "terms"
+		},
+		{
+			"id": "term-42",
+			"text": "terrorist",
+			"scope": "both",
+			"match": "whole-term",
+			"sourceId": "terms",
+			"variants": ["terrorists"]
+		},
+		{
+			"id": "term-43",
+			"text": "hacking",
+			"scope": "both",
+			"match": "whole-term",
+			"sourceId": "terms"
+		},
+		{
+			"id": "term-44",
+			"text": "activate",
+			"scope": "both",
+			"match": "whole-term",
+			"sourceId": "terms",
+			"variants": ["activates", "activating"]
+		},
+		{
+			"id": "term-45",
+			"text": "peenoise",
+			"scope": "both",
+			"match": "whole-term",
+			"sourceId": "terms"
+		},
+		{
+			"id": "term-46",
+			"text": "malayshit",
+			"scope": "both",
+			"match": "whole-term",
+			"sourceId": "terms"
+		},
+		{
+			"id": "term-47",
+			"text": "nudes",
+			"scope": "both",
+			"match": "whole-term",
+			"sourceId": "terms"
+		},
+		{
+			"id": "term-48",
+			"text": "nude",
+			"scope": "both",
+			"match": "whole-term",
+			"sourceId": "terms"
+		},
+		{
+			"id": "term-49",
+			"text": "nud3",
+			"scope": "both",
+			"match": "whole-term",
+			"sourceId": "terms"
+		},
+		{
+			"id": "term-50",
+			"text": "nud3s",
+			"scope": "both",
+			"match": "whole-term",
+			"sourceId": "terms"
+		},
+		{
+			"id": "term-51",
+			"text": "hacker",
+			"scope": "both",
+			"match": "whole-term",
+			"sourceId": "terms",
+			"variants": ["hackers"]
+		},
+		{
+			"id": "term-52",
+			"text": "activation",
+			"scope": "both",
+			"match": "whole-term",
+			"sourceId": "terms",
+			"variants": ["activations"]
+		}
+	],
+	"hashtags": {
+		"official": [
+			"#patronhublangsakalam",
+			"#ask",
+			"#movies",
+			"#request",
+			"#help",
+			"#course",
+			"#offtopic",
+			"#share",
+			"#graphicresources",
+			"#anime",
+			"#adobe",
+			"#PcApps",
+			"#androidapp",
+			"#memes",
+			"#ebooks",
+			"#sharingiscaring",
+			"#TAGALOGDUBBED",
+			"#software",
+			"#music",
+			"#audiobooks",
+			"#pcgames",
+			"#asking",
+			"#tvseries",
+			"#pdf",
+			"#books",
+			"#windows",
+			"#series",
+			"#tutorial",
+			"#thankyou",
+			"#tipsandtricks",
+			"#excel",
+			"#kdrama",
+			"#photoshop",
+			"#pcsoftware",
+			"#games",
+			"#Moderator_post",
+			"#AdminPost",
+			"#admin_info",
+			"#documentary",
+			"#lightroompresets",
+			"#app",
+			"#sharing",
+			"#askingforhelp",
+			"#photography",
+			"#info",
+			"#information",
+			"#android",
+			"#apps",
+			"#pinoymovies",
+			"#OS",
+			"#macos",
+			"#tools",
+			"#pcgaming",
+			"#androidgames",
+			"#pc",
+			"#audio",
+			"#opm",
+			"#mega",
+			"#googledrive",
+			"#cartoon",
+			"#templates",
+			"#website",
+			"#announcement",
+			"#gfx",
+			"#vfx",
+			"#sfx",
+			"#animation",
+			"#free",
+			"#sports",
+			"#guidelines"
+		],
+		"minimumOfficial": 1,
+		"totalLimit": 3,
+		"sourceId": "tags"
+	},
+	"links": {
+		"post": "prohibited",
+		"comment": "prohibited"
+	}
+}

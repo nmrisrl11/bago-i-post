@@ -1,6 +1,32 @@
 import { describe, expect, it } from "vitest";
-import { checkDraft, hashtagCount } from "../../src/rules/check-draft";
-import { profileSchema, sampleProfile } from "../../src/rules/profile";
+import { checkDraft, hashtagCount, normalizeDraft } from "../../src/rules/check-draft";
+import { profileSchema, type RulesProfile } from "../../src/rules/profile";
+
+const sampleProfile: RulesProfile = {
+	schemaVersion: 1,
+	id: "sample",
+	name: "Sample rules",
+	revision: "1",
+	verifiedOn: "2026-12-13",
+	sources: [{ id: "sample-guide", title: "Example profile" }],
+	keywords: [
+		{
+			id: "sample-promo",
+			text: "promo",
+			replacement: "offer",
+			match: "whole-term",
+			scope: "both",
+			sourceId: "sample-guide",
+		},
+	],
+	hashtags: {
+		official: ["#ask", "#tip", "#share"],
+		minimumOfficial: 1,
+		totalLimit: 3,
+		sourceId: "sample-guide",
+	},
+	links: { post: "prohibited", comment: "prohibited" },
+};
 
 describe("draft checks", () => {
 	it("uses whole terms and preserves UTF-16 offsets", () => {
@@ -27,5 +53,84 @@ describe("draft checks", () => {
 	it("accepts the sample and rejects inconsistent profiles", () => {
 		expect(profileSchema.safeParse(sampleProfile).success).toBe(true);
 		expect(profileSchema.safeParse({ ...sampleProfile, sources: [] }).success).toBe(false);
+	});
+});
+
+it("reserves hashtag rules for posts and accepts mixed official and personal tags", () => {
+	for (const text of ["#ASK #tip #share", "#personal #ASK #photos", "#ask"])
+		expect(checkDraft(text, "post", sampleProfile)).toEqual([]);
+	expect(
+		checkDraft("#ask #tip #share #extra", "post", sampleProfile).map((item) => item.id),
+	).toEqual(["hashtag-limit"]);
+});
+it("distinguishes links from email fragments and honors each mode", () => {
+	const profile = profileSchema.parse({
+		...sampleProfile,
+		keywords: [
+			{
+				...sampleProfile.keywords[0],
+				text: "@example.com",
+				match: "literal-fragment",
+				replacement: undefined,
+			},
+		],
+		links: { post: "review", comment: "off" },
+	});
+	const text = "📷 user@example.com example.ph/page#ask. #tip";
+	const result = checkDraft(text, "post", profile);
+	expect(result.map((item) => item.text)).toEqual(["@example.com", "example.ph/page#ask"]);
+	expect(result[1].message).toContain("admin");
+	expect(checkDraft(text, "comment", profile)).toHaveLength(1);
+	expect(checkDraft("www.example.com", "comment", sampleProfile)[0].message).toContain(
+		"not allowed",
+	);
+});
+it("normalizes spacing and repeated post tags without rewriting words, URLs or comment tags", () => {
+	const original = "  Promo    text  \n\n\n  #Ask #ask https://example.com/#ask ";
+	expect(normalizeDraft(original, "post")).toBe("Promo text\n\n#Ask https://example.com/#ask");
+	expect(normalizeDraft(original, "comment")).toContain("#Ask #ask");
+});
+
+describe("keyword variants", () => {
+	const profile = profileSchema.parse({
+		...sampleProfile,
+		keywords: [
+			{ ...sampleProfile.keywords[0], text: "kill", variants: ["kills", "killed", "killing"] },
+		],
+	});
+	it.each(["post", "comment"] as const)(
+		"selects the original spelling and full range in %s mode",
+		(mode) => {
+			const draft = "📌 KILLS, killed, killing! kill #ask";
+			const findings = checkDraft(draft, mode, profile);
+			expect(findings.map((f) => f.text)).toEqual(["KILLS", "killed", "killing", "kill"]);
+			for (const hit of findings.slice(0, 3)) {
+				expect(hit.variantOf).toBe("kill");
+				expect(hit.replacement).toBeUndefined();
+				expect(draft.slice(hit.range!.start, hit.range!.end)).toBe(hit.text);
+			}
+			expect(findings[3].variantOf).toBeUndefined();
+		},
+	);
+	it("keeps boundaries around longer words, identifiers and combining marks", () => {
+		expect(
+			checkDraft(
+				"skills skillful overkill skilled skilling _kills kills2 killingly ékills kills\u0301",
+				"comment",
+				profile,
+			),
+		).toEqual([]);
+	});
+	it("rejects ambiguous variants and fragment expansion", () => {
+		for (const rule of [
+			{ variants: ["kill"] },
+			{ variants: ["kills", "KILLS"] },
+			{ match: "literal-fragment" },
+		]) {
+			expect(
+				profileSchema.safeParse({ ...profile, keywords: [{ ...profile.keywords[0], ...rule }] })
+					.success,
+			).toBe(false);
+		}
 	});
 });
