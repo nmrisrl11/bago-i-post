@@ -1,8 +1,10 @@
+import { Presence, presenceEnabled } from "@/features/presence/presence";
 import { useTranslation } from "react-i18next";
 import type { ReactNode } from "react";
 import { MessageCheck } from "@/components/brand/message-check";
 import {
 	InfoIcon,
+	UsersIcon,
 	BookOpenIcon,
 	SearchIcon,
 	CheckIcon,
@@ -84,7 +86,10 @@ export function AppFooter({ group }: { group: string }) {
 	const privacy = t("privacy", { returnObjects: true });
 	return (
 		<footer className="mx-auto flex w-full max-w-6xl flex-col-reverse items-center justify-between gap-1 px-2 py-2 text-sm text-muted-foreground sm:flex-row sm:px-6 xl:px-0">
-			<p>{app.slogan}</p>
+			<div className="flex flex-wrap items-center justify-center gap-2">
+				<p>{app.slogan}</p>
+				{presenceEnabled && <Presence />}
+			</div>
 			<div className="flex flex-wrap items-center justify-center gap-1 sm:gap-2">
 				<FooterDialog
 					{...about}
@@ -107,8 +112,12 @@ export function AppFooter({ group }: { group: string }) {
 					title={help.privacy}
 					description={help.privacyDescription}
 					icon={LockKeyholeIcon}
-					items={privacy}
-					icons={[FileTextIcon, ClipboardIcon, MonitorIcon]}
+					items={
+						presenceEnabled
+							? [...privacy, { title: t("presence.title"), description: t("presence.description") }]
+							: privacy
+					}
+					icons={[FileTextIcon, ClipboardIcon, MonitorIcon, UsersIcon]}
 				/>
 			</div>
 		</footer>

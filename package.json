@@ -6,17 +6,24 @@
 	"license": "MIT",
 	"type": "module",
 	"scripts": {
-		"dev": "vite",
-		"build": "tsc --noEmit && vite build",
+		"prepare": "node scripts/install-git-hooks.mjs",
+		"dev": "concurrently --kill-others --names web,worker --prefix-colors cyan,magenta npm:dev:presence npm:dev:worker",
+		"dev:web": "vite",
+		"dev:presence": "vite --mode presence --host 127.0.0.1 --port 5173 --strictPort",
+		"dev:worker": "wrangler dev --local --ip 127.0.0.1 --port 8787",
+		"test:presence": "playwright test --config playwright.presence.config.ts",
+		"build": "npm run typecheck && npm run build:site",
+		"build:site": "vite build",
 		"preview": "vite preview",
-		"typecheck": "tsc --noEmit",
+		"typecheck": "tsc --noEmit && tsc -p presence",
 		"lint": "oxlint . --deny-warnings",
 		"lint:tailwind": "tailwind-lint --config src/styles/index.css \"src/**/*.{ts,tsx,css}\"",
 		"lint:all": "npm run lint && npm run lint:tailwind",
 		"format": "oxfmt --write .",
 		"format:check": "oxfmt --check .",
 		"test": "vitest run",
-		"test:e2e": "npm run build && playwright test",
+		"test:e2e": "npm run build && npm run test:browser",
+		"test:browser": "playwright test",
 		"ui": "shadcn",
 		"lint:fix": "oxlint . --fix --deny-warnings",
 		"lint:tailwind:fix": "npm run lint:tailwind -- --fix"
@@ -40,6 +47,7 @@
 		"zod": "4.6.7"
 	},
 	"devDependencies": {
+		"@cloudflare/workers-types": "5.20261210.1",
 		"@playwright/test": "1.66.0",
 		"@tailwindcss/vite": "4.3.5",
 		"@types/node": "26.6.12",
@@ -47,6 +55,8 @@
 		"@types/react": "19.3.3",
 		"@types/react-dom": "19.3.0",
 		"@vitejs/plugin-react": "6.3.1",
+		"concurrently": "10.1.0",
+		"lefthook": "2.3.2",
 		"oxfmt": "0.82.0",
 		"oxlint": "1.97.0",
 		"shadcn": "4.24.1",
@@ -54,7 +64,8 @@
 		"tailwindcss": "4.3.5",
 		"typescript": "7.0.2",
 		"vite": "8.4.2",
-		"vitest": "5.1.2"
+		"vitest": "5.1.2",
+		"wrangler": "4.173.1"
 	},
 	"overrides": {
 		"tailwind-lint": {

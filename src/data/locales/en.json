@@ -48,7 +48,7 @@
 		},
 		{
 			"title": "Your theme is remembered",
-			"description": "Only the theme is saved in this browser. The page address sets the language."
+			"description": "Your theme is saved in this browser. The page address sets the language."
 		}
 	],
 	"steps": [
@@ -233,5 +233,13 @@
 		}
 	],
 	"suggested": "Suggested",
-	"line": "Line {{number}}"
+	"line": "Line {{number}}",
+	"presence": {
+		"online": "{{count}} online",
+		"heading": "Online now",
+		"you": "You",
+		"hint": "Names are temporary. Your draft stays private.",
+		"title": "Online count",
+		"description": "Tabs in this browser share a temporary name. The local service limits connections by IP address and session code. Other visitors see only your temporary name and avatar."
+	}
 }

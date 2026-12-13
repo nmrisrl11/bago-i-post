@@ -48,7 +48,7 @@
 		},
 		{
 			"title": "Naaalala ang tema mo",
-			"description": "Ang tema lang ang sine-save sa browser na ito. Ang wika ay nakabatay sa address ng pahina."
+			"description": "Naka-save sa browser na ito ang tema mo. Ang wika ay nakabatay sa address ng pahina."
 		}
 	],
 	"steps": [
@@ -233,5 +233,13 @@
 		}
 	],
 	"suggested": "Mungkahi",
-	"line": "Linya {{number}}"
+	"line": "Linya {{number}}",
+	"presence": {
+		"online": "{{count}} online",
+		"heading": "Online ngayon",
+		"you": "Ikaw",
+		"hint": "Pansamantala ang mga pangalan. Pribado ang draft mo.",
+		"title": "Bilang ng online",
+		"description": "Iisa ang pansamantalang pangalan mo sa mga tab ng browser na ito. Nililimitahan ng lokal na serbisyo ang mga koneksyon gamit ang IP address at code ng session. Pansamantalang pangalan at avatar mo lang ang nakikita ng iba."
+	}
 }

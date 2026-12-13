@@ -1,0 +1,84 @@
+import { useTranslation } from "react-i18next";
+import { ChevronUpIcon, LockKeyholeIcon } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import {
+	Popover,
+	PopoverTrigger,
+	PopoverContent,
+	PopoverTitle,
+	PopoverDescription,
+} from "@/components/ui/popover";
+import { codenames } from "@/data/codenames";
+import { usePresence } from "@/hooks/use-presence";
+import { Avatar } from "./avatar";
+
+export const presenceEnabled = import.meta.env.DEV && import.meta.env.MODE === "presence";
+const port = import.meta.env.VITE_PRESENCE_PORT ?? "8787";
+
+export function Presence() {
+	const { t } = useTranslation();
+	const room = usePresence(`ws://127.0.0.1:${port}/presence`);
+	if (!room) return null;
+	const ordered = [room.self, ...room.slots.filter((slot) => slot !== room.self)];
+	return (
+		<Popover>
+			<PopoverTrigger asChild>
+				<Button
+					variant="ghost"
+					className="group min-h-10 gap-2 px-2 tabular-nums pointer-coarse:min-h-11"
+				>
+					<span
+						aria-hidden="true"
+						className="size-2 rounded-full bg-success-ink ring-4 ring-success"
+					/>
+					{t("presence.online", { count: ordered.length })}
+					<ChevronUpIcon
+						aria-hidden="true"
+						className="size-3.5 group-data-[state=open]:rotate-180"
+					/>
+				</Button>
+			</PopoverTrigger>
+			<PopoverContent
+				side="top"
+				sideOffset={8}
+				collisionPadding={12}
+				aria-label={t("presence.heading")}
+				className="max-h-(--radix-popover-content-available-height) w-76 max-w-[calc(100vw-1.5rem)] gap-0 overflow-y-auto rounded-2xl border border-border p-0 shadow-lg"
+			>
+				<div className="flex items-center gap-2 px-4 pt-4 pb-2 text-foreground">
+					<PopoverTitle className="text-base font-semibold tracking-tight">
+						{t("presence.heading")}
+					</PopoverTitle>
+					<span className="rounded-md bg-muted px-1.5 text-xs leading-5 font-medium tabular-nums">
+						{ordered.length}
+					</span>
+				</div>
+				<ul
+					tabIndex={ordered.length > 5 ? 0 : undefined}
+					aria-label={t("presence.heading")}
+					className="mx-2 mb-2 max-h-60 shrink-0 overflow-y-auto overscroll-contain rounded-xl focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+				>
+					{ordered.map((slot) => (
+						<li
+							key={slot}
+							data-self={slot === room.self}
+							className="flex h-12 items-center gap-3 rounded-xl px-2 font-medium data-[self=true]:bg-muted/70"
+						>
+							<Avatar slot={slot} />
+							<span>{codenames[slot]}</span>
+							{slot === room.self && (
+								<span className="ml-auto pr-1 text-xs font-medium text-muted-foreground">
+									{t("presence.you")}
+								</span>
+							)}
+						</li>
+					))}
+				</ul>
+				<PopoverDescription className="flex gap-2 border-t border-border px-4 py-3 text-xs leading-relaxed">
+					<LockKeyholeIcon className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
+					{t("presence.hint")}
+				</PopoverDescription>
+			</PopoverContent>
+		</Popover>
+	);
+}

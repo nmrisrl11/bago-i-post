@@ -1,0 +1,32 @@
+pre-commit:
+  parallel: true
+  jobs:
+    - name: oxlint
+      glob: "*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}"
+      exclude: ".agents/**"
+      run: npx --no-install oxlint --deny-warnings -- {staged_files}
+
+    - name: tailwind-lint
+      glob:
+        - "src/*.{js,jsx,ts,tsx,css}"
+        - "src/**/*.{js,jsx,ts,tsx,css}"
+      run: npx --no-install tailwind-lint --config src/styles/index.css -- {staged_files}
+
+    - name: oxfmt
+      glob: "*.{js,jsx,mjs,cjs,ts,tsx,mts,cts,json,jsonc,css,md,mdx,yml,yaml,html}"
+      exclude:
+        - ".agents/**"
+        - "docs/**"
+        - "README.md"
+        - "AGENTS.md"
+        - "package-lock.json"
+        - "skills-lock.json"
+      run: npx --no-install oxfmt --check -- {staged_files}
+
+pre-push:
+  parallel: true
+  jobs:
+    - name: typecheck
+      run: npm run typecheck
+    - name: unit-tests
+      run: npm test

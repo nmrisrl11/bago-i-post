@@ -93,3 +93,7 @@ Normalize lists the proposed changes and opens on Cleaned up. Use the Original a
 ## States to design
 
 Sketch the empty editor, checked draft, findings, stale result, and clipboard failure. Check the mobile layout with the keyboard open and the editor populated with several paragraphs. Use synthetic text in Figma and shared screenshots.
+
+## Presence
+
+Place the local online count beside the footer slogan. Show the current visitor first with a text label and a geometric avatar. Keep the roster scrollable by keyboard after five rows. Use the same codename and avatar in both languages.
