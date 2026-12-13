@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Bago I-post</title>
+  <defs>
+    <linearGradient id="ink" x2=".55" y2="1">
+      <stop stop-color="#00aa92"/>
+      <stop offset=".6" stop-color="#006456"/>
+      <stop offset="1" stop-color="#003e36"/>
+    </linearGradient>
+    <linearGradient id="tick" x2=".4" y2="1">
+      <stop stop-color="#60eb84"/>
+      <stop offset="1" stop-color="#009747"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#fff0da"/>
+  <g fill="url(#ink)" transform="matrix(1 0 -.3 1 9 0)">
+    <rect x="33" y="7" width="11" height="37" rx="3"/>
+    <rect x="6" y="17" width="48" height="10" rx="3"/>
+    <rect x="15" y="7" width="11" height="49" rx="3"/>
+    <rect x="6" y="35" width="33" height="10" rx="3"/>
+  </g>
+  <path d="m32 44 7 7 17-19" fill="none" stroke="url(#tick)" stroke-linejoin="round" stroke-linecap="round" stroke-width="10"/>
+</svg>

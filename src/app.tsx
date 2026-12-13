@@ -90,9 +90,7 @@ export function App() {
 			<header className="border-b border-border">
 				<div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-5 sm:px-8">
 					<div className="flex items-center gap-3">
-						<span className={styles.mark} aria-hidden="true">
-							<CheckIcon size={25} strokeWidth={3} />
-						</span>
+						<img src="/brand/logo.webp" width="40" height="40" alt="" />
 						<span className="text-2xl font-bold tracking-tight">Bago I-post</span>
 					</div>
 					<div className="flex flex-wrap items-center gap-3">
