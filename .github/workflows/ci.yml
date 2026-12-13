@@ -1,0 +1,214 @@
+name: Bago I-post · Checks and Production Deployment
+run-name: >-
+  ${{ github.event_name == 'pull_request' && format('Check PR #{0} · {1}', github.event.pull_request.number, github.event.pull_request.title)
+  || github.event_name == 'push' && format('Verify and deploy main · {0}', github.actor)
+  || format('Manual checks · {0}', github.ref_name) }}
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  VERCEL_CLI_VERSION: 65.12.1
+
+jobs:
+  # Report each quality check independently so one failure never hides another.
+  checks:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Lint
+            script: lint:all
+          - name: Format
+            script: format:check
+          - name: Typecheck app and Worker
+            script: typecheck
+          - name: Unit tests
+            script: test
+    steps:
+      # Avoid leaving Git credentials in the checkout.
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      # Match the Node version used by the other jobs.
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: package-lock.json
+      # Install exactly the locked versions on each runner.
+      - run: npm ci --no-audit --no-fund
+      # Catch broken hook configuration without installing hooks in CI.
+      - name: Validate Git hooks
+        if: matrix.script == 'lint:all'
+        run: npx --no-install lefthook validate
+      # Reuse compiler state only across compatible dependency and config versions.
+      - name: Cache incremental type checks
+        if: matrix.script == 'typecheck'
+        uses: actions/cache@v5
+        with:
+          path: node_modules/.cache/typescript
+          key: ${{ runner.os }}-ts-${{ hashFiles('package-lock.json', 'tsconfig.json', 'presence/tsconfig.json') }}-${{ github.sha }}
+          restore-keys: |
+            ${{ runner.os }}-ts-${{ hashFiles('package-lock.json', 'tsconfig.json', 'presence/tsconfig.json') }}-
+      # Use the same npm scripts developers run locally.
+      - run: npm run ${{ matrix.script }}
+
+  # Run the static editor and the local Worker in separate environments.
+  browser:
+    name: ${{ matrix.suite == 'editor' && 'Build and test editor' || 'Test local presence' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [editor, presence]
+    steps:
+      # Avoid leaving Git credentials in the checkout.
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      # Match the Node version used by the other jobs.
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: package-lock.json
+      # Vercel handles installation for the production editor build.
+      - name: Install dependencies for local verification
+        if: matrix.suite == 'presence' || github.event_name != 'push' || github.ref != 'refs/heads/main'
+        run: npm ci --no-audit --no-fund
+      # Keep PRs and manual runs independent of Vercel credentials.
+      - name: Build for verification
+        if: matrix.suite == 'editor' && (github.event_name != 'push' || github.ref != 'refs/heads/main')
+        run: npm run build:site
+      # Check the production output against the files Playwright will serve.
+      - name: Build for Vercel production
+        if: matrix.suite == 'editor' && github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        run: |
+          if [[ -z "$VERCEL_TOKEN" || -z "$VERCEL_ORG_ID" || -z "$VERCEL_PROJECT_ID" ]]; then
+            echo "::error::Configure VERCEL_TOKEN, VERCEL_ORG_ID and VERCEL_PROJECT_ID in repository Actions secrets."
+            exit 1
+          fi
+          npx --yes "vercel@$VERCEL_CLI_VERSION" pull --yes --environment=production --token="$VERCEL_TOKEN"
+          npx --yes "vercel@$VERCEL_CLI_VERSION" build --prod --token="$VERCEL_TOKEN"
+          test -s .vercel/output/config.json
+          diff -qr dist .vercel/output/static
+      # Fail early if a localized page or crawler resource is missing.
+      - name: Verify localized pages and discovery assets
+        if: matrix.suite == 'editor'
+        run: |
+          for file in index.html fil/index.html robots.txt sitemap.xml llms.txt site.webmanifest brand/social-preview.jpg; do
+            test -s "dist/$file" || { echo "::error::Missing dist/$file"; exit 1; }
+          done
+      # Use the installed version to identify the matching browser binaries.
+      - name: Identify Playwright version
+        id: playwright
+        run: |
+          version=$(node -p "require('@playwright/test/package.json').version")
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      # Keep browser downloads separate by platform and version.
+      - name: Cache Chromium headless shell
+        uses: actions/cache@v5
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-${{ runner.arch }}-chromium-shell-${{ steps.playwright.outputs.version }}
+      # Install OS dependencies even when the browser cache hits.
+      - name: Ensure Chromium and system libraries are installed
+        run: npx --no-install playwright install --with-deps --only-shell chromium
+      # Exercise both viewport sizes without rebuilding.
+      - name: Run desktop and mobile checks on the same build
+        if: matrix.suite == 'editor'
+        run: npm run test:browser -- --trace retain-on-failure
+      # Serialize visitors to keep rate limits and counts predictable.
+      - name: Run isolated Worker tests with one shared room
+        if: matrix.suite == 'presence'
+        run: npm run test:presence -- --trace retain-on-failure
+      # Retain only short-lived traces and error reports.
+      - name: Save browser failure diagnostics
+        if: failure()
+        uses: actions/upload-artifact@v6
+        with:
+          name: ${{ matrix.suite }}-failures
+          path: |
+            test-results/**/trace.zip
+            test-results/**/error-context.md
+            temp/presence-results/**/trace.zip
+            temp/presence-results/**/error-context.md
+          if-no-files-found: ignore
+          retention-days: 3
+
+      # Exclude project settings and pulled environment files.
+      - name: Package tested production output
+        if: matrix.suite == 'editor' && github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: tar -C .vercel -cf vercel-output.tar output
+      # Pass the tested files to the deployment job without rebuilding.
+      - name: Upload prebuilt site
+        if: matrix.suite == 'editor' && github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v6
+        with:
+          name: vercel-output
+          path: vercel-output.tar
+          if-no-files-found: error
+          retention-days: 1
+
+  # Only successful pushes to main can publish the tested artifact.
+  deploy:
+    name: Deploy to Vercel (Production)
+    needs: [checks, browser]
+    if: success() && github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: production
+      url: ${{ steps.deploy.outputs.url }}
+    steps:
+      # Avoid leaving Git credentials in the checkout.
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      # Match the Node version used by the other jobs.
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      # Use only the artifact from this workflow run.
+      - name: Download tested build
+        uses: actions/download-artifact@v8
+        with:
+          name: vercel-output
+      # Restore the directory structure expected by the CLI.
+      - name: Restore Vercel output
+        run: |
+          mkdir -p .vercel
+          tar -xf vercel-output.tar -C .vercel
+      # Record the deployment URL in the GitHub production environment.
+      - name: Publish prebuilt production site
+        id: deploy
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        run: |
+          result=$(npx --yes "vercel@$VERCEL_CLI_VERSION" deploy --prebuilt --prod --yes --archive=tgz --json --token="$VERCEL_TOKEN")
+          url=$(jq -er '.deployment.url // .url' <<< "$result")
+          [[ "$url" =~ ^https://[a-zA-Z0-9.-]+/?$ ]]
+          echo "url=$url" >> "$GITHUB_OUTPUT"
