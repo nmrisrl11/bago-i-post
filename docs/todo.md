@@ -34,7 +34,7 @@ Keep the count and roster. Live pointers are out of scope. See the [release revi
 - [x] Cover blocked clipboard access, read-only selection, recovery, stale requests and button feedback in Playwright.
 - [x] Record the owner’s decision to skip native paste, selection, copy, zoom, VoiceOver and TalkBack checks for this release. These remain unverified.
 - [x] Owner verified the iOS Home Screen and Android masked launcher icons.
-- [ ] Retest the installed iPhone header in both themes after deploying the safe area change.
+- [x] The owner confirmed the installed iPhone header is clear of the status bar blur after deployment.
 
 ## Local presence
 
@@ -64,6 +64,13 @@ Keep the count and roster. Live pointers are out of scope. See the [release revi
 
 With owner approval, plan cleanup of Git history, historical deployments, releases and caches. Check forks and copies separately. Removing files from the latest commit alone leaves older versions available.
 
+## Action counts
+
+- [x] Implement [SDK-less PostHog events](analytics.md), verify intercepted payloads and configure Vercel Production.
+- [x] Owner confirmed that Discard client IP data is enabled for the shared PostHog project.
+- [x] Create and pin Bago I-post Draft Activity. Verify all four SQL insights render.
+- [ ] Verify the [production action payloads](analytics.md#production-setup-and-verification) and dashboard receipt on both routes after deployment. Confirm typing sends no PostHog events.
+
 ## First community release
 
 - [x] Refresh the slogan, localized descriptions, Open Graph artwork, brand sheet and CI asset checks.
@@ -73,8 +80,10 @@ With owner approval, plan cleanup of Git history, historical deployments, releas
 - [x] Verify public GitHub visibility and MIT license detection. About links to the source in both languages.
 - [x] Verify [run 6](https://github.com/nmrisrl11/bago-i-post/actions/runs/49110217982) deployed `0453ff2`. Both live routes passed About, GitHub link, verification tag, share URL and localized missing-page checks.
 - [x] Owner verified the hosted JPEG.
-- [ ] Finish the [release smoke checks](development.md#release-smoke-checks) for production recovery and outgoing analytics with a synthetic draft.
-- [x] Owner confirmed Vercel page views and Google Search Console ownership.
+- [x] The owner confirmed the [production deployment](https://github.com/nmrisrl11/bago-i-post/actions/runs/49112663564) of `bf3ad84` from main to Vercel.
+- [x] Live Brave recovery passed in Post and Comment on both `/` and `/fil/`. The read-only draft preserved whitespace and line breaks and was selectable. Try again restored editable text and mode, checking worked again and reload cleared the draft.
+- [x] The owner confirmed Vercel Analytics recorded only `/` and `/fil/`. This dashboard check did not inspect raw request payloads.
+- [x] Owner confirmed Google Search Console ownership.
 - [x] Keep ordinary link warnings in both modes. Leave bare bracketed and spaced addresses unflagged. The 43 app-added keyword forms remain distinct from official entries.
 - [x] Limit planned sharing to EPH. Native outside shares require manual review. Anyone with the URL can read the bundled lists. Check redistribution guidance before wider sharing.
 - [x] Configure [Lefthook and parallel CI checks](development.md#git-hooks-and-ci).
