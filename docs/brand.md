@@ -55,7 +55,6 @@ Use the black tile in both themes. Pair it with **Bago I-post** in Instrument Sa
 | [Light surface](brand/lockup-light.png) · [Dark surface](brand/lockup-dark.png) | Transparent PNGs with ink or light lettering for slides and artwork |
 | [Header logo](../public/brand/logo.webp) | 160 × 160 WebP beside live text. Give the image empty alt text when the name is already visible. |
 | [Light favicon](../public/favicon.svg) · [Dark favicon](../public/favicon-dark.svg) · [ICO](../public/favicon.ico) | The flat SVG inverts for dark mode. The ICO contains 16, 32 and 48 px frames. |
-| [16 px](../public/icons/favicon-16x16.png) · [32 px](../public/icons/favicon-32x32.png) | PNG tab fallbacks |
 | [Apple touch](../public/apple-touch-icon.png) | 180 × 180 opaque PNG with square edges for system rounding |
 | [192 px](../public/icons/icon-192.png) · [512 px](../public/icons/icon-512.png) | Rounded PNG launcher tiles with transparent corners |
 | [Maskable](../public/icons/icon-maskable-512.png) | 512 × 512 full-bleed PNG with the symbol inset for circular and shaped masks |
@@ -69,8 +68,8 @@ The [MessageCheck component](../src/components/brand/message-check.tsx) provides
 
 The tile, bubble and check expose `data-part` attributes. The check has a normalized path length of 1 for future stroke animations. Keep the default mark still and respect reduced motion. When changing geometry, render the light and inverted component at 64 × 64 with React’s renderToStaticMarkup and update both SVGs and the raster fallbacks. The [brand test](../tests/unit/brand.test.ts) compares the SVGs with the component.
 
-The document head switches the SVG favicon for Light, Dark and System. PNG and ICO fallbacks use the black tile. Installed icons use the same porcelain artwork in both modes. Keep the full-resolution master and presentation artwork in docs. Only the optimized exports belong in public.
+The document head switches the SVG favicon for Light, Dark and System. The ICO fallback uses the black tile. Installed icons use the same porcelain artwork in both modes. Keep the full-resolution master and presentation artwork in docs. Only the optimized exports belong in public.
 
 ## Discovery copy
 
-Natural phrases for page and sharing copy include Facebook group post checker, Facebook comment checker, Facebook group rules checker, official hashtags, Facebook post preview, Taglish draft checker. Mention EPH only where the profile is relevant. Once the production destination is chosen, set the canonical URL and use an absolute URL for the social preview.
+Natural phrases for page and sharing copy include Facebook group post checker, Facebook comment checker, Facebook group rules checker, official hashtags, Facebook post preview, Taglish draft checker. Mention EPH only where the profile is relevant. Both language pages use their own canonical URL and share the absolute JPEG URL at https://bago-i-post.vercel.app/brand/social-preview.jpg. Keep the product name and slogan unchanged across languages.

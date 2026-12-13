@@ -8,7 +8,7 @@
 | [Rules](rules.md) | EPH guide findings, rule semantics, and profile maintenance |
 | [Brand](brand.md) · [Visual sheet](brand-sheet.png) | Product identity, voice, logo, favicon, and discovery copy |
 | [Design system](design-system.md) | Tokens, layout, editor, and accessibility |
-| [Architecture](architecture.md) | Stack, browser data flow, and module boundaries |
+| [Architecture](architecture.md) | Stack, browser data flow, module boundaries, [languages and discovery](architecture.md#language-and-discovery) |
 | [Data schema](data-schema.md) | Rule profiles, profile validation, and checker results |
 | [Implementation plan](implementation-plan.md) | Build sequence and phase exit criteria |
 | [Development](development.md) | Local commands, agent skills, tests, and deployment verification |

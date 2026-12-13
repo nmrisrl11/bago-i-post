@@ -16,6 +16,8 @@ Bago I-post helps members spot potential issues, rephrase a sentence in their ow
 
 | Feature | What it does |
 | --- | --- |
+| **English and Filipino** | Choose the language in the header. The English page is at `/` and Filipino is at `/fil/`. Switching languages keeps the draft, review and last undoable edit in the current tab. |
+| **Character count** | The count below the text includes spaces, line breaks and emoji. Long drafts scroll inside the field while the counter stays visible. There is no character limit. |
 | **Post and Comment modes** | Switch the checks to match what you're writing. The draft stays in the editor when you switch modes. |
 | **Keyword review** | Open **View rules** to browse the profile. Pasting checks the draft automatically. The checker flags 52 listed terms and 43 related forms. Related forms are extra warnings from the app. Select a match in Review to jump to it and rephrase it yourself. |
 | **Official hashtags** | Search the 70 official tags or type a custom tag in the same field. The picker reserves room for required official tags. Post mode checks the minimum number of distinct official tags and the total cap. |
@@ -85,12 +87,23 @@ A static host can serve the build from `dist/`. Keep `dist/licenses/` with the p
 | Area | Tools |
 | --- | --- |
 | App and build | React 19, TypeScript, Vite, and browser-local React state |
+| Languages | react-i18next with English and Filipino JSON resources and URL-based language detection |
 | Interface | Tailwind CSS v4, shadcn/ui with Radix, and Lucide |
 | Rules and validation | TypeScript matchers and Zod for the built-in v1 profile |
 | Fonts | Self-hosted Instrument Sans and IBM Plex Mono |
 | Quality | Oxfmt, Oxlint, Tailwind lint, Vitest, and Playwright |
 
-The [content file](src/data/content.ts) supplies the app copy, metadata and manifest. The [app](src/app.tsx) manages draft state and the active profile. The [clipboard hook](src/hooks/use-copy-to-clipboard.ts) handles copy requests and transient feedback. The [layout components](src/components/layout) provide the header and footer. The [editor components](src/features/editor) handle drafting, hashtag selection, and review. The [rules modules](src/lib/rules) validate profiles and check drafts independently of the UI. The [styles directory](src/styles) holds the Tailwind entry, shared tokens, and editor-specific styles.
+The [content file](src/data/content.ts) connects the [English](src/data/locales/en.json) and [Filipino](src/data/locales/fil.json) resources to react-i18next, localized page metadata and the install manifest. See [language and discovery](docs/architecture.md#language-and-discovery) for the URL and translation conventions. The [app](src/app.tsx) manages draft state and the active profile. The [clipboard hook](src/hooks/use-copy-to-clipboard.ts) handles copy requests and transient feedback. The [layout components](src/components/layout) provide the header and footer. The [editor components](src/features/editor) handle drafting, hashtag selection, and review. The [rules modules](src/lib/rules) validate profiles and check drafts independently of the UI. The [styles directory](src/styles) holds the Tailwind entry, shared tokens, and editor-specific styles.
+
+## SEO and assets
+
+Run `npm run build` to generate the files in `dist/`. Run `npm run preview` and open the paths below on the preview server. Use **View page source** to inspect the localized head. Vite writes these files at build time. The host serves static files without running the generator on each visit.
+
+| Where to look | Source |
+| --- | --- |
+| `/` and `/fil/` → `dist/index.html` and `dist/fil/index.html` | [HTML template](index.html), [localized head](src/lib/page-head.ts) and [Vite plugin](vite.config.ts) generate titles, descriptions, keywords, canonical and alternate links, social tags and JSON-LD. |
+| `/robots.txt`, `/sitemap.xml`, `/llms.txt` and `/site.webmanifest` | [Discovery files](src/lib/discovery.ts) and [manifest definition](src/data/content.ts) supply these responses in development and emit them at the build root. |
+| `/brand/social-preview.jpg`, `/brand/logo.webp` and install icons | [Share image](public/brand/social-preview.jpg), [header logo](public/brand/logo.webp), [icons](public/icons) and [favicon variants](docs/brand.md#flat-mark-and-theme-switching) ship from `public/`. |
 
 ## Documentation
 

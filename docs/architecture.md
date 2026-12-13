@@ -8,10 +8,12 @@ React and TypeScript provide the editor and results interface. Vite produces a s
 
 ```text
 src/
+  i18n.ts            react-i18next setup, path detection and history navigation
+  data/locales/      English and Filipino translation resources
   data/content.ts    Shared product identity, metadata, copy, guide links and manifest definition
   app.tsx       Shell, active profile, editor mode, and composition
   components/brand/  Flat MessageCheck SVG with targetable tile, bubble and check
-  components/layout/  AppHeader with View rules and theme, AppFooter with About, How it works and Privacy
+  components/layout/  AppHeader with View rules, language and theme, AppFooter with About, How it works and Privacy
   components/ui/  Reusable shadcn primitives
   features/editor/  DraftEditor, DraftTools, DraftPreview, HashtagPicker, ReviewPanel and RulesGuide
   hooks/        Reusable browser interactions including useCopyToClipboard
@@ -50,3 +52,13 @@ Use React component state for the draft, mode, and review. This single screen ha
 Drafts stay local and in memory in the first release. A reload clears them. The public host serves the site, fonts, and approved bundled assets. A review of the production build should confirm that draft text stays out of requests and that only intended rules ship. Keep authentication and a hosted database for a later, owner-approved admin workflow.
 
 The theme preference is stored locally under `bago-i-post-theme`. The document head restores an explicit preference before the stylesheet paints. CSS follows the system preference when System is selected or storage is unavailable. The head selects the corresponding flat SVG favicon before the editor loads and watches the root theme and device preference for changes. The manifest declares the install icons separately. The stylesheet link uses Vite's `?direct` request in development so the response is served as CSS. The production build rewrites it to a hashed CSS asset.
+
+## Language and discovery
+
+English uses `/` and Filipino uses `/fil/`. The [i18next setup](../src/i18n.ts) reads the path with i18next-browser-languagedetector and falls back to English. Resources ship with the app. The language control changes the URL through browser history and calls i18next without reloading React. Back and Forward detect the language again. The URL contains no draft data. Only the theme is persisted in local storage.
+
+- Use [content.ts](../src/data/content.ts) for the product name, shared slogan, language names, paths and URLs. Add each interface message to [en.json](../src/data/locales/en.json) and [fil.json](../src/data/locales/fil.json). Use `useTranslation()` in components and let React escape text. Use i18next interpolation, context and plural forms for sentences that depend on values. Include accessible names and errors. Keep Filipino conversational and familiar to group members.
+- Keep the rule profile and original text intact. The checker returns message keys with numeric data. Review translates them at render time. UTF-16 selection offsets are independent of the displayed character count. The counter uses grapheme clusters where Intl.Segmenter is available and falls back to Unicode code points.
+- Verify matching keys and placeholders with the locale unit test. Check both pages, Back and Forward, undo, translated findings, long drafts and narrow layouts in [Playwright](../tests/e2e/language.spec.ts). Test changes to dialog copy with keyboard navigation and large text.
+- Vite renders two static HTML heads from [page-head.ts](../src/lib/page-head.ts) for `https://bago-i-post.vercel.app/`. Each route has its own canonical URL, alternate language links, social metadata and WebApplication JSON-LD. The [discovery module](../src/lib/discovery.ts) supplies the sitemap, robots directives, a short public llms.txt summary and a shared English install manifest. Both pages use the 1200 × 630 JPEG. Keep private guides and profile lists out of discovery files.
+- Serve the generated directory indexes at their own paths. Check both raw HTML responses and the share image on the deployed host before announcing. Offline behavior, caching and bundle work belong to the final optimization pass.

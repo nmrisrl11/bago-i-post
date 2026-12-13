@@ -2,6 +2,10 @@
 
 ## Editor
 
+- [x] Bound long drafts and review lists while keeping the counter visible and every match selectable.
+- [ ] Review Filipino wording and test long Post and Comment drafts with the phone keyboard open.
+- [x] Add English and Filipino routes, preserve the review on language changes and count characters inside the draft field.
+- [x] Generate localized social and search metadata, sitemap, robots, llms.txt and install manifest.
 - [x] Apply the porcelain identity, update launch icons and share artwork, and verify flat SVG favicon theme changes.
 - [x] Group header and footer controls, add About, and link to official guidance from Review and View rules.
 - [x] Centralize copy and metadata, generate the web manifest, and refresh the brand sheet and social preview.
@@ -14,7 +18,6 @@
 - [x] Test built-in El PatronHUB checks on first load and refresh, mode changes, stale results, match selection and dialog focus in desktop and emulated mobile Chromium.
 - [x] Cover paste review, literal fragments, per-mode links, mixed tags, preview, normalization and undo.
 - [x] Cover blocked clipboard access, read-only selection, recovery, stale requests and button feedback in Playwright.
-- [ ] Investigate the Vite warning for the main JavaScript bundle over 500 kB before compression.
 - [ ] Check mobile paste, selection and copy on physical devices. Review zoom, screen-reader announcements and long drafts.
 - [ ] Verify the home screen icon on iOS and the masked launcher icon on Android.
 
@@ -22,7 +25,12 @@
 
 - [ ] Review the El PatronHUB profile with admins and agree on distribution. Confirm link, outside-share, QR and bracketed-link policies.
 - [ ] Set up CI and Git hooks for the [development checks](development.md#local-workflow).
-- [ ] Confirm the hosting origin, cache behavior and launch metadata, including the social preview.
+- [ ] Check both language pages and share previews on the deployed host.
 - [ ] Verify the deployed build before sharing it with members. Keep analytics decisions separate from the launch.
+
+## Final optimization pass
+
+- [ ] Measure the main bundle and evaluate splitting after feature work.
+- [ ] Verify cache invalidation, install behavior and offline requirements.
 
 See the [handoff](handoff.md) for the latest verification and the [implementation plan](implementation-plan.md) for phase criteria.
