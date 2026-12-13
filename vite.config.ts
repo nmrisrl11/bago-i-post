@@ -1,37 +1,40 @@
-import { app, manifest } from "./src/data/content.ts";
+import { localizeHtml, discoveryFiles } from "./src/lib/discovery.ts";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 
-const manifestSource = JSON.stringify(manifest);
-const metadata: Record<string, string> = {
-	title: app.title,
-	description: app.description,
-	keywords: app.keywords.join(", "),
-	themeKey: app.themeKey,
-	faviconLight: app.favicon.light,
-	faviconDark: app.favicon.dark,
-};
+let filipinoHtml: string;
 export default defineConfig({
 	plugins: [
 		react(),
 		{
 			name: "app-content",
-			transformIndexHtml(html) {
-				return html.replace(/\{\{(\w+)\}\}/g, (_, key: string) =>
-					metadata[key].replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll('"', "&quot;"),
-				);
+			transformIndexHtml: {
+				order: "post",
+				handler(html, ctx) {
+					if (ctx.bundle) filipinoHtml = localizeHtml(html, "fil");
+					return localizeHtml(
+						html,
+						ctx.originalUrl?.split("?")[0].match(/^\/fil\/?$/) ? "fil" : "en",
+					);
+				},
 			},
 			configureServer(server) {
-				server.middlewares.use("/site.webmanifest", (_req, res) => {
-					res.setHeader("Content-Type", "application/manifest+json");
-					res.end(manifestSource);
-				});
+				for (const file of discoveryFiles)
+					server.middlewares.use("/" + file.fileName, (_req, res) => {
+						res.setHeader("Content-Type", file.type + "; charset=utf-8");
+						res.end(file.source);
+					});
 			},
-			generateBundle() {
-				this.emitFile({ type: "asset", fileName: "site.webmanifest", source: manifestSource });
+			generateBundle: {
+				order: "post",
+				handler() {
+					this.emitFile({ type: "asset", fileName: "fil/index.html", source: filipinoHtml });
+					for (const { fileName, source } of discoveryFiles)
+						this.emitFile({ type: "asset", fileName, source });
+				},
 			},
 		},
 		tailwindcss(),
