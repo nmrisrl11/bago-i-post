@@ -11,20 +11,20 @@
 	--muted-foreground: light-dark(#525252, #a3a3a3);
 	--secondary: var(--muted);
 	--secondary-foreground: var(--foreground);
-	--accent: light-dark(#e6f5f2, #103531);
-	--accent-foreground: light-dark(#0f766e, #5eead4);
+	--accent: var(--muted);
+	--accent-foreground: var(--foreground);
 	--border: light-dark(#e5e5e5, #292929);
-	--input: light-dark(#929292, #696969);
-	--ring: var(--accent-foreground);
+	--input: light-dark(#d2d2d2, #424242);
+	--ring: light-dark(#525252, #d4d4d4);
+	--overlay: light-dark(rgb(0 0 0 / 26%), rgb(0 0 0 / 54%));
 	--success: light-dark(#ecfdf3, #102d1c);
 	--success-ink: light-dark(#166534, #86efac);
 	--destructive: light-dark(#a8271c, #ffaaa0);
 	--radius: 0.75rem;
 	--review: light-dark(#fff0d5, #3d3020);
 	--review-ink: light-dark(#65400c, #ffdb9c);
-	--review-border: light-dark(#ebcc92, #7a623c);
-	--selection: light-dark(#bde8dc, #a4e5d4);
-	--selection-ink: #171717;
+	--selection: light-dark(#d4d4d4, #525252);
+	--selection-ink: var(--foreground);
 	--scrollbar-thumb: light-dark(#858585, #919191);
 }
 
@@ -36,7 +36,15 @@
 	color-scheme: dark;
 }
 
+@media (prefers-contrast: more) {
+	:root {
+		--input: light-dark(#767676, #808080);
+	}
+}
+
 @theme inline {
+	--color-review: var(--review);
+	--color-review-ink: var(--review-ink);
 	--font-sans: "Instrument Sans Variable", system-ui, sans-serif;
 	--font-mono: "IBM Plex Mono", ui-monospace, monospace;
 	--color-background: var(--background);
@@ -58,6 +66,9 @@
 	--color-accent-foreground: var(--accent-foreground);
 	--color-border: var(--border);
 	--color-input: var(--input);
+	--color-tab-active: light-dark(#ffffff, #404040);
+	--color-overlay: var(--overlay);
+	--color-scrollbar-thumb: var(--scrollbar-thumb);
 	--color-ring: var(--ring);
 	--color-destructive: var(--destructive);
 	--radius-sm: calc(var(--radius) - 6px);

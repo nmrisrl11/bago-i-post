@@ -12,7 +12,7 @@ test("follows the system theme and keeps the draft when switching", async ({ pag
 	const lightSelection = await draft.evaluate(
 		(element) => getComputedStyle(element, "::selection").backgroundColor,
 	);
-	expect(lightSelection).toBe("rgb(189, 232, 220)");
+	expect(lightSelection).toBe("rgb(212, 212, 212)");
 
 	await draft.fill("Any tips for organizing photos?");
 	await page.emulateMedia({ colorScheme: "dark" });
@@ -21,7 +21,7 @@ test("follows the system theme and keeps the draft when switching", async ({ pag
 	const darkSelection = await draft.evaluate(
 		(element) => getComputedStyle(element, "::selection").backgroundColor,
 	);
-	expect(darkSelection).toBe("rgb(164, 229, 212)");
+	expect(darkSelection).toBe("rgb(82, 82, 82)");
 
 	await theme.click();
 	await page.getByRole("option", { name: "Light" }).click();
