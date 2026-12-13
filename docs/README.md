@@ -1,6 +1,6 @@
 # Bago I-post documentation
 
-**Status** · The editor and built-in El PatronHUB checks are in place. The first community release is pending.
+**Status** · The bilingual editor is deployed on Vercel. Profile review and the community announcement remain open.
 
 | Guide | Use it for |
 | --- | --- |

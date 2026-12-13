@@ -4,7 +4,7 @@
 
 Bago I-post is a browser-based draft checker for Facebook groups. Write or paste a post or comment, review matches against El PatronHUB’s built-in checks, and copy your draft back to Facebook. The editor keeps your original wording in plain text, so posts can stay readable and searchable.
 
-Open the editor and paste a draft. El PatronHUB checks are active immediately. The first community release is pending.
+Open the [English](https://bago-i-post.vercel.app/) or [Filipino](https://bago-i-post.vercel.app/fil/) editor and paste a draft. El PatronHUB checks are active immediately. The community announcement is pending.
 
 ## Why we built Bago I-post
 

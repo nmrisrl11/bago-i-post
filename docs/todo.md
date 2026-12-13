@@ -38,9 +38,10 @@
 - [ ] Review the El PatronHUB profile with admins and agree on distribution. Confirm link, outside-share and bracketed-link policies.
 - [x] Configure [Lefthook and parallel CI checks](development.md#git-hooks-and-ci).
 - [x] Set the three [Vercel Actions secrets](development.md#production-deployment).
-- [ ] Confirm only Actions deploys after all checks pass.
-- [ ] Verify the first hosted CI run and cache reuse on a follow-up run.
-- [ ] Check both language pages and share previews on the deployed host.
+- [x] Confirm the [first hosted run](https://github.com/nmrisrl11/bago-i-post/actions/runs/49092338913) deployed once through Actions after all checks passed.
+- [ ] Verify CI cache reuse on a follow-up run.
+- [x] Verify localized titles, canonical URLs, share image and discovery files on the deployed host.
+- [ ] Check the rendered share card in Facebook before the group announcement.
 - [ ] Verify the deployed build before sharing it with members. Keep analytics decisions separate from the launch.
 
 ## Final optimization pass
