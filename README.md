@@ -1,6 +1,6 @@
-# Bago I-post
+![Bago I-post — Check first. Post with confidence. Review flagged words, links and hashtags.](public/brand/og-image.jpg)
 
-**Check first. Post with confidence.**
+# Bago I-post
 
 Bago I-post is a browser-based draft checker for Facebook groups. Write or paste a post or comment, review matches against El PatronHUB’s built-in checks, and copy your draft back to Facebook. The editor keeps your original wording in plain text, so posts can stay readable and searchable.
 
@@ -113,7 +113,7 @@ Local installs set up [Lefthook](lefthook.yml) for staged checks and pre-push ve
 | `npm run build` | Write the static production site to `dist/` |
 | `npm run preview` | Serve the production build locally |
 
-Install Playwright's browser binary once with `npx playwright install chromium --only-shell` before running its suite. The [recovery tests](tests/e2e/recovery.spec.ts) cover missing pages, failed scripts and interrupted drafts. The browser suite also covers checking drafts, recovering from denied clipboard writes, switching modes, reloading rules, selecting matches, comparing cleanup changes, canceling edits, undoing changes, and using the footer and theme controls. The [release review](docs/release-review.md) covers enlarged text, reduced motion, stale announcements and long drafts. See the [release checklist](docs/todo.md) for installed icons and the Facebook preview. For editor setup, fix commands, and project-local Codex skills, see the [development guide](docs/development.md).
+Install Playwright's browser binary once with `npx playwright install chromium --only-shell` before running its suite. The [recovery tests](tests/e2e/recovery.spec.ts) cover missing pages, failed scripts and interrupted drafts. The browser suite also covers checking drafts, recovering from denied clipboard writes, switching modes, reloading rules, selecting matches, comparing cleanup changes, canceling edits, undoing changes, and using the footer and theme controls. The [release review](docs/release-review.md) covers enlarged text, reduced motion, stale announcements and long drafts. See the [release checklist](docs/todo.md) for installed iPhone and production checks. For editor setup, fix commands, and project-local Codex skills, see the [development guide](docs/development.md).
 
 A static host can serve the build from `dist/`. Keep `dist/licenses/` with the published files. GitHub Actions deploys the tested static files to Vercel. The presence Worker stays outside this deployment.
 
