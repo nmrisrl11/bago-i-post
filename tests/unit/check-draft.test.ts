@@ -134,3 +134,9 @@ describe("keyword variants", () => {
 		}
 	});
 });
+
+it.each(["post", "comment"] as const)("ignores disguised dots in %s", (mode) => {
+	const text = "example[.]com example . com example.com";
+	const links = checkDraft(text, mode, sampleProfile).filter((item) => item.kind === "link");
+	expect(links.map((item) => item.text)).toEqual(["example.com"]);
+});

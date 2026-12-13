@@ -12,14 +12,14 @@ The owner supplied three private Facebook guide posts. They were reviewed in Bra
 
 ### Pending confirmation
 
-The owner requested no-link warnings in both modes. The local profile uses that setting. The supplied guides do not explicitly establish a blanket ban. Admin confirmation of link policy, outside Facebook shares, bracketed or spaced-out domains, and any required post template still need a rule source. A spaced-out domain in an announcement shows usage. Treat link format and share eligibility as review items pending clarification. The hashtag guide's example fields are an example. Member pre-approval is outside the checker. QR creation is a standalone owner-approved tool and needs no admin confirmation. It does not change link findings or submit anything to Facebook. Suggested tags and post templates are optional writing aids.
+The owner wants the checker to warn about links in both posts and comments. This is the app’s policy. The supplied guides do not explicitly establish a blanket admin ban. Native Facebook shares from outside the group still require manual review. A template is optional. Member pre-approval is outside the checker. The standalone QR tool does not change findings or submit anything to Facebook.
 
 ## Implemented checks
 
 - Keyword checks are case-insensitive. Whole-term matches use Unicode-aware boundaries. Revision 2 adds 43 explicitly selected forms to the 52 source entries. These extra forms are app warnings, not verified Facebook triggers. The checker uses complete forms rather than matching arbitrary word endings. For example, “kills” and “killed” match “kill” while “skills” does not. Literal fragments can match inside longer text, which is useful for entries such as email-domain strings.
 - Matching preserves the draft and uses offsets into the original textarea text.
 - Post mode counts hashtag occurrences, including duplicates, toward the total limit. It compares tags to the official list case-insensitively and counts distinct official tags toward the minimum. URL fragments are excluded from the hashtag count.
-- Link checks flag HTTP(S), www and common bare domains in enabled modes. Detection is heuristic and excludes ordinary email domains. A profile may prohibit links, request review or disable the check for each mode. The checker works from the draft without fetching URLs. Attachments, native Facebook share cards, link previews, and destination permissions require manual review.
+- Link checks flag HTTP(S), www and common bare domains in enabled modes. Bare text such as `example[.]com` or `example . com` stays unflagged in both modes. The checker does not reconstruct domains from these separators. Explicit HTTP(S) and www prefixes still trigger normal link detection. URL fragments are excluded from hashtag counting. Detection is heuristic, excludes ordinary email domains and does not predict whether Facebook will create a clickable link. A profile may prohibit links, request review or disable the check for each mode. The checker works from the draft without fetching URLs. Attachments, native Facebook share cards, link previews, and destination permissions require manual review.
 - Findings show a source link when the profile includes one for the matched rule. A clean result describes the active checks. Group admins make moderation decisions.
 
 ## Built-in profile and edits

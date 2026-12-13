@@ -16,7 +16,7 @@ Help a member draft a readable Facebook post or comment, see which published gro
 ## First release
 
 - One responsive editor with post and comment modes, built-in EPH rules, findings, and copy feedback.
-- Known keyword checks, official hashtag checks for posts, and review findings for HTTP, HTTPS, `www.` and common bare domains when enabled in the profile.
+- Known keyword checks, official hashtag checks for posts, and review findings for HTTP, HTTPS, `www.` and common bare domains with standard dots when enabled in the profile.
 - Empty, unchecked, needs recheck, clean, findings, and copy error states.
 - Browser-only rules and draft processing. EPH distribution follows [the rules guide](rules.md).
 
