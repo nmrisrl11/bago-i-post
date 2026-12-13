@@ -1,6 +1,6 @@
 # Bago I-post — Rules data contract
 
-The scaffold implements this v1 profile contract. Use Load rules to import JSON. The imported profile stays in memory for the current tab.
+Use **Load rules** to import a v1 JSON profile. The file can be up to 250 KB. The imported profile stays in memory for the current tab.
 
 | Profile field | v1 meaning |
 | --- | --- |
@@ -10,15 +10,15 @@ The scaffold implements this v1 profile contract. Use Load rules to import JSON.
 | `sources` | Source records with ID, title, and optional HTTPS reference. |
 | `keywords` | Stable ID, text, matching mode (`whole-term` or `literal-fragment`), scope, and source ID. |
 | `hashtags` | Official tag list, minimum official tags, total cap, and source ID. Applies to posts. |
-| `links` | Review policy for post and comment modes. Start with review where permission is unresolved. |
+| `links` | Set each mode to `review` to flag URL-like text or `off` to skip the link check. |
 
-Validate the structure and supported version, scopes, unique IDs, source references, nonempty terms, normalized duplicate hashtags, and coherent hashtag limits. A bad import should explain the offending field and preserve the active profile. Keep synthetic fixture values in the repository.
+Validate the structure and supported version, scopes, unique IDs, source references, nonempty terms, case-insensitive duplicate hashtags, and coherent hashtag limits. A bad import should explain the offending field and preserve the active profile. Keep synthetic fixture values in the repository.
 
 ## Checker result
 
-A finding contains a stable rule ID, the affected check (`keyword`, `hashtag`, or `link`), an issue or review status, optional source ID, and optional matched text range. The UI derives the current hashtag count with the same tokenizer. The baseline checker returns human-readable messages, source IDs, and optional ranges.
+A finding contains an `id` and a user-facing `message`. Text findings include `text` and a `range`. Findings tied to a profile source include its `sourceId`. The editor uses the same hashtag tokenizer as the checker for the live count.
 
-Use half-open UTF-16 offsets to match textarea selection. Sort text findings by source position and use a stable order for findings without ranges. Count results and findings are tied to the checked draft, mode, and revision. The app never stores a draft inside a rules profile.
+Use half-open UTF-16 offsets to match textarea selection. Sort text findings by source position and use a stable order for findings without ranges. The editor invalidates the previous findings when the draft, mode, or active profile changes. The app never stores a draft inside a rules profile.
 
 ## Example profile
 

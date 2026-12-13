@@ -14,13 +14,13 @@ The owner supplied three private Facebook guide posts. They were reviewed in Bra
 
 Clickable links in comments, outside Facebook shares, QR codes, bracketed or spaced-out domains, and any required post template still need a rule source. A spaced-out domain in an announcement shows usage. Treat link format and share eligibility as review items pending clarification. The hashtag guide's example fields are an example. Member pre-approval is outside the checker.
 
-## Proposed matcher behavior
+## Implemented checks
 
-- Use case-insensitive checks for configured keywords and phrases. Check boundaries for whole terms, and use an explicit literal-fragment mode for entries such as email-domain strings. Use Unicode-aware boundaries and original textarea offsets.
-- Retain the original draft. Any matching normalization belongs to a derived view with a tested mapping back to original offsets.
-- Tokenize hashtags separately from URLs and count occurrences, including duplicates. Compare tags case-insensitively to the official list. Choose a stable behavior for punctuation and URL fragments, cover it with tests, and describe edge cases as app behavior.
-- Detect obvious URL strings locally. Treat attachments, native Facebook share cards, link previews, and destination permissions as manual checks because the editor sees plain text. Avoid fetching or auto-linking draft URLs.
-- Keep findings linked to their source rule where possible. A clean result describes the completed checks. Moderator decisions remain with group admins.
+- Keyword checks are case-insensitive. Whole-term matches use Unicode-aware boundaries. Literal fragments can match inside longer text, which is useful for entries such as email-domain strings.
+- Matching preserves the draft and uses offsets into the original textarea text.
+- Post mode counts hashtag occurrences, including duplicates, toward the total limit. It compares tags to the official list case-insensitively and counts distinct official tags toward the minimum. URL fragments are excluded from the hashtag count.
+- Link review flags plain text starting with `https://`, `http://`, or `www.` in enabled modes. The checker works from the draft without fetching URLs. Attachments, native Facebook share cards, link previews, and destination permissions require manual review.
+- Findings show a source link when the profile includes one for the matched rule. A clean result describes the active checks. Group admins make moderation decisions.
 
 ## Updating a profile
 

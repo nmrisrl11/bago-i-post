@@ -29,6 +29,18 @@ Use Instrument Sans with tabular numerals for the hashtag counter. Keep editable
 
 For the web build, self-host the Instrument Sans variable WOFF2 in normal style and the IBM Plex Mono regular WOFF2. Include their license notices and use font-display: swap. Check the wordmark, editor, and status labels on mobile and at browser zoom.
 
+## Icons
+
+Use Lucide for standard interface actions and statuses. Import the canonical suffixed component from lucide-react and use the same name in JSX. For example:
+
+~~~tsx
+import { ClipboardIcon, UploadIcon } from "lucide-react";
+~~~
+
+Use these exports directly in both app and generated shadcn code. Use the LucideIcon type when a component accepts a Lucide icon as a prop.
+
+Set aria-hidden on decorative icons beside a visible label such as **Copy draft**. Give an icon-only button an accessible name that describes its action. Render status symbols beside the written finding. Use the app's own artwork for the wordmark and install icons.
+
 ## Layout and interaction
 
 - Put the rules label, mode, draft field, check, and copy in a predictable order. Use a single-column layout on narrow screens. Align the results beside the textarea only when both columns remain comfortable.

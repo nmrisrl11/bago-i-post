@@ -25,8 +25,8 @@ Extract feature components as the interface grows. Keep the rule engine and prof
 ## Data flow
 
 1. The user enters draft text and selects a mode and profile.
-2. The interface submits a snapshot to a pure function such as `checkDraft({ text, mode, profile })`.
-3. The checker returns structured results with counts, findings, rule IDs, and optional text ranges.
+2. The interface passes the current draft, mode, and profile to `checkDraft(text, mode, profile)`.
+3. The checker returns findings with IDs, messages, optional source IDs, and optional text ranges. The editor uses `hashtagCount(text)` for the live post count.
 4. Editing text, changing mode, or changing the profile invalidates the result.
 5. Explicit actions select an occurrence, insert a chosen hashtag, or copy the current draft. Keep those effects in the UI layer.
 

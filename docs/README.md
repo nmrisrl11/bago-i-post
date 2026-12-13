@@ -16,4 +16,4 @@
 | [Handoff](handoff.md) | Current state, owner decisions, and where to start |
 | [Third-party notices](../THIRD_PARTY_NOTICES.md) | License scope, attribution, and files shipped with the build |
 
-Start with the [agent instructions](../AGENTS.md), then read the MVP and the guide that applies to your change.
+Start with the [project README](../README.md) for usage and setup. Read the [agent instructions](../AGENTS.md) and the relevant guide before changing behavior.

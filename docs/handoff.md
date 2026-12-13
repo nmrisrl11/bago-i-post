@@ -2,7 +2,7 @@
 
 ## Current state
 
-The project has a working Vite scaffold, baseline checker, synthetic profile, and local JSON import. The production logo and favicon, El PatronHUB release profile, deployment, and Facebook sharing are pending. The checked reference projects were doombooth, pahina, and aniboop. Their documentation maps, feature boundaries, and verification guides informed this structure.
+The private repository has a working Vite scaffold and browser-only editor with synthetic rules, local JSON import, and a paste-to-copy flow. Local formatting, lint, unit, and Playwright commands are available. The production build includes the app and third-party license notices.
 
 ## Owner decisions and working defaults
 
@@ -11,8 +11,14 @@ The project has a working Vite scaffold, baseline checker, synthetic profile, an
 - Lead with a browser-only plain-text checker and preserve drafts for search and readability.
 - Stack is React, TypeScript, Vite, npm, Tailwind CSS v4, shadcn/ui with Radix, Zod, OXC, tailwind-lint, Vitest, and Playwright. React owns the single-screen state.
 - Use a synthetic sample and local profile import until EPH rule redistribution is agreed. Keep uncertain links and outside shares in review.
-- Preferred logo direction is a speech bubble and checkmark. Visual assets and the production URL are pending.
+- The editor uses a provisional speech-bubble mark. The final logo and icons, theme switching, release profile, production URL, metadata, CI, Git hooks, and deployment are pending.
 
 ## Where to pick up
 
-Start with [the development guide](development.md) and try the sample profile. Review the first release against [the implementation plan](implementation-plan.md). Use [the MVP cases](mvp.md) to decide when that path is ready. Confirm the EPH input profile and its distribution before sharing the release.
+1. Open the Bago I-post project folder and read the [agent instructions](../AGENTS.md), the [README](../README.md), and this handoff. Use the local todo at docs/todo.local.md to pick up the owner's current priorities.
+2. Run the sample from the [README walkthrough](../README.md#try-the-sample-workflow) when starting work on the editor. Use the [development commands](development.md#local-workflow) for checks.
+3. Use the [implementation plan](implementation-plan.md) and [MVP cases](mvp.md) to scope release work. Confirm the El PatronHUB profile and distribution before sharing a build with members.
+
+## Last verification
+
+On December 13, 2026, the documentation review verified 62 local links, the documented npm scripts, the example profile, the sample walkthrough, and the five direct Lucide Icon imports. The production build, four Vitest checks, and four Playwright executions passed during that review.

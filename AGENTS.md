@@ -26,6 +26,14 @@ Use [sync-and-push](.agents/skills/sync-and-push/SKILL.md) when the user request
 5. Keep private guide material out of public assets, test fixtures, and release bundles unless redistribution is approved. A generic sample profile and local JSON import are the default distribution design. Validate imported profiles and surface understandable errors.
 6. Keep outcomes accessible through labels, text, and visible focus. Preserve keyboard editing and mobile paste, selection, and copy. Use "No issues found in the published checks" for a clean result when active checks ran successfully.
 
+## Code and UI conventions
+
+- Import Lucide components directly from lucide-react with their exported Icon suffix, such as CheckIcon, HashIcon, and UploadIcon. Use the suffixed export in generated shadcn code too. Use the LucideIcon type for reusable icon props. See the [icon guide](docs/design-system.md#icons).
+- Reuse the shadcn/Radix primitives in src/components/ui. Use semantic colors from src/styles/tokens.css and canonical Tailwind utilities where available. Keep src/styles/index.css as the Tailwind entry for the build, linting, editor, and shadcn configuration.
+- Keep text labels on primary actions, give icon-only controls an accessible name, and pair status colors with a message. Preserve visible focus and keyboard access. Keep transitions brief, target specific properties in app styles, and respect reduced-motion preferences.
+- Keep profile validation and matching in src/rules. When changing a check, preserve textarea offsets and update the relevant rule or schema guide. Verify the affected mode and include a test for behavior the current suite does not cover.
+- Keep maintainer notes in docs/todo.local.md. Update the relevant guide with behavior or tooling changes. Preserve upstream terms and use the Skills CLI with skills-lock.json when updating vendored skills.
+
 ## Development
 
 Use the checked-in npm scripts for lint, format, type, unit, browser, and build checks. Follow the development guide for commands. Use synthetic examples in code, screenshots, and tests. Keep deployment and the group's announcement under the owner's control.

@@ -11,7 +11,8 @@ Use Node.js 24 or newer and run npm ci to install the project's pinned dependenc
 | `npm run lint` / `npm run format:check` | Source and formatting checks |
 | `npm run typecheck` | TypeScript verification |
 | `npm run test` | Vitest unit tests |
-| `npm run build` | Vite production build |
+| `npm run build` | Type check and build the static site to `dist/` |
+| `npm run preview` | Serve the production build locally |
 | `npm run test:e2e` | Playwright workflow tests against the configured build preview |
 
 Use `npm run lint:all` to run both Oxlint and tailwind-lint. Oxfmt handles formatting. Install the headless Chromium build with `npx playwright install chromium --only-shell` before the browser suite. Use `npm run ui -- add <component>` to install additional shadcn components only as needed. The lockfile records the exact dependency graph.
@@ -53,7 +54,11 @@ npx skills@latest update --project
 
 Review updated skill files and the lockfile together. App dependencies are managed separately by npm.
 
-## Verification
+## Current test coverage
+
+Vitest covers whole-term matching and UTF-16 offsets, hashtag limits and modes, link findings and URL fragments, and profile validation. Playwright runs two scenarios in desktop and mobile Chromium configurations. The tests cover the check, edit, and copy flow, switching modes, and keeping the active profile after an invalid import.
+
+## Release verification
 
 - Unit-test keyword boundaries and phrases, punctuation, Unicode and offsets, hashtag counting and case, links in both modes, profile validation, and stable results.
 - Cover invalid-import recovery, check-to-edit staleness, hashtag insertion, and copy in browser tests. Test clipboard failure without losing the current draft.

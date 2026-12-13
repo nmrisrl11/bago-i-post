@@ -1,11 +1,11 @@
 # Bago I-post — Implementation plan
 
-| Phase | Work | Done when |
+| Phase | Status | Current work and exit criteria |
 | --- | --- | --- |
-| 0 · Scaffold | Add React, TypeScript, Vite, CSS tokens, npm scripts, and the basic screen. | The site builds and the editor renders in mobile and desktop layouts. |
-| 1 · Rules | Define the profile contract, synthetic profile, import validation, and rule functions. | Unit tests cover word boundaries, email fragments, hashtag limits, mode differences, URLs, and invalid profiles. |
-| 2 · Editor | Wire the draft field, profile selection, post/comment modes, findings, hashtag insertion, and copy. | A member can complete the paste-to-copy flow and recover from import or clipboard failures. |
-| 3 · Polish | Apply brand assets when ready. Review keyboard, touch, zoom, copy, metadata, and layout. | The production build passes the acceptance cases and includes only intended public assets. |
-| 4 · Member feedback | The owner polishes the release, deploys when ready, and shares it with the group. | Members can try the tool and provide actionable feedback through the owner's chosen channel. |
+| 0 · Scaffold | Complete | React, TypeScript, Vite, styling, local npm checks, and a responsive editor are in place. |
+| 1 · Rules | Baseline complete | The v1 schema, sample profile, JSON import, and core checks are implemented. Expand test cases and verify the El PatronHUB profile before distribution. |
+| 2 · Editor | Baseline complete | The paste-to-copy flow, findings, hashtag picker, and recovery messages are implemented. Cover successful profile import, rechecking after edits, and blocked clipboard access in browser tests. |
+| 3 · Polish | Open | Finalize visual assets, theme and font first paint, metadata, caching, keyboard and touch checks, and release automation. Verify the production build and its included profiles. |
+| 4 · Member feedback | Open | Deploy a testable build. The owner decides when to share it with the group and uses member feedback to prioritize follow-up work. |
 
-The scaffold and a baseline sample flow are implemented. Rule coverage and visual refinement can continue against the MVP acceptance cases. through the first release unless the owner supplies verified rules. Follow the [development guide](development.md) for checks and the [handoff](handoff.md) for the latest starting point.
+Keep unresolved link and outside-share policies at manual review until the group supplies verified guidance. Use the [development guide](development.md) for verification and the [handoff](handoff.md) for current release context.

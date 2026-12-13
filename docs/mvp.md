@@ -15,8 +15,8 @@ Help a member draft a readable Facebook post or comment, see which published gro
 
 ## First release
 
-- One responsive editor with post and comment modes, a profile selector where applicable, findings, and copy feedback.
-- Known keyword checks, official hashtag checks for posts, and clickable link detection with review-only outcomes when policy is unclear.
+- One responsive editor with post and comment modes, local rules-profile import, findings, and copy feedback.
+- Known keyword checks, official hashtag checks for posts, and review findings for HTTP, HTTPS, and `www.` text when enabled in the profile.
 - Empty, unchecked, needs recheck, clean, findings, import error, and copy error states.
 - Browser-only rules and draft processing. A synthetic sample profile is suitable for public builds. EPH distribution follows [the rules guide](rules.md).
 
@@ -29,10 +29,10 @@ Help a member draft a readable Facebook post or comment, see which published gro
 | Post with three personal tags | Missing official tag finding |
 | Post with four tags including an official one | Hashtag count finding |
 | Comment with zero hashtags | No hashtag requirement |
-| Draft with a listed word in ordinary usage | Shows the occurrence and its source without asserting a moderation outcome |
+| Draft with a listed word in ordinary usage | Shows the occurrence and links to the source when the profile supplies a URL |
 | Draft with a clickable URL under uncertain policy | Review finding with clear wording |
 | Draft edited after checking | Previous result is cleared or marked stale |
 | Invalid profile import | Describes the issue and keeps the previously active profile |
 | Clipboard failure | Draft remains available and manual copy is possible |
 
-Rich-text styling, QR and non-clickable link formatting, templates, login, cloud sync, automated publishing, and an admin portal are candidates for later releases.
+Text cleanup, templates, approved link-format guidance, and a profile maintenance workflow are candidates for later releases. See the [roadmap](roadmap.md).
