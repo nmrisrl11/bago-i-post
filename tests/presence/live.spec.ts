@@ -1,3 +1,4 @@
+import { codenames } from "../../src/data/codenames";
 import { app } from "../../src/data/content";
 import { test, expect } from "@playwright/test";
 
@@ -128,6 +129,52 @@ test("shares one connection across tabs, transfers ownership and retains the nam
 	await tab.reload();
 	await second.click({ timeout: 6000 });
 	await expect(tab.getByRole("listitem").filter({ hasText: "Ikaw" })).toContainText(name);
+});
+
+test("keeps the footer steady and the full roster readable at double text size", async ({
+	page,
+}) => {
+	await page.setViewportSize({ width: 320, height: 568 });
+	const self = codenames.indexOf("Bukangliwayway");
+	const slots = codenames.map((_, index) => index).filter((index) => index !== self);
+	let update: (count: number) => void;
+	await page.routeWebSocket("ws://127.0.0.1:8788/presence", (socket) => {
+		update = (count) =>
+			socket.send(JSON.stringify({ self, slots: [self, ...slots.slice(0, count - 1)] }));
+	});
+	await page.goto("/fil/");
+	const footer = page.getByRole("contentinfo");
+	const slogan = footer.getByText(app.slogan);
+	await expect(slogan).toBeVisible();
+	await page.evaluate(() => document.fonts.ready);
+	await expect.poll(() => typeof update).toBe("function");
+	for (const width of [390, 768, 1440, 320]) {
+		await page.setViewportSize({ width, height: 568 });
+		const before = await slogan.boundingBox();
+		const height = await footer.evaluate((el) => el.getBoundingClientRect().height);
+		for (const count of [1, 5, 6, 9, 10, 99, 100, codenames.length]) {
+			update!(count);
+			await expect(
+				footer.getByRole("button", { name: count + " online", exact: true }),
+			).toBeVisible();
+			expect(await slogan.boundingBox()).toEqual(before);
+			expect(await footer.evaluate((el) => el.getBoundingClientRect().height)).toBe(height);
+		}
+	}
+	await page.addStyleTag({ content: "html {font-size:200% !important}" });
+	const trigger = footer.getByRole("button", { name: /online$/ });
+	await trigger.press("Enter");
+	const list = page.getByRole("dialog").getByRole("list");
+	await expect(list).toBeFocused();
+	const rows = list.getByRole("listitem");
+	await expect(rows).toHaveCount(codenames.length);
+	await expect(rows.first()).toContainText(codenames[self]);
+	await expect(rows.first().getByText("Ikaw")).toBeInViewport({ ratio: 1 });
+	expect(await list.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+	await list.press("End");
+	await expect(rows.last()).toBeInViewport({ ratio: 0.98 });
+	await page.keyboard.press("Escape");
+	await expect(trigger).toBeFocused();
 });
 
 test("keeps a long roster keyboard scrollable on a narrow screen", async ({ page }, testInfo) => {

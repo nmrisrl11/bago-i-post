@@ -1,5 +1,24 @@
 # Presence audit
 
+## Local roster review
+
+December 13, 2026 · The [browser regression](../tests/presence/live.spec.ts) checks the slogan and footer height as visitor counts cross 5, 10 and 100 and reach all 128 codenames. At 320 × 568 with doubled text, the longest name wraps above the self label. End exposes the final row, and Escape returns focus. A local Worker handled 20 independent browsers in the stress suite. Full-capacity UI checks used synthetic roster messages.
+
+On a cold simulated Slow 4G connection, the delayed first snapshot shifted the mobile slogan 58 px and added 44 px to the Filipino tablet footer. The [presence control](../src/features/presence/presence.tsx) now reserves the trigger dimensions whenever the service is configured. A disconnected service leaves blank space. A count change can still add a glyph without moving the trigger.
+
+| Route and width | Presence-only CLS before → after | Full scripted flow before → after |
+| --- | --- | --- |
+| English 390 | 0.001927 → 0.000039 | 0.093745 → 0.093745 |
+| Filipino 390 | 0.001927 → 0.000039 | 0.093406 → 0.093406 |
+| English 768 | 0.000163 → 0.000014 | 0.063377 → 0.063377 |
+| Filipino 768 | 0.012257 → 0.000014 | 0.083498 → 0.063377 |
+| English 1440 | 0.000053 → 0.000006 | 0.004969 → 0.004969 |
+| Filipino 1440 | 0.000053 → 0.000006 | 0.005063 → 0.005063 |
+
+Initial page load scored zero in each run before the delayed first snapshot. The full flow includes automated replacements between short drafts and 100 multiline links, changing findings, typing and opening dialogs. Programmatic fills can register as shifts without recent keyboard input. The textarea intentionally grows and shrinks. These are local Chromium measurements rather than field data.
+
+## Original baseline
+
 December 13, 2026 · Local Chromium and Wrangler measurements followed by [hosted verification](#hosted-verification)
 
 ## Reproduce
