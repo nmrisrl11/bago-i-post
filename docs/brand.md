@@ -13,7 +13,7 @@
 | Profile label | Identify the group in Review and the rules dialog. Keep the header independent of the profile. |
 | Companion notice | This companion tool checks drafts against the active group's published guidelines. Group admins make the final moderation decisions. |
 
-The slogan invites a quick review before sharing without promising admin approval. The group name belongs in Review, the rules dialog and post previews. Keep the app name usable when the group is renamed or another profile is added.
+The slogan invites a quick review before sharing without promising admin approval. Keep the rules reminder group-neutral in Review and View rules. The rules dialog title and post previews identify the group. Keep the app name usable when the group is renamed or another profile is added.
 
 ## Voice
 
@@ -24,7 +24,7 @@ Use concise, conversational English for rules and actions. The brand can use lig
 | Start | Paste to check now, or type and choose Check draft. |
 | Actions | Check draft · Copy draft |
 | Missing tag | Add an official hashtag that fits your post. |
-| Cap | This post has four hashtags. The limit is three. |
+| Cap | This post has 4 hashtags. The limit is 3. |
 | Keyword | Select a term to find and rephrase it in your draft. |
 | Link | Links are not allowed. Use this for the app’s prohibited link setting. |
 | Clean | No issues found in the published checks. |
@@ -48,7 +48,7 @@ Use neutral light and dark surfaces around the porcelain tile. Choose dark lette
 
 ### Logo and wordmark
 
-Use the black tile in both themes. Pair it with **Bago I-post** in Instrument Sans Bold (700) with −0.025 em tracking. In the header, use a 40 px tile, a 12 px gap and a 24 px wordmark on desktop. Below 359 px the tile is 28 px. On narrow screens use an 8 px gap and a 20 px wordmark (16 px below 360 px). Keep the name on one line. Leave at least a quarter of the tile width clear around the combination. Use the standalone symbol in tight spaces. Preserve the aspect ratio, bubble tail, white glaze and open corner.
+Use the black tile in both themes. Pair it with **Bago I-post** in Instrument Sans Bold (700) with −0.025 em tracking. In the header, use a 40 px tile, a 12 px gap and a 24 px wordmark on desktop. Below 359 px the tile is 28 px. On narrow screens use an 8 px gap and a 20 px wordmark. Below 360 px use a 16 px wordmark, with a 4 px gap below 359 px. Keep the name on one line. Leave at least a quarter of the tile width clear around the combination. Use the standalone symbol in tight spaces. Preserve the aspect ratio, bubble tail, white glaze and open corner.
 
 | Artwork | Use |
 | --- | --- |

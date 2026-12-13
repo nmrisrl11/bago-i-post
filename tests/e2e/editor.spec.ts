@@ -30,14 +30,14 @@ test("checks, revises, and copies a draft with an official hashtag", async ({ co
 test("opens with El PatronHUB checks and no setup", async ({ page }) => {
 	await page.goto("/");
 	await expect(page.getByRole("banner").getByText("El PatronHUB")).toHaveCount(0);
-	const guide = page.getByRole("link", { name: /official El PatronHUB posts/ });
+	const guide = page.getByRole("link", { name: /rules and guidelines/ });
 	await expect(guide).toHaveAttribute(
 		"href",
 		"https://www.facebook.com/groups/831630898682730/learning_content",
 	);
 	await expect(guide).toHaveAttribute("target", "_blank");
 	await expect(page.locator("input[type=file]")).toHaveCount(0);
-	await expect(page.getByText(/Rules can change/)).toBeVisible();
+	await expect(page.getByText(/Check the latest/)).toBeVisible();
 	await page.getByRole("button", { name: "View rules" }).click();
 	await expect(page.getByRole("tab", { name: "Keywords 52" })).toBeVisible();
 	await expect(page.getByRole("tab", { name: "Hashtags 70" })).toBeVisible();
@@ -84,7 +84,7 @@ test("keeps EPH checks after reload and clears draft text", async ({ page }) => 
 	await page.locator("#draft").fill("example.org #ask");
 	await page.getByRole("button", { name: "Check draft" }).click();
 	await expect(page.getByText(/Links are not allowed/)).toBeVisible();
-	await expect(page.getByText(/Rules can change/)).toBeVisible();
+	await expect(page.getByText(/Check the latest/)).toBeVisible();
 });
 
 test("reviews a paste and removes only the selected link", async ({ page, context }) => {
