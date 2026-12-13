@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 
 // Compact only the display label. Preserve the original File for decoding and replacement.
-export function formatFileName(name: string) {
+function formatFileName(name: string) {
 	const clean = name
 		.normalize("NFC")
 		.replace(/[\u202A-\u202E\u2066-\u2069]/gu, "")

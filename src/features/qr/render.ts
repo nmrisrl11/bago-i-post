@@ -11,7 +11,7 @@ export const defaults = {
 	captionSize: 40,
 	width: widths[0],
 };
-export type Design = typeof defaults;
+type Design = typeof defaults;
 export type Card = {
 	text: string;
 	title: string;

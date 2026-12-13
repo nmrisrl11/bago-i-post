@@ -60,6 +60,7 @@ test("handles invalid logos, unreadable colors and Filipino labels at 320px", as
 });
 
 test("keeps the header and last preview stable until the new export is ready", async ({ page }) => {
+	await page.clock.install({ time: new Date(2026, 0, 1) });
 	await page.setViewportSize({ width: 390, height: 720 });
 	await page.goto("/");
 	const header = page.getByRole("banner");
@@ -73,11 +74,14 @@ test("keeps the header and last preview stable until the new export is ready", a
 	await expect(download).toBeVisible();
 	const canvas = dialog.locator("canvas");
 	const old = await canvas.evaluate((c) => (c as HTMLCanvasElement).toDataURL());
+	// Hold the debounce window open across assertions, even when tracing on a busy runner.
+	await page.clock.pauseAt(new Date(2026, 0, 1, 0, 1));
 	const pos = await heading.boundingBox();
 	await dialog.getByLabel("Title above").fill("Sample");
 	expect((await canvas.evaluate((c) => (c as HTMLCanvasElement).toDataURL())) === old).toBe(true);
 	await expect(canvas).toBeVisible();
 	await expect(download).toHaveCount(0);
+	await page.clock.resume();
 	const title = dialog.getByRole("slider", { name: "Title size" });
 	await title.press("End");
 	await expect(title).toHaveValue("80");
