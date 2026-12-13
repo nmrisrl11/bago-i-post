@@ -44,7 +44,7 @@
 		},
 		{
 			"title": "Ikaw ang may kontrol sa pagkopya",
-			"description": "Kapag pinili mo lang ang Kopyahin makokopya ang draft sa clipboard. Mananatili roon ang kopya kahit burahin mo ang draft."
+			"description": "Makokopya lang ang draft kapag pinili mo ang Kopyahin. Kahit burahin mo ang draft, mananatili ang kopya sa clipboard."
 		},
 		{
 			"title": "Naaalala ang tema mo",
@@ -88,7 +88,7 @@
 	"copyFailure": "Hindi awtomatikong makopya ang draft.",
 	"copyKeys": "Pindutin ang Ctrl+C o ⌘C para kopyahin ang napiling teksto.",
 	"copyTouch": "Pindutin nang matagal ang napiling teksto at piliin ang Kopyahin (Copy).",
-	"selectAll": "Piliin lahat",
+	"selectAll": "Piliin ang lahat",
 	"manualLabel": "Draft na kokopyahin",
 	"theme": "Tema",
 	"system": "Sistema",
@@ -151,7 +151,7 @@
 	"keywordMatches": "Mga salitang nakita",
 	"remove": "Alisin",
 	"review": "Pagsusuri",
-	"staleResult": "Suriin muli kapag binago ang draft o ang uri nito.",
+	"staleResult": "Nagbago ang draft o ang uri nito. Suriin itong muli.",
 	"add": "Idagdag",
 	"alsoChecks": "Kasama rin",
 	"updated": "Huling binago",
@@ -168,14 +168,14 @@
 	"issueCount_other": "{{count}} isyu",
 	"duplicates_one": "Alisin ang {{count}} nauulit na hashtag",
 	"duplicates_other": "Alisin ang {{count}} nauulit na hashtag",
-	"tagLimits_zero": "Hanggang {{max}} lahat.",
-	"tagLimits_one": "Gumamit ng kahit {{count}} opisyal na hashtag. Hanggang {{max}} lahat.",
-	"tagLimits_other": "Kailangan ng kahit {{count}} opisyal na hashtag. Hanggang {{max}} lahat.",
+	"tagLimits_zero": "Hanggang {{max}} hashtag ang puwede sa isang post.",
+	"tagLimits_one": "Gumamit ng kahit {{count}} opisyal na hashtag. Hanggang {{max}} hashtag ang puwede sa isang post.",
+	"tagLimits_other": "Kailangan ng kahit {{count}} opisyal na hashtag. Hanggang {{max}} hashtag ang puwede sa isang post.",
 	"qr": {
 		"open": "QR code",
 		"create": "Gumawa ng QR code",
 		"about": "Teksto o link lang ang kasama sa code. Dito lang sa device mo ang lahat.",
-		"loading": "Inihahanda ang mga gamit sa QR…",
+		"loading": "Inihahanda ang QR code…",
 		"payload": "Teksto o link",
 		"placeholder": "Mag-paste ng link o mag-type ng mensahe",
 		"title": "Pamagat sa itaas ng code",
@@ -240,6 +240,6 @@
 		"you": "Ikaw",
 		"hint": "Pansamantala ang mga pangalan. Pribado ang draft mo.",
 		"title": "Bilang ng online",
-		"description": "Iisa ang pansamantalang pangalan mo sa mga tab ng browser na ito. Nililimitahan ng serbisyo para sa bilang ng online ang mga koneksyon gamit ang IP address at code ng session. Pansamantalang pangalan at avatar mo lang ang nakikita ng iba."
+		"description": "Iisa ang pansamantala mong pangalan sa mga tab ng browser na ito. Ginagamit ang IP address at session code para limitahan ang mga koneksyon. Pangalan at avatar mo lang ang nakikita ng iba."
 	}
 }
