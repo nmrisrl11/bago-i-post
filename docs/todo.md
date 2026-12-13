@@ -2,6 +2,10 @@
 
 ## Editor
 
+- [x] Align Templates and the counter, group style reset and logo actions, and place PNG size beside Download.
+- [x] Simplify template selection, prioritize View rules, group QR settings and add stable previews, text sizing and export dimensions.
+- [x] Add local QR creation, optional post templates, suggested tags and line numbers for multiline findings.
+- [ ] Scan both PNG widths on iOS and Android from a screen and paper. Compare a plain code with a centered logo and confirm the decoded text.
 - [x] Bound long drafts and review lists while keeping the counter visible and every match selectable.
 - [ ] Review Filipino wording and test long Post and Comment drafts with the phone keyboard open.
 - [x] Add English and Filipino routes, preserve the review on language changes and count characters inside the draft field.
@@ -23,7 +27,7 @@
 
 ## First community release
 
-- [ ] Review the El PatronHUB profile with admins and agree on distribution. Confirm link, outside-share, QR and bracketed-link policies.
+- [ ] Review the El PatronHUB profile with admins and agree on distribution. Confirm link, outside-share and bracketed-link policies.
 - [ ] Set up CI and Git hooks for the [development checks](development.md#local-workflow).
 - [ ] Check both language pages and share previews on the deployed host.
 - [ ] Verify the deployed build before sharing it with members. Keep analytics decisions separate from the launch.

@@ -17,14 +17,26 @@ Bago I-post helps members spot potential issues, rephrase a sentence in their ow
 | Feature | What it does |
 | --- | --- |
 | **English and Filipino** | Choose the language in the header. The English page is at `/` and Filipino is at `/fil/`. Switching languages keeps the draft, review and last undoable edit in the current tab. |
+| **QR code** | Open the header tool, enter a link or text and download a verified PNG. Add a title, caption or logo on your device. |
+| **Post templates** | Choose a starting point for a question, tip or recommendation request. The template goes below existing text and can be undone. |
 | **Character count** | The count below the text includes spaces, line breaks and emoji. Long drafts scroll inside the field while the counter stays visible. There is no character limit. |
 | **Post and Comment modes** | Switch the checks to match what you're writing. The draft stays in the editor when you switch modes. |
 | **Keyword review** | Open **View rules** to browse the profile. Pasting checks the draft automatically. The checker flags 52 listed terms and 43 related forms. Related forms are extra warnings from the app. Select a match in Review to jump to it and rephrase it yourself. |
-| **Official hashtags** | Search the 70 official tags or type a custom tag in the same field. The picker reserves room for required official tags. Post mode checks the minimum number of distinct official tags and the total cap. |
+| **Official hashtags** | Choose from up to three suggestions based on words in your post. Search the 70 official tags or type a custom tag in the same field. The picker reserves room for required official tags. Post mode checks the minimum number of distinct official tags and the total cap. |
 | **Link review** | Flag HTTP(S), www and common bare domains according to each mode’s policy. Remove individual links on request. |
 | **Draft tools** | Preview the exact text, confirm spacing and duplicate post tag cleanup with **Normalize**, or clear the draft. **Undo** restores the last tool edit before further editing. |
 | **Copy draft** | Copy the current plain text, including its spacing and line breaks. The button shows **Copied** on success. If automatic copying is unavailable, **Copy manually** opens with the exact draft selected. |
 | **Theme** | Choose Light, Dark, or System. Both palettes use neutral backgrounds, focus outlines and text selection. System follows the device setting. The flat tab icon follows the active theme in browsers that support SVG favicons. |
+
+## Make a QR code
+
+Open **QR code** beside **View rules**. Paste only what someone should read when they scan it. The tool opens empty and leaves the editor alone. Add an optional title or caption. In **Content**, set the title size (32–80 px) and caption size (24–60 px). **Style** offers preset and custom colors. Reset style restores the default color and corner rounding. **Logo** accepts a PNG, JPEG or WebP up to 5 MB. The logo is cropped to a centered square. Adjust its size and rounding, select the thumbnail to replace it or use the trash button to remove it. Long filenames are shortened for display only.
+
+Download at the default width of 512 px or choose 768 px for a larger PNG. Font sizes use a 1024 px reference width and scale with the export. The menu shows the exact dimensions including the title and caption. The last verified preview stays visible while you edit.
+
+**Download PNG** becomes available when the app reads back the original text from the image. If verification fails, try a darker color, a smaller logo or shorter text. The limit is 1,200 UTF-8 bytes. Scan the exported image with your phone before distributing it. Anyone with the image can read its content.
+
+The browser loads the QR tools on first use. Generation, verification and download run locally. No image or link is sent to a QR service. Closing the dialog clears its contents.
 
 ## When automatic copying is unavailable
 

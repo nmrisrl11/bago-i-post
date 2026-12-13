@@ -12,7 +12,7 @@ The owner supplied three private Facebook guide posts. They were reviewed in Bra
 
 ### Pending confirmation
 
-The owner requested no-link warnings in both modes. The local profile uses that setting. The supplied guides do not explicitly establish a blanket ban. Admin confirmation of link policy, outside Facebook shares, QR codes, bracketed or spaced-out domains, and any required post template still need a rule source. A spaced-out domain in an announcement shows usage. Treat link format and share eligibility as review items pending clarification. The hashtag guide's example fields are an example. Member pre-approval is outside the checker.
+The owner requested no-link warnings in both modes. The local profile uses that setting. The supplied guides do not explicitly establish a blanket ban. Admin confirmation of link policy, outside Facebook shares, bracketed or spaced-out domains, and any required post template still need a rule source. A spaced-out domain in an announcement shows usage. Treat link format and share eligibility as review items pending clarification. The hashtag guide's example fields are an example. Member pre-approval is outside the checker. QR creation is a standalone owner-approved tool and needs no admin confirmation. It does not change link findings or submit anything to Facebook. Suggested tags and post templates are optional writing aids.
 
 ## Implemented checks
 

@@ -9,7 +9,7 @@ The owner will polish the app and share it with El PatronHUB members if it is re
 | Feedback or dependency | Candidate |
 | --- | --- |
 | Members want to clean up hard-to-search text | Expand the existing previewed spacing and duplicate-tag cleanup based on feedback |
-| Members struggle to choose a tag or structure a common post | Suggested official tags and simple templates |
+| Members struggle to choose a tag or structure a common post | Refine the bilingual topic hints and three built-in templates using member feedback |
 | Admins verify link and share policies | Rule-specific link guidance and approved formats where useful |
 | Rule changes become frequent | Easier profile distribution or an authenticated maintainer workflow |
 | Other communities request support | Additional profiles using the same data contract |

@@ -48,7 +48,7 @@ Use neutral light and dark surfaces around the porcelain tile. Choose dark lette
 
 ### Logo and wordmark
 
-Use the black tile in both themes. Pair it with **Bago I-post** in Instrument Sans Bold (700) with −0.025 em tracking. In the header, use a 40 px tile, a 12 px gap and a 24 px wordmark on desktop. Below 359 px the tile is 32 px. On narrow screens use an 8 px gap and a 20 px wordmark (18 px below 360 px). Keep the name on one line. Leave at least a quarter of the tile width clear around the combination. Use the standalone symbol in tight spaces. Preserve the aspect ratio, bubble tail, white glaze and open corner.
+Use the black tile in both themes. Pair it with **Bago I-post** in Instrument Sans Bold (700) with −0.025 em tracking. In the header, use a 40 px tile, a 12 px gap and a 24 px wordmark on desktop. Below 359 px the tile is 28 px. On narrow screens use an 8 px gap and a 20 px wordmark (16 px below 360 px). Keep the name on one line. Leave at least a quarter of the tile width clear around the combination. Use the standalone symbol in tight spaces. Preserve the aspect ratio, bubble tail, white glaze and open corner.
 
 | Artwork | Use |
 | --- | --- |

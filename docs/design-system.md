@@ -59,7 +59,7 @@ Set aria-hidden on decorative icons beside a visible label such as **Copy draft*
 
 ## Layout and interaction
 
-Align the header and footer to the desktop editor width. Group View rules, Language and Theme opposite the brand. Use compact icons with accessible labels on narrow screens. Show both language names in their own language and keep the current selection visible in the menu. Use a 32 px logo below 359 px. Use a 28 px workspace radius and a 16 px inner panel radius with 12 px padding on narrow screens. Increase the panel radius to 24 px on larger screens. Frame the main workspace with a rounded inset and subtle dot pattern. Keep the draft and review on a single surface with a divider. Group About, How it works and Privacy in the footer. Center them above the slogan on phones.
+Align the header and footer to the desktop editor width. Order header controls as View rules, QR code, Language and Theme opposite the brand. Use compact icons with accessible labels on narrow screens. Show both language names in their own language and keep the current selection visible in the menu. Use a 28 px logo below 359 px. Use a 28 px workspace radius and a 16 px inner panel radius with 12 px padding on narrow screens. Increase the panel radius to 24 px on larger screens. Frame the main workspace with a rounded inset and subtle dot pattern. Keep the draft and review on a single surface with a divider. Group About, How it works and Privacy in the footer. Center them above the slogan on phones.
 
 - Put the rules label, mode, draft field, check, and copy in a predictable order. Use a single-column layout on narrow screens. Align the results beside the textarea only when both columns remain comfortable.
 - Keep Preview, Normalize, Clear and one-step Undo beside the textarea. Review includes a quiet reminder to check official posts. Group findings by category and show shared guidance once. Keep every match selectable. Pair each link with its own Remove action and keep the full address accessible when truncated.
@@ -78,7 +78,11 @@ Align the header and footer to the desktop editor width. Group View rules, Langu
 
 ## Draft dialogs
 
-Place the character count in its own row inside the field border. Keep it below the native textarea and associate it with the field as a description. Avoid live announcements on every keystroke.
+Give the Templates and character count row 8 px of vertical padding inside the editor.
+
+Keep the QR dialog header fixed and put settings in Content, Style and Logo tabs. Keep the preview beside the settings on desktop and above them on phones. Pair Reset style with the Appearance heading and disable it at defaults. Keep the upload focus ring inside the field. Show the centered logo thumbnail, compact filename, replacement and removal actions together. Place the 512 px and 768 px options beside Download PNG. Keep the latest verified image visible while checking edits and disable stale downloads.
+
+Use compact template rows with an icon, title and outline. Inserting a template preserves the paragraph breaks shown as separators in the picker. Place Templates beside the character count in Post mode. Show up to three suggested tags outside the alphabetical list when the search field is empty. Show line numbers on multiline findings. Place the character count in its own row inside the field border. Keep it below the native textarea and associate it with the field as a description. Avoid live announcements on every keystroke.
 
 Keep Check draft as the filled primary action. Copy draft uses a quieter ghost button with stable dimensions and shows Copied briefly on success. Announce the result separately from review feedback. If automatic copying fails, focus and select the complete read-only draft in Copy manually. Show keyboard or touch instructions, a Select all button and a way back to the trigger. Closing the dialog does not imply clipboard success.
 

@@ -13,9 +13,10 @@ src/
   data/content.ts    Shared product identity, metadata, copy, guide links and manifest definition
   app.tsx       Shell, active profile, editor mode, and composition
   components/brand/  Flat MessageCheck SVG with targetable tile, bubble and check
-  components/layout/  AppHeader with View rules, language and theme, AppFooter with About, How it works and Privacy
+  components/layout/  AppHeader with View rules, QR code, language and theme, AppFooter with About, How it works and Privacy
   components/ui/  Reusable shadcn primitives
   features/editor/  DraftEditor, DraftTools, DraftPreview, HashtagPicker, ReviewPanel and RulesGuide
+  features/qr/  Standalone QR designer, image rendering and local verification
   hooks/        Reusable browser interactions including useCopyToClipboard
   lib/rules/    Profile types, validation, matching, and the built-in EPH profile
   styles/
@@ -62,3 +63,9 @@ English uses `/` and Filipino uses `/fil/`. The [i18next setup](../src/i18n.ts) 
 - Verify matching keys and placeholders with the locale unit test. Check both pages, Back and Forward, undo, translated findings, long drafts and narrow layouts in [Playwright](../tests/e2e/language.spec.ts). Test changes to dialog copy with keyboard navigation and large text.
 - Vite renders two static HTML heads from [page-head.ts](../src/lib/page-head.ts) for `https://bago-i-post.vercel.app/`. Each route has its own canonical URL, alternate language links, social metadata and WebApplication JSON-LD. The [discovery module](../src/lib/discovery.ts) supplies the sitemap, robots directives, a short public llms.txt summary and a shared English install manifest. Both pages use the 1200 × 630 JPEG. Keep private guides and profile lists out of discovery files.
 - Serve the generated directory indexes at their own paths. Check both raw HTML responses and the share image on the deployed host before announcing. Offline behavior, caching and bundle work belong to the final optimization pass.
+
+## QR rendering and writing aids
+
+The [QR dialog](../src/features/qr/qr-dialog.tsx) loads the designer on demand. Its state is independent of the editor. The [filename hook](../src/hooks/use-file-name.ts) normalizes and shortens the logo name for display only. The [renderer](../src/features/qr/render.ts) encodes UTF-8 bytes with qrcode, reserves a white border, draws the optional local bitmap and labels on a canvas, and sends the pixels to an [inline worker](../src/features/qr/verify.worker.ts) that compares the bytes decoded by jsQR with the input. The [preview hook](../src/features/qr/use-card.ts) debounces changes for 180 ms and rejects stale results. A separate canvas retains the previous verified frame while settings change. A passing image becomes a downloadable object URL. Design changes invalidate the previous download. Cleanup revokes URLs and closes decoded bitmaps. The browser downloads the tool code on demand. PNG generation and export require no API endpoint.
+
+Post suggestions match literal topic words before English and Filipino hints in content.ts. Only active official tags can appear. Choosing a suggestion uses the same insertion and undo behavior as the full list. Templates use the current locale and append to the existing draft through an explicit action. Review counts line breaks in source order and preserves the checker’s UTF-16 offsets.
