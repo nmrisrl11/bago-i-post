@@ -1,0 +1,10 @@
+@import "tailwindcss" source("../");
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "./tokens.css";
+
+@layer base {
+	body {
+		@apply bg-background font-sans text-foreground antialiased;
+	}
+}
