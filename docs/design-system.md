@@ -20,7 +20,7 @@
 | Review text | #65400C | #FFDB9C |
 | Error text | #A8271C | #FFAAA0 |
 
-Use a 2 px focus outline with a 1 px offset on text fields. Increase input border contrast when the device requests it. Use neutral surfaces to keep the draft prominent. Use neutral contrast for focus, selection and active tabs. Use a theme-aware tint without blur on all modal backdrops. Pair green clean results and amber review findings with icons and explanations. Explain copy failures in red status text.
+Use a 2 px focus outline with a 1 px offset on text fields. Increase input border contrast when the device requests it. Use neutral surfaces to keep the draft prominent. Use neutral contrast for focus, selection and active tabs. Use a theme-aware tint without blur on all modal backdrops. Pair green clean results and amber review findings with icons and explanations. Explain copy failures in the manual copy dialog.
 
 Use CSS custom properties and Tailwind v4 theme tokens for shared styling, shadcn/ui with Radix for primitives, and semantic theme tokens for review accents. Verify contrast for actual text and control states before committing color combinations.
 
@@ -44,6 +44,8 @@ Use Instrument Sans with tabular numerals for the hashtag counter. Keep editable
 For the web build, self-host the Instrument Sans variable WOFF2 in normal style and the IBM Plex Mono regular WOFF2. Include their license notices. Preload the Latin Instrument Sans face used by the initial screen. Use `font-display: optional` so slow font loads leave text in the system fallback for that page view. Check the wordmark, editor, and status labels on mobile and at browser zoom.
 
 ## Icons
+
+Use the [porcelain tile](brand.md) in the header and the flat MessageCheck in About. Keep the check continuous through the corner. The brand symbol is independent of the validation state.
 
 Use Lucide for standard interface actions and statuses. Import the canonical suffixed component from lucide-react and use the same name in JSX. For example:
 
@@ -75,6 +77,8 @@ Align the header and footer to the desktop editor width. Group View rules and Th
 - Keep the official guidance link underlined in Review and View rules. Announce that it opens a new tab so the draft stays available.
 
 ## Draft dialogs
+
+Keep Check draft as the filled primary action. Copy draft uses a quieter ghost button with stable dimensions and shows Copied briefly on success. Announce the result separately from review feedback. If automatic copying fails, focus and select the complete read-only draft in Copy manually. Show keyboard or touch instructions, a Select all button and a way back to the trigger. Closing the dialog does not imply clipboard success.
 
 Preview uses a group byline for posts and a rounded reply bubble for comments. Preserve the original whitespace and wrap long words. Use the preview tag token for noninteractive hashtags. Keep draft URLs as plain text. Leave out publishing and reaction controls.
 

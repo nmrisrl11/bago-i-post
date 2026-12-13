@@ -2,7 +2,7 @@
 
 ## Stack
 
-React and TypeScript provide the editor and results interface. Vite produces a static build. Use npm, Tailwind CSS v4 through its Vite plugin, and shadcn/ui Radix Nova primitives. The header pairs the Hashtag Check WebP with live text. The shared theme defines review accents. Zod validates the built-in profile, Lucide supplies interface icons, and Fontsource serves the brand fonts locally. Vitest tests the checker and Playwright tests the browser flow. GitHub and Vercel are the proposed source and hosting workflow. Figma is the design workspace when visual mockups are needed.
+React and TypeScript provide the editor and results interface. Vite produces a static build. Use npm, Tailwind CSS v4 through its Vite plugin, and shadcn/ui Radix Nova primitives. The header pairs the porcelain Message Check WebP with live text. The shared theme defines review accents. Zod validates the built-in profile, Lucide supplies interface icons, and Fontsource serves the brand fonts locally. Vitest tests the checker and Playwright tests the browser flow. GitHub and Vercel are the proposed source and hosting workflow. Figma is the design workspace when visual mockups are needed.
 
 ## Source layout
 
@@ -10,9 +10,11 @@ React and TypeScript provide the editor and results interface. Vite produces a s
 src/
   data/content.ts    Shared product identity, metadata, copy, guide links and manifest definition
   app.tsx       Shell, active profile, editor mode, and composition
+  components/brand/  Flat MessageCheck SVG with targetable tile, bubble and check
   components/layout/  AppHeader with View rules and theme, AppFooter with About, How it works and Privacy
   components/ui/  Reusable shadcn primitives
   features/editor/  DraftEditor, DraftTools, DraftPreview, HashtagPicker, ReviewPanel and RulesGuide
+  hooks/        Reusable browser interactions including useCopyToClipboard
   lib/rules/    Profile types, validation, matching, and the built-in EPH profile
   styles/
     index.css   Tailwind entry point, global defaults, and editor component styles
@@ -24,6 +26,8 @@ tests/
   unit/         Profile and matcher behavior
   e2e/          Member workflow and recovery
 ```
+
+The clipboard hook exposes copy(text), state and reset(). Call copy only from a user action. Reset when editing or switching modes so a late permission decision cannot replace current feedback. CopyDraftButton handles the read-only manual copy dialog. The hook never reads the clipboard.
 
 DraftPreview uses the checker’s hashtag ranges to style the original text without parsing HTML. DraftTools reads the cleaned text and change summary from planNormalization only while the Normalize dialog is mounted.
 
@@ -45,4 +49,4 @@ Use React component state for the draft, mode, and review. This single screen ha
 
 Drafts stay local and in memory in the first release. A reload clears them. The public host serves the site, fonts, and approved bundled assets. A review of the production build should confirm that draft text stays out of requests and that only intended rules ship. Keep authentication and a hosted database for a later, owner-approved admin workflow.
 
-The theme preference is stored locally under `bago-i-post-theme`. The document head restores an explicit preference before the stylesheet paints. CSS follows the system preference when System is selected or storage is unavailable. The stylesheet link uses Vite's `?direct` request in development so the response is served as CSS. The production build rewrites it to a hashed CSS asset.
+The theme preference is stored locally under `bago-i-post-theme`. The document head restores an explicit preference before the stylesheet paints. CSS follows the system preference when System is selected or storage is unavailable. The head selects the corresponding flat SVG favicon before the editor loads and watches the root theme and device preference for changes. The manifest declares the install icons separately. The stylesheet link uses Vite's `?direct` request in development so the response is served as CSS. The production build rewrites it to a hashed CSS asset.

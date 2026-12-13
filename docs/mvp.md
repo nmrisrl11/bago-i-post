@@ -11,7 +11,7 @@ Help a member draft a readable Facebook post or comment, see which published gro
 3. Paste to check automatically or select **Check draft** after typing. Show the findings with matched text, a short reason, and the applicable source where available. A user can jump to a reported match.
 4. In Post mode, search the official hashtag list and choose a tag to insert. Show the current count and flag a missing official tag or a count above the active limit.
 5. Edit and check again. If matches are pending a recheck, say so. Keep **Copy draft** available for nonempty drafts even with findings.
-6. Copy the exact current plain text. If clipboard access fails, keep the text selected or give clear manual-copy instructions.
+6. Copy the exact current plain text. If clipboard access fails, select the full text in a read-only dialog with manual copy instructions and a Select all action.
 
 ## First release
 

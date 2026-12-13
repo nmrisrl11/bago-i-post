@@ -29,31 +29,32 @@ Use concise, conversational English for rules and actions. The brand can use lig
 | Link | Links are not allowed. |
 | Clean | No issues found in the published checks. |
 | Stale | Draft changed. Check it again. |
-| Copied | Draft copied. |
+| Copied | Copied on the button, Draft copied. in the live announcement |
+| Copy unavailable | Copy manually |
 
 ## Typography
 
 Instrument Sans is the primary family for the logo, headings, editor, and interface. Use IBM Plex Mono for short literal matches and technical values such as a rules profile revision. The [design system](design-system.md#typography) specifies weights, sizes, and fallbacks.
 
-## Hashtag Check
+## Message Check · Porcelain
 
-[Open the visual brand sheet](brand-sheet.png) · [Full-size artwork](brand/hashtag-check.webp)
+[Open the visual brand sheet](brand-sheet.png) · [Full-size artwork](brand/porcelain.webp)
 
-Woven teal bands form the hashtag. The bright green check completes its lower-right corner. Together they represent reviewing a post against group rules. The check belongs to the brand, and the review panel communicates the actual result.
+A white porcelain speech bubble sits on a satin black tile. One continuous black check cuts through its upper-right edge. The opening is part of the silhouette. Keep the check the same color as the tile. Review communicates the actual check result.
 
 ### Interface and artwork
 
-Use neutral light and dark surfaces around the cream Hashtag Check tile. Choose dark lettering for light backgrounds and near-white lettering for dark backgrounds. The social preview uses the dark palette. Keep focus, selection and tabs neutral. Reserve green for clean checks, amber for review and red for failures. Pair each status with text.
+Use neutral light and dark surfaces around the porcelain tile. Choose dark lettering for light backgrounds and near-white lettering for dark backgrounds. The social preview uses the dark palette. Keep focus, selection and tabs neutral. Reserve green for clean checks, amber for review and red for failures. Pair each status with text.
 
 ### Logo and wordmark
 
-Use the cream tile in both themes. Pair it with **Bago I-post** in Instrument Sans Bold (700) with −0.025 em tracking. In the header, use a 40 px tile, a 12 px gap and a 24 px wordmark on desktop. On narrow screens use an 8 px gap and a 20 px wordmark (18 px below 360 px). Keep the name on one line. Leave at least a quarter of the tile width clear around the combination. Use the standalone symbol in tight spaces. Preserve the aspect ratio, weave, cream field and attached green check.
+Use the black tile in both themes. Pair it with **Bago I-post** in Instrument Sans Bold (700) with −0.025 em tracking. In the header, use a 40 px tile, a 12 px gap and a 24 px wordmark on desktop. Below 359 px the tile is 32 px. On narrow screens use an 8 px gap and a 20 px wordmark (18 px below 360 px). Keep the name on one line. Leave at least a quarter of the tile width clear around the combination. Use the standalone symbol in tight spaces. Preserve the aspect ratio, bubble tail, white glaze and open corner.
 
 | Artwork | Use |
 | --- | --- |
 | [Light surface](brand/lockup-light.png) · [Dark surface](brand/lockup-dark.png) | Transparent PNGs with ink or light lettering for slides and artwork |
 | [Header logo](../public/brand/logo.webp) | 160 × 160 WebP beside live text. Give the image empty alt text when the name is already visible. |
-| [Vector favicon](../public/favicon.svg) · [ICO](../public/favicon.ico) | Simplified strokes for tabs. The ICO contains 16, 32 and 48 px frames. |
+| [Light favicon](../public/favicon.svg) · [Dark favicon](../public/favicon-dark.svg) · [ICO](../public/favicon.ico) | The flat SVG inverts for dark mode. The ICO contains 16, 32 and 48 px frames. |
 | [16 px](../public/icons/favicon-16x16.png) · [32 px](../public/icons/favicon-32x32.png) | PNG tab fallbacks |
 | [Apple touch](../public/apple-touch-icon.png) | 180 × 180 opaque PNG with square edges for system rounding |
 | [192 px](../public/icons/icon-192.png) · [512 px](../public/icons/icon-512.png) | Rounded PNG launcher tiles with transparent corners |
@@ -61,6 +62,14 @@ Use the cream tile in both themes. Pair it with **Bago I-post** in Instrument Sa
 | [Social preview](../public/brand/social-preview.jpg) | 1200 × 630 JPEG with the tagline and product purpose |
 
 The [generated web manifest definition](../src/data/content.ts) declares the launcher icons. Keep the square maskable version separate from the rounded artwork. Use the [design system](design-system.md) for interface colors and the [theme tokens](../src/styles/tokens.css) for implementation.
+
+### Flat mark and theme switching
+
+The [MessageCheck component](../src/components/brand/message-check.tsx) provides the flat version for About and the SVG favicons. It accepts SVG props, including a ref. Use `<MessageCheck inverted />` on a dark surface. It is decorative by default. For standalone use, supply an accessible name and role.
+
+The tile, bubble and check expose `data-part` attributes. The check has a normalized path length of 1 for future stroke animations. Keep the default mark still and respect reduced motion. When changing geometry, render the light and inverted component at 64 × 64 with React’s renderToStaticMarkup and update both SVGs and the raster fallbacks. The [brand test](../tests/unit/brand.test.ts) compares the SVGs with the component.
+
+The document head switches the SVG favicon for Light, Dark and System. PNG and ICO fallbacks use the black tile. Installed icons use the same porcelain artwork in both modes. Keep the full-resolution master and presentation artwork in docs. Only the optimized exports belong in public.
 
 ## Discovery copy
 

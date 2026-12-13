@@ -8,6 +8,8 @@ Shared copy, guide links and page metadata live in [src/data/content.ts](../src/
 
 Preview shows a group post or comment bubble. Normalize compares the original draft with the proposed cleanup. The checker and profile live in [src/lib/rules](../src/lib/rules).
 
+Copy draft shows Copied on success. Denied or unavailable clipboard writes open a manual copy dialog with the full read-only draft selected. See [clipboard tests](../tests/e2e/copy.spec.ts).
+
 The inset workspace combines drafting and review. Shared header and footer components live in `src/components/layout`. Draft controls and results live in `src/features/editor`. Check existing shadcn primitives in `src/components/ui` before adding controls.
 
 ## Owner decisions and working defaults
@@ -17,16 +19,16 @@ The inset workspace combines drafting and review. Shared header and footer compo
 - Lead with a browser-only plain-text checker and preserve drafts for search and readability.
 - Stack is React, TypeScript, Vite, npm, Tailwind CSS v4, shadcn/ui with Radix, Zod, OXC, tailwind-lint, Vitest, and Playwright. React owns the single-screen state.
 - The app bundles [EPH revision 2](../src/lib/rules/eph.json) with 52 listed terms, 43 app-added forms and 70 official tags. Confirm redistribution before public release. The owner requested no-link warnings in both modes. Confirm the policy before distribution.
-- The [Hashtag Check identity](brand.md) pairs a cream logo tile with neutral light and dark surfaces. Tabs and focus use neutral tones. Dialogs use tinted backdrops without blur. View rules separates keywords and hashtags into searchable lists. System follows the device setting.
+- The [Message Check identity](brand.md) pairs a white porcelain speech bubble on a black tile with neutral light and dark surfaces. Tabs and focus use neutral tones. Dialogs use tinted backdrops without blur. View rules separates keywords and hashtags into searchable lists. System follows the device setting. SVG favicons track the active theme. The flat React mark in About is ready for future animation.
 - Admin review of the profile, production URL, launch metadata, CI, Git hooks, and deployment are pending.
 
 ## Where to pick up
 
 1. Open the Bago I-post project folder and read the [agent instructions](../AGENTS.md), the [README](../README.md), and this handoff. Review the [release checklist](todo.md). Local maintainer notes stay in `docs/todo.local.md`.
 2. Run the sample from the [README walkthrough](../README.md#try-the-sample-workflow) when starting work on the editor. Use the [development commands](development.md#local-workflow) for checks.
-3. In [editor.spec.ts](../tests/e2e/editor.spec.ts), simulate a rejected clipboard write. Verify the original text, selection, focus and manual copy message. Test paste and selection on physical devices. Use the [MVP cases](mvp.md) for expected behavior.
+3. Use the last production build (518 kB minified before compression) as a baseline. Measure which imports contribute most before choosing a split. Test paste, selection and the native Copy menu on physical devices. Verify installed icons on iOS and Android. Use the [MVP cases](mvp.md) for expected behavior.
 4. Confirm the El PatronHUB profile and distribution before sharing a build with members. Once the deployment URL is known, connect the [social preview](../public/brand/social-preview.jpg) to the launch metadata. See the [implementation plan](implementation-plan.md) for release work.
 
 ## Last verification
 
-On December 13, 2026, the updated editor passed the production build, 11 Vitest checks and 40 Playwright executions across desktop and emulated mobile Chromium. The browser suite covers related keyword forms, grouped warnings, repeated keyword selection, individual link removal, alphabetical lists, textarea growth and shrinkage, first load and reload, draft preservation, keyboard selection, stale results, footer dialogs and theme changes. Paste review, individual edits, mixed tags, preview, normalization and undo have browser coverage. The 320 px rules dialog was checked for keyboard scrolling, theme-aware overlays and overflow. Header fit, theme keyboard dismissal, About focus return, official link destination and generated metadata also have browser coverage. The main JavaScript bundle still exceeds Vite’s 500 kB warning threshold. Real-device editing checks remain open.
+On December 13, 2026, the updated editor passed the production build, 12 Vitest checks and 50 Playwright executions across desktop and emulated mobile Chromium. The browser suite covers related keyword forms, grouped warnings, repeated keyword selection, individual link removal, alphabetical lists, textarea growth and shrinkage, first load and reload, draft preservation, keyboard selection, stale results, footer dialogs and theme changes. Paste review, individual edits, mixed tags, preview, normalization and undo have browser coverage. The 320 px rules dialog was checked for keyboard scrolling, theme-aware overlays and overflow. Header fit, theme keyboard dismissal, About focus return, official link destination and generated metadata also have browser coverage. The main JavaScript bundle still exceeds Vite’s 500 kB warning threshold. Real-device editing checks remain open.
