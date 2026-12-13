@@ -88,7 +88,7 @@ function NormalizeContent({ draft, mode, onApply }: Pick<Props, "draft" | "mode"
 							<TabsContent
 								key={version}
 								value={version}
-								className="h-[clamp(6rem,100dvh-24rem,14rem)] flex-none overflow-y-auto overscroll-contain rounded-lg border border-input bg-editor p-3 focus-visible:outline-2 focus-visible:outline-ring"
+								className="h-[clamp(6rem,100dvh-24rem,14rem)] flex-none overflow-y-auto overscroll-contain rounded-lg border border-input bg-editor p-3"
 							>
 								<p
 									dir="auto"

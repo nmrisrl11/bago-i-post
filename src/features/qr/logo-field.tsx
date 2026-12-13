@@ -60,7 +60,7 @@ export function LogoField({
 					<ImagePlusIcon aria-hidden="true" className="size-6 shrink-0 text-muted-foreground" />
 				)}
 				<span className="grid min-w-0 gap-1">
-					<span className="truncate font-semibold" title={file?.name}>
+					<span className={cn("font-semibold", file && "truncate")} title={file?.name}>
 						{file ? name : t("qr.addLogo")}
 					</span>
 					<span className="text-xs text-muted-foreground">
@@ -68,6 +68,7 @@ export function LogoField({
 					</span>
 				</span>
 				<input
+					id="qr-logo"
 					ref={picker}
 					type="file"
 					className="absolute inset-0 size-full cursor-pointer opacity-0"

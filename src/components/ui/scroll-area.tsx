@@ -20,7 +20,7 @@ function ScrollArea({
 				role="region"
 				aria-label={viewportLabel}
 				tabIndex={0}
-				className="size-full overscroll-contain rounded-[inherit] transition-[color,box-shadow] outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-1 motion-reduce:transition-none [&>div]:block!"
+				className="size-full overscroll-contain rounded-[inherit] transition-[color,box-shadow] focus-visible:outline-2 focus-visible:outline-ring motion-reduce:transition-none [&>div]:block!"
 			>
 				{children}
 			</ScrollAreaPrimitive.Viewport>

@@ -80,6 +80,7 @@ export function CopyDraftButton({
 						</DialogDescription>
 					</DialogHeader>
 					<Textarea
+						id="manual-copy"
 						ref={field}
 						readOnly
 						value={draft}

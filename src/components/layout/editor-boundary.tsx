@@ -24,6 +24,7 @@ function Recovery({ draft, retry }: { draft: string; retry: () => void }) {
 				<p>{draft ? t("errors.recover") : t("errors.resume")}</p>
 				{draft && (
 					<textarea
+						id="recovery-draft"
 						readOnly
 						aria-label={t("errors.draft")}
 						rows={5}

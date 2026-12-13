@@ -108,7 +108,9 @@ test("keeps the header on one row and returns focus after dismissing Theme", asy
 		"true",
 	);
 	await page.keyboard.press("ArrowDown");
-	await expect(page.getByRole("option", { name: "Light" })).toBeFocused();
+	const light = page.getByRole("option", { name: "Light" });
+	await expect(light).toBeFocused();
+	await expect(light).toHaveCSS("outline-style", "none");
 	await page.keyboard.press("Escape");
 	await expect(theme).toBeFocused();
 	await expect(theme).toHaveText("System");

@@ -3,6 +3,36 @@ import { locales, paths } from "../../src/data/content";
 
 for (const language of ["en", "fil"] as const) {
 	const copy = locales[language];
+
+	test(`${language} QR settings reflow and show keyboard focus at double text size`, async ({
+		page,
+	}) => {
+		await page.setViewportSize({ width: 320, height: 568 });
+		await page.goto(paths[language]);
+		await page.addStyleTag({ content: "html {font-size:200% !important}" });
+		const trigger = page.getByRole("button", { name: copy.qr.open, exact: true });
+		await trigger.press("Enter");
+		const dialog = page.getByRole("dialog");
+		const tab = dialog.getByRole("tab").first();
+		await tab.focus();
+		for (const name of [copy.qr.content, copy.qr.style, copy.qr.logoTab]) {
+			const current = dialog.getByRole("tab", { name, exact: true });
+			await expect(current).toBeFocused();
+			await page.keyboard.press("Tab");
+			const panel = dialog.getByRole("tabpanel");
+			await expect(panel).toBeFocused();
+			await expect(panel).toHaveCSS("outline-style", "solid");
+			await expect(panel).toBeInViewport();
+			for (const area of [dialog, dialog.getByRole("tablist"), panel]) {
+				expect(await area.evaluate((el) => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
+			}
+			await expect(panel.locator("input:not([id]), textarea:not([id])")).toHaveCount(0);
+			await page.keyboard.press("Shift+Tab");
+			await page.keyboard.press("ArrowRight");
+		}
+		await page.keyboard.press("Escape");
+		await expect(trigger).toBeFocused();
+	});
 	test(`${language} reflows at double text size and respects reduced motion`, async ({
 		page,
 		isMobile,

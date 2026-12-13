@@ -30,7 +30,7 @@ export function QrDialog() {
 					<span className="max-md:sr-only">{t("qr.open")}</span>
 				</Button>
 			</DialogTrigger>
-			<DialogContent className="h-[min(43rem,calc(var(--safe-height)-2rem))] grid-cols-[minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)] gap-0 overflow-hidden rounded-2xl p-0 max-sm:h-[calc(var(--safe-height)-1rem)] max-sm:max-h-[calc(var(--safe-height)-1rem)] max-sm:max-w-[calc(100%-2*var(--safe-side)-1rem)] sm:max-w-4xl">
+			<DialogContent className="@container/qr h-[min(43rem,calc(var(--safe-height)-2rem))] grid-cols-[minmax(0,1fr)] grid-rows-[auto_minmax(8rem,1fr)] gap-0 overflow-y-auto rounded-2xl p-0 max-sm:h-[calc(var(--safe-height)-1rem)] max-sm:max-h-[calc(var(--safe-height)-1rem)] max-sm:max-w-[calc(100%-2*var(--safe-side)-1rem)] sm:max-w-4xl">
 				<DialogHeader className="gap-1 border-b border-border py-3 pr-12 pl-4 sm:py-5 sm:pl-6">
 					<DialogTitle className="text-xl font-semibold tracking-tight">
 						{t("qr.create")}

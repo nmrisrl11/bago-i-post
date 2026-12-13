@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { OfficialPosts } from "./official-posts";
 import { hashtagStyles } from "./hashtag-styles";
 import { useState } from "react";
-import { BookOpenIcon, HashIcon, Link2OffIcon, SearchIcon } from "lucide-react";
+import { BookOpenIcon, HashIcon, Link2OffIcon } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -14,7 +14,7 @@ import {
 	DialogTitle,
 	DialogTrigger,
 } from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
+import { SearchField } from "./search-field";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import type { Mode, RulesProfile } from "@/lib/rules/profile";
@@ -37,20 +37,14 @@ function RuleList({
 	const label = hashtags ? t("officialHashtags") : t("prohibitedKeywords");
 	return (
 		<div className="flex min-w-0 flex-col gap-3">
-			<div className="relative">
-				<SearchIcon
-					aria-hidden="true"
-					className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
-				/>
-				<Input
-					type="search"
-					aria-label={t("searchRules")}
-					placeholder={hashtags ? t("searchHashtags") : t("searchKeywords")}
-					value={search}
-					onChange={(e) => setSearch(e.target.value)}
-					className="h-9 bg-editor pl-9"
-				/>
-			</div>
+			<SearchField
+				id={hashtags ? "rule-tags" : "rule-keywords"}
+				type="search"
+				aria-label={t("searchRules")}
+				placeholder={hashtags ? t("searchHashtags") : t("searchKeywords")}
+				value={search}
+				onChange={(e) => setSearch(e.target.value)}
+			/>
 			<ScrollArea
 				key={needle}
 				viewportLabel={label}

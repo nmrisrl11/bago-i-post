@@ -6,8 +6,8 @@ import { hashtagStyles } from "./hashtag-styles";
 import { cn } from "@/lib/utils";
 import { draftTags } from "@/lib/rules/check-draft";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { CheckIcon, SearchIcon } from "lucide-react";
-import { Input } from "@/components/ui/input";
+import { CheckIcon } from "lucide-react";
+import { SearchField } from "./search-field";
 import { Button } from "@/components/ui/button";
 import type { RulesProfile } from "@/lib/rules/profile";
 type PickerProps = {
@@ -43,21 +43,12 @@ export function HashtagPicker({ hashtags, draft, query, onQueryChange, onInsert 
 					{count} / {hashtags.totalLimit} {t("total")}
 				</span>
 			</div>
-			<div className="flex flex-wrap items-center gap-2">
-				<div className="relative min-w-0 flex-1">
-					<SearchIcon
-						aria-hidden="true"
-						className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
-					/>
-					<Input
-						id="tag-filter"
-						className="h-9 bg-editor pl-9"
-						placeholder={t("findAHashtag")}
-						value={query}
-						onChange={(event) => onQueryChange(event.target.value)}
-					/>
-				</div>
-			</div>
+			<SearchField
+				id="tag-filter"
+				placeholder={t("findAHashtag")}
+				value={query}
+				onChange={(event) => onQueryChange(event.target.value)}
+			/>
 			{suggested.length > 0 && (
 				<div
 					className="flex flex-wrap items-center gap-1.5"

@@ -39,7 +39,7 @@ export function ThemeSelect() {
 				<SelectValue />
 			</SelectTrigger>
 			<SelectContent position="popper" align="end" collisionPadding={8} sideOffset={6}>
-				<SelectGroup>
+				<SelectGroup className="[&_[role=option]:focus-visible]:outline-none">
 					<SelectItem value="system">
 						<MonitorIcon aria-hidden="true" />
 						<span>{t("system")}</span>

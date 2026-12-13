@@ -18,7 +18,7 @@ import {
 import { defaults, dimensions, widths, inkColors } from "./render";
 import { useCard } from "./use-card";
 import { useLogo } from "./use-logo";
-const panel = "min-h-0 overflow-y-auto overscroll-contain px-4 pt-1 pb-5 sm:px-6";
+const panel = "min-h-0 overflow-y-auto overscroll-contain px-4 pt-1 pb-5 @lg/qr:px-6";
 export default function Designer() {
 	const { t } = useTranslation();
 	const [text, setText] = useState("");
@@ -51,7 +51,8 @@ export default function Designer() {
 					{font ? " px" : "%"}
 				</span>
 				<input
-					className="col-span-2 h-7 w-full cursor-pointer accent-foreground focus-visible:outline-ring"
+					className="col-span-2 h-7 w-full cursor-pointer accent-foreground focus-visible:outline-2 focus-visible:outline-ring"
+					id={`qr-${key}`}
 					type="range"
 					aria-label={t(`qr.${key}`)}
 					min={min}
@@ -63,17 +64,21 @@ export default function Designer() {
 		);
 	}
 	return (
-		<div className="grid min-h-0 grid-cols-[minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)_auto] sm:grid-cols-[1.08fr_1fr] sm:grid-rows-[minmax(0,1fr)_auto] [@media(max-height:480px)]:grid-rows-[auto_minmax(14rem,1fr)_auto] [@media(max-height:480px)]:overflow-y-auto sm:[@media(max-height:480px)]:grid-rows-[minmax(20rem,1fr)_auto]">
+		<div className="grid min-h-0 grid-cols-[minmax(0,1fr)] grid-rows-[auto_minmax(14rem,1fr)_auto] overflow-y-auto @lg/qr:grid-cols-[1.08fr_1fr] @lg/qr:grid-rows-[minmax(0,1fr)_auto] @lg/qr:[@media(max-height:480px)]:grid-rows-[minmax(20rem,1fr)_auto]">
 			<Tabs
 				defaultValue="content"
-				className="row-start-2 min-h-0 min-w-0 gap-4 pt-4 sm:row-start-1 sm:gap-5 sm:pt-6 [@media(max-height:480px)]:min-h-48"
+				className="row-start-2 min-h-0 min-w-0 gap-4 pt-4 @lg/qr:row-start-1 @lg/qr:gap-5 @lg/qr:pt-6 [@media(max-height:480px)]:min-h-48"
 			>
 				<TabsList
-					className="mx-4 w-auto shrink-0 group-data-horizontal/tabs:h-10 sm:mx-6"
+					className="mx-4 w-auto shrink-0 flex-wrap group-data-horizontal/tabs:h-auto @lg/qr:mx-6"
 					aria-label={t("qr.settings")}
 				>
 					{(["content", "style", "logoTab"] as const).map((key) => (
-						<TabsTrigger key={key} value={key} className="text-sm">
+						<TabsTrigger
+							key={key}
+							value={key}
+							className="h-auto min-h-8 flex-auto text-sm whitespace-normal"
+						>
 							{t(`qr.${key}`)}
 						</TabsTrigger>
 					))}
@@ -83,6 +88,7 @@ export default function Designer() {
 						<label className="grid gap-2 font-semibold">
 							{t("qr.payload")}
 							<Textarea
+								id="qr-payload"
 								className="max-h-32 min-h-18 resize-none bg-editor font-normal wrap-anywhere"
 								autoCapitalize="off"
 								spellCheck={false}
@@ -95,6 +101,7 @@ export default function Designer() {
 							<label className="grid gap-2 font-semibold">
 								{t("qr.title")}
 								<Input
+									id="qr-title"
 									className="h-10 bg-editor font-normal"
 									placeholder={t("qr.optional")}
 									maxLength={32}
@@ -108,6 +115,7 @@ export default function Designer() {
 							<label className="grid gap-2 font-semibold">
 								{t("qr.caption")}
 								<Input
+									id="qr-caption"
 									className="h-10 bg-editor font-normal"
 									placeholder={t("qr.optional")}
 									maxLength={54}
@@ -122,12 +130,12 @@ export default function Designer() {
 				<TabsContent value="style" className={panel}>
 					<div className="grid gap-5">
 						<div className="grid gap-2">
-							<div className="flex items-center justify-between gap-2">
+							<div className="flex flex-wrap items-center justify-between gap-2">
 								<h3 className="font-semibold">{t("qr.appearance")}</h3>
 								<Button
 									variant="ghost"
 									size="sm"
-									className="min-h-9 px-2 text-muted-foreground pointer-coarse:min-h-11"
+									className="h-auto min-h-9 max-w-full px-2 whitespace-normal text-muted-foreground pointer-coarse:min-h-11"
 									disabled={design.ink === defaults.ink && design.round === defaults.round}
 									onClick={() => setDesign({ ...design, ink: defaults.ink, round: defaults.round })}
 								>
@@ -135,13 +143,13 @@ export default function Designer() {
 									{t("qr.reset")}
 								</Button>
 							</div>
-							<div className="grid gap-3 rounded-xl border border-border bg-editor p-3 sm:p-4">
-								<label className="relative flex cursor-pointer items-center gap-3 rounded-lg has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring">
+							<div className="grid gap-3 rounded-xl border border-border bg-editor p-3 @lg/qr:p-4">
+								<label className="relative flex cursor-pointer flex-wrap items-center gap-3 rounded-lg has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring">
 									<span
-										className="size-10 shrink-0 rounded-lg ring-1 ring-border"
+										className="size-10 shrink-0 rounded-lg ring-1 ring-input"
 										style={{ backgroundColor: design.ink }}
 									/>
-									<span className="grid gap-0.5">
+									<span className="grid min-w-0 gap-0.5">
 										<span className="font-medium">{t("qr.ink")}</span>
 										<span className="font-mono text-xs text-muted-foreground uppercase">
 											{design.ink}
@@ -151,6 +159,7 @@ export default function Designer() {
 										{t("qr.choose")}
 									</span>
 									<input
+										id="qr-ink"
 										type="color"
 										aria-label={t("qr.ink")}
 										className="absolute inset-0 size-full cursor-pointer opacity-0"
@@ -159,7 +168,7 @@ export default function Designer() {
 									/>
 								</label>
 								<div
-									className="grid grid-cols-6 gap-1 border-t border-border pt-3"
+									className="grid grid-cols-3 gap-1 border-t border-border pt-3 @min-[18rem]/qr:grid-cols-6"
 									role="group"
 									aria-label={t("qr.palette")}
 								>
@@ -173,7 +182,7 @@ export default function Designer() {
 											onClick={() => setDesign({ ...design, ink: color })}
 										>
 											<span
-												className="flex size-full items-center justify-center rounded-md text-white ring-1 ring-border"
+												className="flex size-full items-center justify-center rounded-md text-white ring-1 ring-input"
 												style={{ backgroundColor: color }}
 											>
 												{design.ink === color && <CheckIcon aria-hidden="true" />}
@@ -202,13 +211,13 @@ export default function Designer() {
 			</Tabs>
 			<section
 				aria-label={t("qr.alt")}
-				className="row-start-1 flex min-h-0 min-w-0 items-center gap-3 border-b border-border bg-background p-3 sm:col-start-2 sm:flex-col sm:items-stretch sm:gap-4 sm:border-b-0 sm:border-l sm:p-6"
+				className="row-start-1 flex min-h-0 min-w-0 items-center gap-3 border-b border-border bg-background p-3 @lg/qr:col-start-2 @lg/qr:flex-col @lg/qr:items-stretch @lg/qr:gap-4 @lg/qr:border-b-0 @lg/qr:border-l @lg/qr:p-6"
 			>
-				<h3 className="hidden items-center gap-2 font-semibold sm:flex">
+				<h3 className="hidden items-center gap-2 font-semibold @lg/qr:flex">
 					<ScanLineIcon className="size-4" aria-hidden="true" />
 					{t("preview")}
 				</h3>
-				<div className="workspace flex h-[clamp(5rem,19dvh,10rem)] w-[42%] shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border p-2 sm:h-auto sm:min-h-0 sm:w-full sm:flex-1 sm:p-6">
+				<div className="workspace flex h-[clamp(5rem,19dvh,10rem)] w-[42%] shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border p-2 @lg/qr:h-auto @lg/qr:min-h-0 @lg/qr:w-full @lg/qr:flex-1 @lg/qr:p-6">
 					<canvas
 						ref={preview}
 						role="img"
@@ -218,14 +227,14 @@ export default function Designer() {
 					/>
 					{!showPreview && (
 						<QrCodeIcon
-							className="size-12 text-muted-foreground/40 sm:size-20"
+							className="size-12 text-muted-foreground/40 @lg/qr:size-20"
 							strokeWidth={1}
 							aria-hidden="true"
 						/>
 					)}
 				</div>
 				<p
-					className={`min-w-0 text-xs leading-relaxed sm:min-h-16 sm:text-sm ${error ? "text-destructive" : "text-muted-foreground"}`}
+					className={`min-w-0 text-xs leading-relaxed @lg/qr:min-h-16 @lg/qr:text-sm ${error ? "text-destructive" : "text-muted-foreground"}`}
 					role="status"
 				>
 					{result?.url && (
@@ -235,15 +244,15 @@ export default function Designer() {
 					{error && showPreview && " " + t("qr.previous")}
 				</p>
 			</section>
-			<div className="col-span-full flex flex-wrap items-center justify-end gap-2 border-t border-border px-3 py-3 sm:gap-3 sm:px-6 sm:py-4">
+			<div className="col-span-full flex flex-wrap items-center justify-end gap-2 border-t border-border px-3 py-3 @lg/qr:gap-3 @lg/qr:px-6 @lg/qr:py-4">
 				<div className="flex items-center gap-3">
-					<span className="hidden font-medium sm:inline">{t("qr.output")}</span>
+					<span className="hidden font-medium @lg/qr:inline">{t("qr.output")}</span>
 					<Select
 						value={String(width)}
 						onValueChange={(v) => setDesign({ ...design, width: Number(v) })}
 					>
 						<SelectTrigger
-							className="min-h-11 px-2 text-xs tabular-nums max-sm:w-30 sm:w-36 sm:text-sm"
+							className="min-h-11 px-2 text-xs tabular-nums @min-[18rem]/qr:w-30 @lg/qr:w-36 @lg/qr:text-sm"
 							aria-label={t("qr.output")}
 						>
 							<SelectValue />
@@ -263,7 +272,7 @@ export default function Designer() {
 					asChild={!!result?.url}
 					disabled={!result?.url}
 					size="lg"
-					className="min-h-11 gap-2 max-sm:flex-1 max-sm:px-1 max-sm:text-xs"
+					className="h-auto min-h-11 gap-2 whitespace-normal @max-lg/qr:flex-1 @max-lg/qr:px-1 @max-lg/qr:text-xs"
 				>
 					{result?.url ? (
 						<a
@@ -275,7 +284,7 @@ export default function Designer() {
 							{t("qr.download")}
 						</a>
 					) : (
-						<span className="inline-flex items-center gap-2">
+						<span className="inline-flex min-w-0 items-center gap-2">
 							<DownloadIcon aria-hidden="true" />
 							{t("qr.download")}
 						</span>
