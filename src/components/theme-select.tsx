@@ -1,4 +1,6 @@
-import { app, appCopy } from "@/data/content";
+import { useTranslation } from "react-i18next";
+
+import { app } from "@/data/content";
 import { MonitorIcon, MoonIcon, SunIcon } from "lucide-react";
 import {
 	Select,
@@ -10,6 +12,7 @@ import {
 } from "@/components/ui/select";
 
 export function ThemeSelect() {
+	const { t } = useTranslation();
 	const root = document.documentElement;
 	function changeTheme(theme: string) {
 		if (theme === "system") {
@@ -30,8 +33,8 @@ export function ThemeSelect() {
 	return (
 		<Select defaultValue={root.dataset.theme ?? "system"} onValueChange={changeTheme}>
 			<SelectTrigger
-				aria-label={appCopy.theme}
-				className="min-h-9 w-12 justify-center gap-1 border-transparent px-1 hover:bg-muted aria-expanded:bg-muted *:data-[slot=select-value]:shrink-0 sm:w-28 sm:justify-between sm:px-2 pointer-coarse:min-h-11 [&_[data-slot=select-value]>span]:max-sm:sr-only"
+				aria-label={t("theme")}
+				className="min-h-9 w-11 justify-center gap-1 border-transparent px-1 hover:bg-muted aria-expanded:bg-muted *:data-[slot=select-value]:shrink-0 sm:w-32 sm:justify-between sm:px-2 pointer-coarse:min-h-11 [&_[data-slot=select-value]>span]:max-sm:sr-only"
 			>
 				<SelectValue />
 			</SelectTrigger>
@@ -39,15 +42,15 @@ export function ThemeSelect() {
 				<SelectGroup>
 					<SelectItem value="system">
 						<MonitorIcon aria-hidden="true" />
-						<span>{appCopy.system}</span>
+						<span>{t("system")}</span>
 					</SelectItem>
 					<SelectItem value="light">
 						<SunIcon aria-hidden="true" />
-						<span>{appCopy.light}</span>
+						<span>{t("light")}</span>
 					</SelectItem>
 					<SelectItem value="dark">
 						<MoonIcon aria-hidden="true" />
-						<span>{appCopy.dark}</span>
+						<span>{t("dark")}</span>
 					</SelectItem>
 				</SelectGroup>
 			</SelectContent>

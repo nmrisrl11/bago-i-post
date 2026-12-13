@@ -186,9 +186,24 @@ test("grows and shrinks the draft field without a resize handle", async ({ page 
 	await page.evaluate(() => document.fonts.ready);
 	const height = () => draft.evaluate((el) => el.clientHeight);
 	const initial = await height();
-	await draft.fill("A line of text.\n".repeat(25));
+	await draft.fill("A line of text.\n".repeat(7));
 	expect(await height()).toBeGreaterThan(initial);
 	expect(await draft.evaluate((el) => el.scrollHeight <= el.clientHeight + 1)).toBe(true);
+	const long = "fa".repeat(5040);
+	await draft.fill(long);
+	await expect(draft).toHaveValue(long);
+	await expect(draft).toHaveAccessibleDescription("10,080 characters");
+	expect(
+		await draft.evaluate(
+			(el) =>
+				el.scrollHeight > el.clientHeight &&
+				el.clientHeight <= 384 &&
+				el.scrollWidth <= el.clientWidth,
+		),
+	).toBe(true);
+	await draft.press("Control+Home");
+	await draft.press("Control+End");
+	await expect.poll(() => draft.evaluate((el) => el.scrollTop)).toBeGreaterThan(0);
 	await draft.fill("Short draft");
 	expect(await height()).toBe(initial);
 });
@@ -307,4 +322,36 @@ test("long drafts wrap and stay editable after canceling cleanup", async ({ page
 		await expect(trigger).toBeFocused();
 		await expect(draft).toHaveValue(text);
 	}
+});
+
+test("bounds long reviews and jumps to a match near the end of the draft", async ({ page }) => {
+	await page.setViewportSize({ width: 320, height: 568 });
+	await page.goto("/");
+	const draft = page.locator("#draft");
+	const links = Array.from({ length: 100 }, (_, i) => "https://example.com/story/" + i);
+	const text = links.join("\n");
+	await draft.fill(text);
+	await draft.press("Control+Home");
+	await page.getByRole("button", { name: "Check draft" }).click();
+	const list = page.getByRole("list", { name: "Links" });
+	expect(
+		await list.evaluate(
+			(el) =>
+				el.scrollHeight > el.clientHeight &&
+				el.clientHeight <= 256 &&
+				el.scrollWidth <= el.clientWidth,
+		),
+	).toBe(true);
+	await expect(list.getByRole("listitem")).toHaveCount(100);
+	await list.getByRole("button", { name: links[99], exact: true }).click();
+	await expect(draft).toBeFocused();
+	await expect.poll(() => draft.evaluate((el) => el.scrollTop)).toBeGreaterThan(0);
+	expect(
+		await draft.evaluate((el) => {
+			const field = el as HTMLTextAreaElement;
+			return field.value.slice(field.selectionStart, field.selectionEnd);
+		}),
+	).toBe(links[99]);
+	await expect(draft).toHaveValue(text);
+	expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });

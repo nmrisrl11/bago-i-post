@@ -1,0 +1,174 @@
+{
+	"meta": {
+		"title": "Facebook Post and Comment Checker",
+		"heading": "Check a Facebook group post or comment.",
+		"description": "Check Facebook group posts and comments for flagged words and links. Choose official hashtags, tidy spacing and preview your draft before sharing.",
+		"keywords": [
+			"Facebook group post checker",
+			"Facebook comment checker",
+			"Facebook group rules checker",
+			"official hashtags",
+			"Facebook post preview",
+			"Taglish draft checker"
+		]
+	},
+	"about": {
+		"title": "About",
+		"heading": "Why we built {{name}}",
+		"description": "We built {{name}} to help group members write clear posts and comments that follow the group’s guidelines.",
+		"items": [
+			{
+				"title": "Keep everyday words readable",
+				"description": "Swapping letters for numbers or symbols to dodge a rule can make a comment hard to read. If a word is flagged, try saying what you mean another way."
+			},
+			{
+				"title": "Make good answers easier to find",
+				"description": "Use plain spelling and a relevant official hashtag so someone searching the group later can find the same question and its answers."
+			},
+			{
+				"title": "Review before you share",
+				"description": "Check the latest guidance and decide what to change. You choose what to publish, and group admins make the final moderation decisions."
+			}
+		]
+	},
+	"help": {
+		"title": "How it works",
+		"description": "{{group}} checks are built in. Open View rules to browse the full lists.",
+		"privacy": "Privacy",
+		"privacyDescription": "{{name}} never uploads your draft or publishes it to Facebook."
+	},
+	"privacy": [
+		{
+			"title": "Your draft stays in this tab",
+			"description": "Checks run in your browser. Reloading or closing this tab clears the draft."
+		},
+		{
+			"title": "You control the clipboard",
+			"description": "Only Copy draft writes to your clipboard. Clearing the editor won’t erase a copy you’ve already made."
+		},
+		{
+			"title": "Your theme is remembered",
+			"description": "Only the theme is saved in this browser. The page address sets the language."
+		}
+	],
+	"steps": [
+		{
+			"title": "Write or paste",
+			"description": "Choose Post or Comment. Paste to check automatically, or type and select Check draft."
+		},
+		{
+			"title": "Review the matches",
+			"description": "Select a match to find it. Rephrase flagged terms and remove links."
+		},
+		{
+			"title": "Choose hashtags for posts",
+			"description": "Choose a relevant official hashtag and check the total in the picker. Comments can skip this step."
+		},
+		{
+			"title": "Check again and copy",
+			"description": "Use Normalize to review spacing and repeated post tags. Preview your draft, then choose Copy draft and paste it into Facebook."
+		}
+	],
+	"language": "Language",
+	"removeLink": "Remove link {{url}}",
+	"replaceWith": "Replace with “{{value}}”",
+	"variant": "form of “{{term}}”",
+	"minimumTags": "Use at least {{min}} different official hashtags.",
+	"tooManyTags": "This post has {{count}} hashtags. The limit is {{max}}.",
+	"officialPosts": "official {{group}} posts",
+	"reminder": "Rules can change. Check the latest",
+	"beforeSharing": "before sharing.",
+	"newTab": " (opens in a new tab)",
+	"draftCleared": "Draft cleared.",
+	"cleanResult": "No issues found in the published checks.",
+	"draftCopied": "Draft copied.",
+	"copied": "Copied",
+	"copyPending": "Copying…",
+	"manualTitle": "Copy manually",
+	"copyFailure": "Automatic copy is unavailable.",
+	"copyKeys": "Press Ctrl+C or ⌘C to copy the selected text.",
+	"copyTouch": "Touch and hold the selected text, then choose Copy.",
+	"selectAll": "Select all",
+	"manualLabel": "Draft to copy",
+	"theme": "Theme",
+	"system": "System",
+	"light": "Light",
+	"dark": "Dark",
+	"close": "Close",
+	"keywordGuidance": "Select a term to find and rephrase it in your draft.",
+	"linksAreNotAllowed": "Links are not allowed.",
+	"reviewLinks": "Check with a group admin before sharing links.",
+	"addAnOfficialHashtag": "Add an official hashtag that fits your post.",
+	"post": "Post",
+	"comment": "Comment",
+	"preview": "Preview",
+	"previewHint": "This is a local preview. Text may wrap differently on Facebook.",
+	"you": "You",
+	"justNow": "Just now",
+	"backToDraft": "Back to draft",
+	"before": "Original",
+	"after": "Cleaned up",
+	"compare": "Compare draft versions",
+	"spacing": "Trim extra spaces and blank lines",
+	"keepFirst": "Keep the first spelling of each hashtag.",
+	"normalizeHint": "Compare both versions. Choose Apply changes to use the cleaned text.",
+	"unchangedPost": "Spacing looks good and there are no repeated hashtags.",
+	"unchangedComment": "Spacing looks good. Comment hashtags stay as written.",
+	"normalize": "Normalize",
+	"normalizeDraft": "Normalize draft",
+	"cancel": "Cancel",
+	"applyChanges": "Apply changes",
+	"clear": "Clear",
+	"undo": "Undo",
+	"draftType": "Draft type",
+	"draftPlaceholder": "Paste to check now, or type and choose Check draft.",
+	"yourDraft": "Your draft",
+	"copyDraft": "Copy draft",
+	"checkDraft": "Check draft",
+	"findAHashtag": "Find a hashtag",
+	"hashtagChoices": "Hashtag choices",
+	"added": "Added",
+	"tagLimitReached": "Tag limit reached. Edit the draft to change tags.",
+	"reservedTag": "Choose an official tag for the last spot.",
+	"extraTag": "You can add another official tag or your own.",
+	"tagHint": "Choose at least one official tag. You can also add your own.",
+	"officialHashtags": "Official hashtags",
+	"noMatchingHashtags": "No matching hashtags.",
+	"prohibitedKeywords": "Prohibited keywords",
+	"searchRules": "Search rules",
+	"searchHashtags": "Search hashtags",
+	"searchKeywords": "Search keywords",
+	"noLinks": "Leave links out of your draft.",
+	"confirmLinks": "Check with an admin before sharing links.",
+	"ruleCategories": "Rule categories",
+	"noRulesFound": "No matches. Try a shorter search.",
+	"viewRules": "View rules",
+	"keywords": "Keywords",
+	"hashtags": "Hashtags",
+	"links": "Links",
+	"keywordHint": "Check for flagged words and rephrase them in your own words.",
+	"linkHint": "Check links with a group admin.",
+	"keywordMatches": "Keyword matches",
+	"remove": "Remove",
+	"review": "Review",
+	"staleResult": "Check again after changing your draft or mode.",
+	"add": "Add",
+	"alsoChecks": "Also checks",
+	"updated": "Updated",
+	"total": "total",
+	"previewTitle_post": "Post preview",
+	"rulesTitle_post": "{{group}} post rules",
+	"previewTitle_comment": "Comment preview",
+	"rulesTitle_comment": "{{group}} comment rules",
+	"characters_one": "{{count, number}} character",
+	"characters_other": "{{count, number}} characters",
+	"reviewCount_one": "{{count}} item to review.",
+	"reviewCount_other": "{{count}} items to review.",
+	"issueCount_one": "{{count}} issue",
+	"issueCount_other": "{{count}} issues",
+	"duplicates_one": "Remove {{count}} repeated hashtag",
+	"duplicates_other": "Remove {{count}} repeated hashtags",
+	"tagLimits_zero": "Up to {{max}} total.",
+	"tagLimits_one": "At least {{count}} official tag. Up to {{max}} total.",
+	"tagLimits_other": "At least {{count}} official tags. Up to {{max}} total."
+}

@@ -1,6 +1,7 @@
 import { UsersIcon, UserRoundIcon } from "lucide-react";
 import type { ReactNode } from "react";
-import { appCopy } from "@/data/content";
+import { useTranslation } from "react-i18next";
+
 import { hashtagMatches } from "@/lib/rules/check-draft";
 import type { Mode } from "@/lib/rules/profile";
 
@@ -26,6 +27,7 @@ function PreviewText({ draft }: { draft: string }) {
 }
 
 export function DraftPreview({ draft, mode, group }: { draft: string; mode: Mode; group: string }) {
+	const { t } = useTranslation();
 	const avatar = (
 		<span
 			aria-hidden="true"
@@ -37,7 +39,7 @@ export function DraftPreview({ draft, mode, group }: { draft: string; mode: Mode
 	return (
 		<div
 			role="region"
-			aria-label={appCopy.preview}
+			aria-label={t("preview")}
 			tabIndex={0}
 			className="max-h-[50dvh] overflow-y-auto overscroll-contain rounded-xl border border-border bg-card p-3 shadow-sm focus-visible:outline-2 focus-visible:outline-ring sm:p-4"
 		>
@@ -54,7 +56,7 @@ export function DraftPreview({ draft, mode, group }: { draft: string; mode: Mode
 						<div className="min-w-0 wrap-anywhere">
 							<div className="text-base font-semibold">{group}</div>
 							<div className="text-xs text-muted-foreground">
-								{appCopy.you} · {appCopy.justNow}
+								{t("you")} · {t("justNow")}
 							</div>
 						</div>
 					</div>
@@ -65,10 +67,10 @@ export function DraftPreview({ draft, mode, group }: { draft: string; mode: Mode
 					{avatar}
 					<div className="min-w-0">
 						<div className="rounded-2xl bg-muted px-3 py-2">
-							<div className="font-semibold">{appCopy.you}</div>
+							<div className="font-semibold">{t("you")}</div>
 							<PreviewText draft={draft} />
 						</div>
-						<div className="mt-1 ml-3 text-xs text-muted-foreground">{appCopy.justNow}</div>
+						<div className="mt-1 ml-3 text-xs text-muted-foreground">{t("justNow")}</div>
 					</div>
 				</article>
 			)}

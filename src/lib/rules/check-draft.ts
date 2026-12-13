@@ -1,11 +1,17 @@
-import { appCopy } from "../../data/content";
 import type { Mode, RulesProfile } from "./profile";
 
 type TextRange = { start: number; end: number };
 export type Finding = {
 	id: string;
 	kind: "keyword" | "link" | "hashtag";
-	message: string;
+	message:
+		| "keywordGuidance"
+		| "linksAreNotAllowed"
+		| "reviewLinks"
+		| "addAnOfficialHashtag"
+		| "minimumTags"
+		| "tooManyTags";
+	count?: number;
 	sourceId?: string;
 	range?: TextRange;
 	text?: string;
@@ -64,7 +70,7 @@ export function checkDraft(text: string, mode: Mode, profile: RulesProfile): Fin
 				text: match[0],
 				range,
 				sourceId: rule.sourceId,
-				message: appCopy.keywordGuidance,
+				message: "keywordGuidance",
 				variantOf: variant ? rule.text : undefined,
 				replacement: variant ? undefined : rule.replacement,
 			});
@@ -77,8 +83,7 @@ export function checkDraft(text: string, mode: Mode, profile: RulesProfile): Fin
 			findings.push({
 				kind: "link",
 				id: `url:${range.start}`,
-				message:
-					profile.links[mode] === "prohibited" ? appCopy.linksAreNotAllowed : appCopy.reviewLinks,
+				message: profile.links[mode] === "prohibited" ? "linksAreNotAllowed" : "reviewLinks",
 				replacement: "",
 				text: url[0],
 				range,
@@ -98,10 +103,7 @@ export function checkDraft(text: string, mode: Mode, profile: RulesProfile): Fin
 				kind: "hashtag",
 				id: "missing-official",
 				sourceId,
-				message:
-					minimumOfficial === 1
-						? appCopy.addAnOfficialHashtag
-						: appCopy.minimumTags(minimumOfficial),
+				message: minimumOfficial === 1 ? "addAnOfficialHashtag" : "minimumTags",
 			});
 		}
 		if (tags.length > totalLimit) {
@@ -109,7 +111,8 @@ export function checkDraft(text: string, mode: Mode, profile: RulesProfile): Fin
 				kind: "hashtag",
 				id: "hashtag-limit",
 				sourceId,
-				message: appCopy.tooManyTags(tags.length, totalLimit),
+				message: "tooManyTags",
+				count: tags.length,
 			});
 		}
 	}

@@ -1,4 +1,5 @@
-import { appCopy } from "@/data/content";
+import { useTranslation } from "react-i18next";
+
 import { DraftPreview } from "./draft-preview";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { CheckIcon, EyeIcon, EraserIcon, Undo2Icon, Trash2Icon } from "lucide-react";
@@ -28,20 +29,21 @@ const dialogStyle = "grid-cols-[minmax(0,1fr)] rounded-2xl sm:max-w-lg";
 const footerStyle =
 	"flex-row flex-wrap justify-end border-border [&_button]:min-h-10 pointer-coarse:[&_button]:min-h-11";
 function NormalizeContent({ draft, mode, onApply }: Pick<Props, "draft" | "mode" | "onApply">) {
+	const { t } = useTranslation();
 	const { cleaned, removedTags, spacingChanged } = planNormalization(draft, mode);
 	const changed = cleaned !== draft;
 	return (
 		<>
 			<DialogHeader className="gap-1 pr-8">
 				<DialogTitle className="text-xl font-semibold tracking-tight">
-					{appCopy.normalizeDraft}
+					{t("normalizeDraft")}
 				</DialogTitle>
 				<DialogDescription>
 					{changed
-						? appCopy.normalizeHint
+						? t("normalizeHint")
 						: mode === "post"
-							? appCopy.unchangedPost
-							: appCopy.unchangedComment}
+							? t("unchangedPost")
+							: t("unchangedComment")}
 				</DialogDescription>
 			</DialogHeader>
 			{changed && (
@@ -50,26 +52,23 @@ function NormalizeContent({ draft, mode, onApply }: Pick<Props, "draft" | "mode"
 						{spacingChanged && (
 							<li className="flex gap-2">
 								<CheckIcon aria-hidden="true" />
-								{appCopy.spacing}
+								{t("spacing")}
 							</li>
 						)}
 						{removedTags > 0 && (
 							<li className="flex gap-2">
 								<CheckIcon aria-hidden="true" />
 								<span>
-									{appCopy.duplicates(removedTags)}.{" "}
-									<span className="text-muted-foreground">{appCopy.keepFirst}</span>
+									{t("duplicates", { count: removedTags })}.{" "}
+									<span className="text-muted-foreground">{t("keepFirst")}</span>
 								</span>
 							</li>
 						)}
 					</ul>
 					<Tabs defaultValue="after" className="min-w-0 gap-3">
-						<TabsList
-							aria-label={appCopy.compare}
-							className="w-full group-data-horizontal/tabs:h-10"
-						>
-							<TabsTrigger value="before">{appCopy.before}</TabsTrigger>
-							<TabsTrigger value="after">{appCopy.after}</TabsTrigger>
+						<TabsList aria-label={t("compare")} className="w-full group-data-horizontal/tabs:h-10">
+							<TabsTrigger value="before">{t("before")}</TabsTrigger>
+							<TabsTrigger value="after">{t("after")}</TabsTrigger>
 						</TabsList>
 						{(["before", "after"] as const).map((version) => (
 							<TabsContent
@@ -90,11 +89,11 @@ function NormalizeContent({ draft, mode, onApply }: Pick<Props, "draft" | "mode"
 			)}
 			<DialogFooter className={footerStyle}>
 				<DialogClose asChild>
-					<Button variant="outline">{changed ? appCopy.cancel : appCopy.backToDraft}</Button>
+					<Button variant="outline">{changed ? t("cancel") : t("backToDraft")}</Button>
 				</DialogClose>
 				{changed && (
 					<DialogClose asChild>
-						<Button onClick={() => onApply(cleaned)}>{appCopy.applyChanges}</Button>
+						<Button onClick={() => onApply(cleaned)}>{t("applyChanges")}</Button>
 					</DialogClose>
 				)}
 			</DialogFooter>
@@ -102,26 +101,27 @@ function NormalizeContent({ draft, mode, onApply }: Pick<Props, "draft" | "mode"
 	);
 }
 export function DraftTools({ draft, mode, group, onApply, onUndo }: Props) {
+	const { t } = useTranslation();
 	return (
 		<div className="flex flex-wrap items-center gap-1 text-muted-foreground [&_button]:max-sm:px-1 pointer-coarse:[&_button]:min-h-11 [&_svg]:max-[400px]:hidden">
 			<Dialog>
 				<DialogTrigger asChild>
 					<Button variant="ghost" size="sm" disabled={!draft.trim()}>
 						<EyeIcon aria-hidden="true" />
-						{appCopy.preview}
+						{t("preview")}
 					</Button>
 				</DialogTrigger>
 				<DialogContent className={dialogStyle}>
 					<DialogHeader className="gap-1 pr-8">
 						<DialogTitle className="text-xl font-semibold tracking-tight">
-							{appCopy.previewTitle(mode === "post" ? appCopy.post : appCopy.comment)}
+							{t("previewTitle", { context: mode })}
 						</DialogTitle>
-						<DialogDescription>{appCopy.previewHint}</DialogDescription>
+						<DialogDescription>{t("previewHint")}</DialogDescription>
 					</DialogHeader>
 					<DraftPreview draft={draft} group={group} mode={mode} />
 					<DialogFooter className={footerStyle}>
 						<DialogClose asChild>
-							<Button>{appCopy.backToDraft}</Button>
+							<Button>{t("backToDraft")}</Button>
 						</DialogClose>
 					</DialogFooter>
 				</DialogContent>
@@ -130,7 +130,7 @@ export function DraftTools({ draft, mode, group, onApply, onUndo }: Props) {
 				<DialogTrigger asChild>
 					<Button variant="ghost" size="sm" disabled={!draft.trim()}>
 						<EraserIcon aria-hidden="true" />
-						{appCopy.normalize}
+						{t("normalize")}
 					</Button>
 				</DialogTrigger>
 				<DialogContent className={dialogStyle}>
@@ -139,12 +139,12 @@ export function DraftTools({ draft, mode, group, onApply, onUndo }: Props) {
 			</Dialog>
 			<Button variant="ghost" size="sm" disabled={!draft} onClick={() => onApply("")}>
 				<Trash2Icon aria-hidden="true" />
-				{appCopy.clear}
+				{t("clear")}
 			</Button>
 			{onUndo && (
 				<Button variant="outline" size="sm" className="ml-auto" onClick={onUndo}>
 					<Undo2Icon aria-hidden="true" />
-					{appCopy.undo}
+					{t("undo")}
 				</Button>
 			)}
 		</div>

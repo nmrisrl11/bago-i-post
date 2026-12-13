@@ -1,4 +1,5 @@
-import { appCopy } from "@/data/content";
+import { useTranslation } from "react-i18next";
+
 import { OfficialPosts } from "./official-posts";
 import { CheckIcon, HashIcon, LinkIcon, TextSearchIcon, Trash2Icon } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -15,17 +16,12 @@ type ReviewProps = {
 	onSelect: (start: number, end: number) => void;
 };
 
-const categories = [
-	{ kind: "keyword", title: appCopy.keywords, icon: TextSearchIcon },
-	{ kind: "link", title: appCopy.links, icon: LinkIcon },
-	{ kind: "hashtag", title: appCopy.hashtags, icon: HashIcon },
-] as const;
-
 function MatchActions({
 	finding,
 	onSelect,
 	onReplace,
 }: Pick<ReviewProps, "onSelect" | "onReplace"> & { finding: Finding }) {
+	const { t } = useTranslation();
 	const { text, range, replacement, kind } = finding;
 	if (!range) return null;
 	const link = kind === "link";
@@ -51,7 +47,7 @@ function MatchActions({
 			>
 				{link ? <span className="truncate">{text}</span> : text}
 				{finding.variantOf && (
-					<span className="font-sans font-normal">{appCopy.variant(finding.variantOf)}</span>
+					<span className="font-sans font-normal">{t("variant", { term: finding.variantOf })}</span>
 				)}
 			</Button>
 			{replacement !== undefined && (
@@ -64,16 +60,16 @@ function MatchActions({
 							? "min-h-8 text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
 							: "h-auto min-h-8 max-w-full wrap-anywhere whitespace-normal"
 					}
-					aria-label={link ? appCopy.removeLink(text ?? "") : undefined}
+					aria-label={link ? t("removeLink", { url: text ?? "" }) : undefined}
 					onClick={() => onReplace(range.start, range.end, replacement)}
 				>
 					{link ? (
 						<>
 							<Trash2Icon aria-hidden="true" />
-							{appCopy.remove}
+							{t("remove")}
 						</>
 					) : (
-						appCopy.replaceWith(replacement)
+						t("replaceWith", { value: replacement })
 					)}
 				</Button>
 			)}
@@ -89,18 +85,24 @@ export function ReviewPanel({
 	onSelect,
 	onReplace,
 }: ReviewProps) {
+	const { t } = useTranslation();
+	const categories = [
+		{ kind: "keyword", title: t("keywords"), icon: TextSearchIcon },
+		{ kind: "link", title: t("links"), icon: LinkIcon },
+		{ kind: "hashtag", title: t("hashtags"), icon: HashIcon },
+	] as const;
 	const { minimumOfficial, totalLimit } = profile.hashtags;
 	const guidance = {
 		keyword: profile.keywords.some((rule) => rule.scope === mode || rule.scope === "both")
-			? appCopy.keywordHint
+			? t("keywordHint")
 			: null,
 		link:
 			profile.links[mode] === "off"
 				? null
 				: profile.links[mode] === "prohibited"
-					? appCopy.noLinks
-					: appCopy.linkHint,
-		hashtag: mode === "post" ? appCopy.tagLimits(minimumOfficial, totalLimit) : null,
+					? t("noLinks")
+					: t("linkHint"),
+		hashtag: mode === "post" ? t("tagLimits", { count: minimumOfficial, max: totalLimit }) : null,
 	};
 	return (
 		<section
@@ -111,12 +113,12 @@ export function ReviewPanel({
 				id="review-title"
 				className="flex min-h-8 items-center text-xl font-semibold tracking-tight"
 			>
-				{appCopy.review}
+				{t("review")}
 			</h2>
-			{needsCheck && <p className="text-sm text-muted-foreground">{appCopy.staleResult}</p>}
+			{needsCheck && <p className="text-sm text-muted-foreground">{t("staleResult")}</p>}
 			{findings?.length === 0 ? (
 				<p className="flex items-center gap-2 rounded-lg bg-success p-3 text-sm text-success-ink">
-					<CheckIcon className="shrink-0" size={18} aria-hidden="true" /> {appCopy.cleanResult}
+					<CheckIcon className="shrink-0" size={18} aria-hidden="true" /> {t("cleanResult")}
 				</p>
 			) : (
 				<div className="flex flex-col gap-6 text-sm">
@@ -124,7 +126,13 @@ export function ReviewPanel({
 						const items = findings?.filter((item) => item.kind === kind);
 						if (items ? !items.length : !guidance[kind]) return null;
 						const messages = items
-							? [...new Set(items.map((item) => item.message))]
+							? [
+									...new Set(
+										items.map((item) =>
+											t(item.message, { count: item.count, min: minimumOfficial, max: totalLimit }),
+										),
+									),
+								]
 							: [guidance[kind]];
 						const sources = profile.sources.filter(
 							(source) => source.url && items?.some((item) => item.sourceId === source.id),
@@ -133,10 +141,10 @@ export function ReviewPanel({
 							<section key={kind} className="flex min-w-0 flex-col gap-2">
 								<h3 className="flex items-center gap-2 font-semibold">
 									<Icon aria-hidden="true" className="size-4 text-muted-foreground" />
-									{items && kind === "keyword" ? appCopy.keywordMatches : title}
+									{items && kind === "keyword" ? t("keywordMatches") : title}
 									{items && (
 										<Badge className="bg-review text-review-ink tabular-nums">
-											{kind === "hashtag" ? appCopy.issueCount(items.length) : items.length}
+											{kind === "hashtag" ? t("issueCount", { count: items.length }) : items.length}
 										</Badge>
 									)}
 								</h3>
@@ -146,7 +154,10 @@ export function ReviewPanel({
 									</p>
 								))}
 								{items && kind !== "hashtag" && (
-									<ul className="flex min-w-0 flex-wrap gap-2">
+									<ul
+										aria-label={title}
+										className="-m-1 flex max-h-[clamp(10rem,32svh,16rem)] min-w-0 flex-wrap gap-2 overflow-y-auto p-1"
+									>
 										{items.map((item) => (
 											<MatchActions
 												key={item.id}

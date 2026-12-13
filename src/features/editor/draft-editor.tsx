@@ -1,4 +1,6 @@
-import { appCopy } from "@/data/content";
+import { DraftCount } from "./draft-count";
+import { useTranslation } from "react-i18next";
+
 import type { RefObject } from "react";
 import { ListChecksIcon } from "lucide-react";
 import { HashtagPicker } from "@/features/editor/hashtag-picker";
@@ -43,6 +45,7 @@ export function DraftEditor({
 	onCheck,
 	status,
 }: EditorProps) {
+	const { t } = useTranslation();
 	const canUseDraft = draft.trim().length > 0;
 	return (
 		<section aria-labelledby="draft-title" className="min-w-0 p-4 sm:p-7">
@@ -55,32 +58,36 @@ export function DraftEditor({
 			>
 				<div className="flex flex-wrap items-center justify-between gap-2">
 					<h2 id="draft-title" className="text-xl font-semibold tracking-tight">
-						<label htmlFor="draft">{appCopy.yourDraft}</label>
+						<label htmlFor="draft">{t("yourDraft")}</label>
 					</h2>
-					<TabsList aria-label={appCopy.draftType}>
+					<TabsList aria-label={t("draftType")}>
 						<TabsTrigger value="post" className="px-3">
-							{appCopy.post}
+							{t("post")}
 						</TabsTrigger>
 						<TabsTrigger value="comment" className="px-3">
-							{appCopy.comment}
+							{t("comment")}
 						</TabsTrigger>
 					</TabsList>
 				</div>
 				<TabsContent value={mode} tabIndex={-1} className="flex flex-col gap-5">
 					<div className="flex flex-col gap-2">
-						<Textarea
-							ref={textarea}
-							id="draft"
-							className="min-h-48 resize-none p-4 text-base leading-relaxed sm:min-h-64"
-							placeholder={appCopy.draftPlaceholder}
-							value={draft}
-							onChange={(event) =>
-								onDraftChange(
-									event.target.value,
-									(event.nativeEvent as InputEvent).inputType === "insertFromPaste",
-								)
-							}
-						/>
+						<div className="rounded-lg border border-input bg-editor focus-within:outline-2 focus-within:outline-offset-1 focus-within:outline-ring">
+							<Textarea
+								aria-describedby="draft-count"
+								ref={textarea}
+								id="draft"
+								className="max-h-[clamp(11rem,36svh,22rem)] min-h-38 resize-none overflow-y-auto border-0 px-4 pt-4 pb-0 text-base leading-relaxed wrap-anywhere focus-visible:outline-none sm:min-h-54 lg:max-h-[clamp(15rem,100svh-44rem,24rem)]"
+								placeholder={t("draftPlaceholder")}
+								value={draft}
+								onChange={(event) =>
+									onDraftChange(
+										event.target.value,
+										(event.nativeEvent as InputEvent).inputType === "insertFromPaste",
+									)
+								}
+							/>
+							<DraftCount draft={draft} />
+						</div>
 						<DraftTools group={group} draft={draft} mode={mode} onApply={onApply} onUndo={onUndo} />
 					</div>
 					{mode === "post" && (
@@ -108,7 +115,7 @@ export function DraftEditor({
 						onClick={onCheck}
 					>
 						<ListChecksIcon aria-hidden="true" />
-						{appCopy.checkDraft}
+						{t("checkDraft")}
 					</Button>
 				</div>
 			</Tabs>

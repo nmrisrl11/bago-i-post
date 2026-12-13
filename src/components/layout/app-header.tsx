@@ -1,3 +1,4 @@
+import { LanguageSelect } from "@/components/language-select";
 import { ThemeSelect } from "@/components/theme-select";
 import { app } from "@/data/content";
 import { RulesGuide } from "@/features/editor/rules-guide";
@@ -5,7 +6,7 @@ import type { Mode, RulesProfile } from "@/lib/rules/profile";
 
 export function AppHeader({ profile, mode }: { profile: RulesProfile; mode: Mode }) {
 	return (
-		<header className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-1 px-3 py-2 sm:px-6 sm:py-3 xl:px-0">
+		<header className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-1 px-3 py-2 max-[359px]:px-2 sm:px-6 sm:py-3 xl:px-0">
 			<a
 				href="#draft"
 				className="flex w-fit shrink-0 items-center gap-2 rounded-md whitespace-nowrap focus-visible:outline-2 focus-visible:outline-ring sm:gap-3"
@@ -21,8 +22,9 @@ export function AppHeader({ profile, mode }: { profile: RulesProfile; mode: Mode
 					{app.name}
 				</span>
 			</a>
-			<div className="flex items-center gap-1 sm:gap-2">
+			<div className="flex items-center gap-1 max-[359px]:gap-0.5 sm:gap-2">
 				<RulesGuide profile={profile} mode={mode} />
+				<LanguageSelect />
 				<ThemeSelect />
 			</div>
 		</header>

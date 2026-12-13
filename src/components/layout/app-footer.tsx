@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import type { ReactNode } from "react";
 import { MessageCheck } from "@/components/brand/message-check";
 import {
@@ -12,7 +13,7 @@ import {
 	FileTextIcon,
 	type LucideIcon,
 } from "lucide-react";
-import { about, app, help, steps, privacy } from "@/data/content";
+import { app } from "@/data/content";
 import { Button } from "@/components/ui/button";
 import {
 	Dialog,
@@ -76,6 +77,11 @@ function FooterDialog({
 }
 
 export function AppFooter({ group }: { group: string }) {
+	const { t } = useTranslation();
+	const about = t("about", { returnObjects: true });
+	const help = t("help", { returnObjects: true, group });
+	const steps = t("steps", { returnObjects: true });
+	const privacy = t("privacy", { returnObjects: true });
 	return (
 		<footer className="mx-auto flex w-full max-w-6xl flex-col-reverse items-center justify-between gap-1 px-2 py-2 text-sm text-muted-foreground sm:flex-row sm:px-6 xl:px-0">
 			<p>{app.slogan}</p>
@@ -93,7 +99,7 @@ export function AppFooter({ group }: { group: string }) {
 				/>
 				<FooterDialog
 					title={help.title}
-					description={help.description(group)}
+					description={help.description}
 					icon={CircleHelpIcon}
 					items={steps}
 				/>

@@ -1,0 +1,174 @@
+{
+	"meta": {
+		"title": "Suriin ang Post at Komento sa Facebook",
+		"heading": "Suriin ang post o komento sa isang grupo sa Facebook.",
+		"description": "Suriin ang mga salita at link sa post o komento mo sa Facebook. Pumili ng opisyal na hashtag, ayusin ang espasyo at silipin ang draft bago magbahagi.",
+		"keywords": [
+			"pagsusuri ng post sa Facebook",
+			"komento sa Facebook",
+			"patakaran ng grupo",
+			"opisyal na hashtag",
+			"preview ng post",
+			"draft sa Filipino"
+		]
+	},
+	"about": {
+		"title": "Tungkol",
+		"heading": "Bakit namin ginawa ang {{name}}",
+		"description": "Ginawa namin ang {{name}} para matulungan ang mga miyembro na magsulat ng malinaw na post at komento na sumusunod sa mga patakaran ng grupo.",
+		"items": [
+			{
+				"title": "Gawing madaling basahin",
+				"description": "Mahirap basahin ang mga salitang ginagamitan ng numero o simbolo para makalusot sa patakaran. Kung may nakitang bawal na salita, subukang sabihin ito sa ibang paraan."
+			},
+			{
+				"title": "Tulungang mahanap ang mga sagot",
+				"description": "Gumamit ng tamang baybay at angkop na opisyal na hashtag para madaling mahanap ng iba ang tanong at mga sagot dito."
+			},
+			{
+				"title": "Suriin bago ibahagi",
+				"description": "Basahin ang pinakabagong mga patakaran at piliin kung ano ang babaguhin. Ikaw ang magpapasya kung ano ang ipo-post. Ang mga admin ang may huling pasya kung papayagan ito."
+			}
+		]
+	},
+	"help": {
+		"title": "Paano gamitin",
+		"description": "Kasama na ang mga patakaran ng {{group}}. Buksan ang Mga patakaran para makita ang buong listahan.",
+		"privacy": "Pagkapribado",
+		"privacyDescription": "Hindi ina-upload ng {{name}} ang draft mo at hindi rin ito ibinabahagi sa Facebook."
+	},
+	"privacy": [
+		{
+			"title": "Dito lang sa tab na ito ang draft mo",
+			"description": "Sa browser mo ginagawa ang pagsusuri. Mabubura ang draft kapag ni-reload o isinara mo ang tab na ito."
+		},
+		{
+			"title": "Ikaw ang may kontrol sa pagkopya",
+			"description": "Kapag pinili mo lang ang Kopyahin makokopya ang draft sa clipboard. Mananatili roon ang kopya kahit burahin mo ang draft."
+		},
+		{
+			"title": "Naaalala ang tema mo",
+			"description": "Ang tema lang ang sine-save sa browser na ito. Ang wika ay nakabatay sa address ng pahina."
+		}
+	],
+	"steps": [
+		{
+			"title": "Sumulat o mag-paste",
+			"description": "Piliin ang Post o Komento. Mag-paste para awtomatikong masuri ang draft, o mag-type at piliin ang Suriin."
+		},
+		{
+			"title": "Tingnan ang mga nakita",
+			"description": "Pumili ng salita para makita ito sa draft. Palitan ang mga bawal na salita at alisin ang mga link."
+		},
+		{
+			"title": "Pumili ng hashtag para sa post",
+			"description": "Pumili ng angkop na opisyal na hashtag at tingnan ang kabuuang bilang. Hindi ito kailangan sa komento."
+		},
+		{
+			"title": "Suriin muli at kopyahin",
+			"description": "Piliin ang Ayusin para makita ang sobrang espasyo at mga nauulit na hashtag sa post. Silipin ang draft, piliin ang Kopyahin at i-paste sa Facebook."
+		}
+	],
+	"language": "Wika",
+	"removeLink": "Alisin ang link na {{url}}",
+	"replaceWith": "Palitan ng “{{value}}”",
+	"variant": "ibang anyo ng “{{term}}”",
+	"minimumTags": "Gumamit ng hindi bababa sa {{min}} magkakaibang opisyal na hashtag.",
+	"tooManyTags": "May {{count}} hashtag ang post. Hanggang {{max}} lang ang puwede.",
+	"officialPosts": "opisyal na post ng {{group}}",
+	"reminder": "Maaaring magbago ang mga patakaran. Tingnan ang mga pinakabagong",
+	"beforeSharing": "bago magbahagi.",
+	"newTab": " (magbubukas sa bagong tab)",
+	"draftCleared": "Nabura ang draft.",
+	"cleanResult": "Walang nakitang problema sa mga patakarang sinuri.",
+	"draftCopied": "Nakopya ang draft.",
+	"copied": "Nakopya",
+	"copyPending": "Kinokopya…",
+	"manualTitle": "Manu-manong pagkopya",
+	"copyFailure": "Hindi awtomatikong makopya ang draft.",
+	"copyKeys": "Pindutin ang Ctrl+C o ⌘C para kopyahin ang napiling teksto.",
+	"copyTouch": "Pindutin nang matagal ang napiling teksto at piliin ang Kopyahin (Copy).",
+	"selectAll": "Piliin lahat",
+	"manualLabel": "Draft na kokopyahin",
+	"theme": "Tema",
+	"system": "Sistema",
+	"light": "Maliwanag",
+	"dark": "Madilim",
+	"close": "Isara",
+	"keywordGuidance": "Pumili ng salita para mahanap at mapalitan ito sa draft.",
+	"linksAreNotAllowed": "Bawal ang mga link.",
+	"reviewLinks": "Magtanong muna sa admin ng grupo bago magbahagi ng link.",
+	"addAnOfficialHashtag": "Magdagdag ng opisyal na hashtag na angkop sa post mo.",
+	"post": "Post",
+	"comment": "Komento",
+	"preview": "Silipin",
+	"previewHint": "Dito lang makikita ang preview. Maaaring mag-iba ang putol ng mga linya sa Facebook.",
+	"you": "Ikaw",
+	"justNow": "Ngayon lang",
+	"backToDraft": "Balik sa draft",
+	"before": "Orihinal",
+	"after": "Inayos",
+	"compare": "Ihambing ang mga bersyon ng draft",
+	"spacing": "Alisin ang sobrang espasyo at mga blangkong linya",
+	"keepFirst": "Panatilihin ang unang baybay ng bawat hashtag.",
+	"normalizeHint": "Ihambing ang dalawang bersyon. Piliin ang Ilapat para gamitin ang inayos na teksto.",
+	"unchangedPost": "Maayos ang espasyo at walang nauulit na hashtag.",
+	"unchangedComment": "Maayos ang espasyo. Hindi babaguhin ang mga hashtag sa komento.",
+	"normalize": "Ayusin",
+	"normalizeDraft": "Ayusin ang draft",
+	"cancel": "Kanselahin",
+	"applyChanges": "Ilapat",
+	"clear": "Burahin",
+	"undo": "Ibalik",
+	"draftType": "Uri ng draft",
+	"draftPlaceholder": "Mag-paste para masuri agad, o mag-type at piliin ang Suriin.",
+	"yourDraft": "Draft mo",
+	"copyDraft": "Kopyahin",
+	"checkDraft": "Suriin",
+	"findAHashtag": "Maghanap ng hashtag",
+	"hashtagChoices": "Mga pagpipiliang hashtag",
+	"added": "Naidagdag",
+	"tagLimitReached": "Naabot na ang limitasyon. I-edit ang draft para palitan ang mga hashtag.",
+	"reservedTag": "Pumili ng opisyal na hashtag para sa huling puwesto.",
+	"extraTag": "Puwede ka pang magdagdag ng opisyal o sarili mong hashtag.",
+	"tagHint": "Pumili ng kahit isang opisyal na hashtag. Puwede ka ring magdagdag ng sarili mo.",
+	"officialHashtags": "Opisyal na hashtag",
+	"noMatchingHashtags": "Walang tumutugmang hashtag.",
+	"prohibitedKeywords": "Mga bawal na salita",
+	"searchRules": "Maghanap sa mga patakaran",
+	"searchHashtags": "Maghanap ng hashtag",
+	"searchKeywords": "Maghanap ng salita",
+	"noLinks": "Huwag magsama ng link sa draft.",
+	"confirmLinks": "Magtanong muna sa admin bago magbahagi ng link.",
+	"ruleCategories": "Mga uri ng patakaran",
+	"noRulesFound": "Walang tugma. Subukan ang mas maikling salita.",
+	"viewRules": "Mga patakaran",
+	"keywords": "Mga salita",
+	"hashtags": "Mga hashtag",
+	"links": "Mga link",
+	"keywordHint": "Palitan ang mga bawal na salita habang pinananatili ang diwa ng mensahe mo.",
+	"linkHint": "Itanong sa admin kung puwede ang link.",
+	"keywordMatches": "Mga salitang nakita",
+	"remove": "Alisin",
+	"review": "Pagsusuri",
+	"staleResult": "Suriin muli kapag binago ang draft o ang uri nito.",
+	"add": "Idagdag",
+	"alsoChecks": "Kasama rin",
+	"updated": "Huling binago",
+	"total": "lahat",
+	"previewTitle_post": "Silip sa post",
+	"rulesTitle_post": "Mga patakaran ng {{group}} sa post",
+	"previewTitle_comment": "Silip sa komento",
+	"rulesTitle_comment": "Mga patakaran ng {{group}} sa komento",
+	"characters_one": "{{count, number}} karakter",
+	"characters_other": "{{count, number}} karakter",
+	"reviewCount_one": "{{count}} ang dapat tingnan.",
+	"reviewCount_other": "{{count}} ang dapat tingnan.",
+	"issueCount_one": "{{count}} isyu",
+	"issueCount_other": "{{count}} isyu",
+	"duplicates_one": "Alisin ang {{count}} nauulit na hashtag",
+	"duplicates_other": "Alisin ang {{count}} nauulit na hashtag",
+	"tagLimits_zero": "Hanggang {{max}} lahat.",
+	"tagLimits_one": "Gumamit ng kahit {{count}} opisyal na hashtag. Hanggang {{max}} lahat.",
+	"tagLimits_other": "Kailangan ng kahit {{count}} opisyal na hashtag. Hanggang {{max}} lahat."
+}

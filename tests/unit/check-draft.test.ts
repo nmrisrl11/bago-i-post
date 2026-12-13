@@ -79,10 +79,10 @@ it("distinguishes links from email fragments and honors each mode", () => {
 	const text = "📷 user@example.com example.ph/page#ask. #tip";
 	const result = checkDraft(text, "post", profile);
 	expect(result.map((item) => item.text)).toEqual(["@example.com", "example.ph/page#ask"]);
-	expect(result[1].message).toContain("admin");
+	expect(result[1].message).toBe("reviewLinks");
 	expect(checkDraft(text, "comment", profile)).toHaveLength(1);
-	expect(checkDraft("www.example.com", "comment", sampleProfile)[0].message).toContain(
-		"not allowed",
+	expect(checkDraft("www.example.com", "comment", sampleProfile)[0].message).toBe(
+		"linksAreNotAllowed",
 	);
 });
 it("normalizes spacing and repeated post tags without rewriting words, URLs or comment tags", () => {

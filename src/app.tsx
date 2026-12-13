@@ -1,6 +1,7 @@
-import { app, appCopy } from "@/data/content";
+import { useTranslation } from "react-i18next";
+
 import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
-import { useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { AppHeader } from "@/components/layout/app-header";
 import { AppFooter } from "@/components/layout/app-footer";
 import { ReviewPanel } from "@/features/editor/review-panel";
@@ -14,25 +15,33 @@ export function App() {
 	const [draft, setDraft] = useState("");
 	const [query, setQuery] = useState("");
 	const [mode, setMode] = useState<Mode>("post");
-	const [findings, setFindings] = useState<ReturnType<typeof checkDraft> | null>(null);
-	const [needsCheck, setNeedsCheck] = useState(false);
-	const [status, announce] = useState("");
+	const { t } = useTranslation();
+	const [review, setReview] = useState<"idle" | "checked" | "stale" | "cleared">("idle");
+	const findings = useMemo(
+		() => (review === "checked" ? checkDraft(draft, mode, profile) : null),
+		[review, draft, mode],
+	);
+	const status = findings
+		? findings.length
+			? t("reviewCount", { count: findings.length })
+			: t("cleanResult")
+		: review === "cleared"
+			? t("draftCleared")
+			: "";
 	const clipboard = useCopyToClipboard();
 	const textarea = useRef<HTMLTextAreaElement>(null);
 
 	function invalidateCheck() {
 		clipboard.reset();
 		setPrevious(null);
-		setNeedsCheck(needsCheck || findings !== null);
-		setFindings(null);
-		announce("");
+		setReview(review === "checked" || review === "stale" ? "stale" : "idle");
 	}
 
 	function updateDraft(text: string, pasted = false) {
 		setDraft(text);
 		invalidateCheck();
-		if (pasted && text.trim()) check(text);
-		if (!text.trim()) setNeedsCheck(false);
+		if (!text.trim()) setReview("idle");
+		else if (pasted) setReview("checked");
 	}
 
 	function applyEdit(text: string, undo = false) {
@@ -40,20 +49,8 @@ export function App() {
 		setPrevious(undo ? null : draft);
 		setDraft(text);
 		setQuery("");
-		if (text.trim()) check(text);
-		else {
-			setFindings(null);
-			setNeedsCheck(false);
-			announce(appCopy.draftCleared);
-		}
+		setReview(text.trim() ? "checked" : "cleared");
 		textarea.current?.focus();
-	}
-
-	function check(text: string) {
-		const result = checkDraft(text, mode, profile);
-		setFindings(result);
-		setNeedsCheck(false);
-		announce(result.length === 0 ? appCopy.cleanResult : appCopy.reviewCount(result.length));
 	}
 
 	return (
@@ -61,7 +58,7 @@ export function App() {
 			<AppHeader profile={profile} mode={mode} />
 			<main className="workspace mx-2 flex flex-1 flex-col justify-center rounded-[1.75rem] border border-border p-3 sm:mx-3 sm:p-8">
 				<div className="mx-auto w-full max-w-6xl">
-					<h1 className="sr-only">{app.heading}</h1>
+					<h1 className="sr-only">{t("meta.heading")}</h1>
 					<div className="grid min-w-0 overflow-clip rounded-2xl border border-border bg-card shadow-sm sm:rounded-3xl lg:grid-cols-[minmax(0,1.9fr)_minmax(19rem,1fr)]">
 						<DraftEditor
 							clipboard={clipboard}
@@ -77,7 +74,7 @@ export function App() {
 								setMode(next);
 								invalidateCheck();
 							}}
-							onCheck={() => check(draft)}
+							onCheck={() => setReview("checked")}
 							onApply={applyEdit}
 							onUndo={previous === null ? undefined : () => applyEdit(previous, true)}
 							status={status}
@@ -86,7 +83,7 @@ export function App() {
 							profile={profile}
 							mode={mode}
 							findings={findings}
-							needsCheck={needsCheck}
+							needsCheck={review === "stale"}
 							onReplace={(start, end, replacement) =>
 								applyEdit(draft.slice(0, start) + replacement + draft.slice(end))
 							}

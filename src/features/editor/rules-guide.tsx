@@ -1,4 +1,4 @@
-import { appCopy } from "@/data/content";
+import { useTranslation } from "react-i18next";
 import { OfficialPosts } from "./official-posts";
 import { hashtagStyles } from "./hashtag-styles";
 import { useState } from "react";
@@ -18,8 +18,6 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import type { Mode, RulesProfile } from "@/lib/rules/profile";
 
-const formatDate = new Intl.DateTimeFormat("en", { dateStyle: "medium", timeZone: "UTC" });
-
 function RuleList({
 	items,
 	hashtags = false,
@@ -27,6 +25,7 @@ function RuleList({
 	items: { text: string; variants?: string[] }[];
 	hashtags?: boolean;
 }) {
+	const { t } = useTranslation();
 	const [search, setSearch] = useState("");
 	const needle = search.trim().toLowerCase();
 	const results = items.filter(
@@ -34,7 +33,7 @@ function RuleList({
 			text.toLowerCase().includes(needle) ||
 			variants?.some((form) => form.toLowerCase().includes(needle)),
 	);
-	const label = hashtags ? appCopy.officialHashtags : appCopy.prohibitedKeywords;
+	const label = hashtags ? t("officialHashtags") : t("prohibitedKeywords");
 	return (
 		<div className="flex min-w-0 flex-col gap-3">
 			<div className="relative">
@@ -44,8 +43,8 @@ function RuleList({
 				/>
 				<Input
 					type="search"
-					aria-label={appCopy.searchRules}
-					placeholder={hashtags ? appCopy.searchHashtags : appCopy.searchKeywords}
+					aria-label={t("searchRules")}
+					placeholder={hashtags ? t("searchHashtags") : t("searchKeywords")}
 					value={search}
 					onChange={(e) => setSearch(e.target.value)}
 					className="h-9 bg-editor pl-9"
@@ -57,7 +56,7 @@ function RuleList({
 				className="h-[clamp(7rem,min(38dvh,100dvh-25rem),20rem)] min-w-0 rounded-md"
 			>
 				{results.length === 0 ? (
-					<p className="py-8 text-center text-muted-foreground">{appCopy.noRulesFound}</p>
+					<p className="py-8 text-center text-muted-foreground">{t("noRulesFound")}</p>
 				) : (
 					<ul
 						className={
@@ -77,7 +76,7 @@ function RuleList({
 										<span>{item}</span>
 										{needle && variants?.length && (
 											<span className="mt-1 block text-xs font-normal text-muted-foreground">
-												{appCopy.alsoChecks} {variants.join(", ")}
+												{t("alsoChecks")} {variants.join(", ")}
 											</span>
 										)}
 									</>
@@ -92,24 +91,31 @@ function RuleList({
 }
 
 export function RulesGuide({ profile, mode }: { profile: RulesProfile; mode: Mode }) {
+	const { t, i18n } = useTranslation();
+	const language = i18n.resolvedLanguage;
+	const formatDate = new Intl.DateTimeFormat(language, { dateStyle: "medium", timeZone: "UTC" });
 	const keywords = profile.keywords.filter((rule) => rule.scope === mode || rule.scope === "both");
 	const tags = profile.hashtags.official.map((text) => ({ text }));
 	const post = mode === "post";
 	return (
 		<Dialog>
 			<DialogTrigger asChild>
-				<Button variant="outline" className="min-h-9 pointer-coarse:min-h-11">
-					<BookOpenIcon className="max-[360px]:hidden" aria-hidden="true" />
-					{appCopy.viewRules}
+				<Button
+					variant="outline"
+					title={t("viewRules")}
+					className="min-h-9 max-[480px]:w-11 max-[480px]:px-0 pointer-coarse:min-h-11"
+				>
+					<BookOpenIcon aria-hidden="true" />
+					<span className="max-[480px]:sr-only">{t("viewRules")}</span>
 				</Button>
 			</DialogTrigger>
 			<DialogContent className="grid-cols-[minmax(0,1fr)] gap-3 p-4 sm:max-w-xl sm:gap-4 sm:p-6">
 				<DialogHeader className="gap-1 pr-6">
 					<DialogTitle className="text-lg font-semibold tracking-tight sm:text-xl">
-						{appCopy.rulesTitle(profile.name, mode)}
+						{t("rulesTitle", { group: profile.name, context: mode })}
 					</DialogTitle>
 					<DialogDescription>
-						{appCopy.updated}{" "}
+						{t("updated")}{" "}
 						<time dateTime={profile.verifiedOn}>
 							{formatDate.format(new Date(profile.verifiedOn))}
 						</time>
@@ -119,14 +125,17 @@ export function RulesGuide({ profile, mode }: { profile: RulesProfile; mode: Mod
 					{profile.links[mode] !== "off" && (
 						<li className="flex gap-2.5">
 							<Link2OffIcon aria-hidden="true" />
-							{profile.links[mode] === "prohibited" ? appCopy.noLinks : appCopy.confirmLinks}
+							{profile.links[mode] === "prohibited" ? t("noLinks") : t("confirmLinks")}
 						</li>
 					)}
 					{post && (
 						<li className="flex gap-2.5">
 							<HashIcon aria-hidden="true" />
 							<span>
-								{appCopy.tagLimits(profile.hashtags.minimumOfficial, profile.hashtags.totalLimit)}
+								{t("tagLimits", {
+									count: profile.hashtags.minimumOfficial,
+									max: profile.hashtags.totalLimit,
+								})}
 							</span>
 						</li>
 					)}
@@ -134,17 +143,17 @@ export function RulesGuide({ profile, mode }: { profile: RulesProfile; mode: Mod
 				{post ? (
 					<Tabs defaultValue="keywords" className="min-w-0 gap-3">
 						<TabsList
-							aria-label={appCopy.ruleCategories}
+							aria-label={t("ruleCategories")}
 							className="w-full group-data-horizontal/tabs:h-9"
 						>
 							<TabsTrigger value="keywords" className="max-sm:text-xs">
-								{appCopy.keywords}{" "}
+								{t("keywords")}{" "}
 								<span className="text-xs text-muted-foreground tabular-nums">
 									{keywords.length}
 								</span>
 							</TabsTrigger>
 							<TabsTrigger value="hashtags" className="max-sm:text-xs">
-								{appCopy.hashtags}{" "}
+								{t("hashtags")}{" "}
 								<span className="text-xs text-muted-foreground tabular-nums">{tags.length}</span>
 							</TabsTrigger>
 						</TabsList>
@@ -158,7 +167,7 @@ export function RulesGuide({ profile, mode }: { profile: RulesProfile; mode: Mod
 				) : (
 					<div className="flex flex-col gap-3">
 						<h3 className="font-semibold">
-							{appCopy.prohibitedKeywords} ({keywords.length})
+							{t("prohibitedKeywords")} ({keywords.length})
 						</h3>
 						<RuleList items={keywords} />
 					</div>
