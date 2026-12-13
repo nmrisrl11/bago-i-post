@@ -81,7 +81,8 @@ test("applies a saved theme before the editor JavaScript runs", async ({ page })
 
 	await page.route("**/assets/*.js", (route) => route.abort());
 	await page.reload();
-	await expect(page.locator("#root")).toBeEmpty();
+	await expect(page.locator("#load-error")).toBeVisible();
+	await expect(page.locator("#draft")).toHaveCount(0);
 	await expect(page.locator("#tab-icon")).toHaveAttribute("href", app.favicon.dark);
 	await expect(page.locator("html")).toHaveCSS("background-color", "rgb(10, 10, 10)");
 

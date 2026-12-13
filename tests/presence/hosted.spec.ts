@@ -15,10 +15,13 @@ for (const path of Object.values(paths)) {
 	test(`configured production build reconnects on ${path} without sending edits`, async ({
 		page,
 	}) => {
-		// Serve the entire site from disk, including requests for the canonical origin.
+		// Keep the production-origin simulation offline. Vercel serves analytics outside dist.
 		await page.route("**/*", (route) => {
 			const url = new URL(route.request().url());
 			if (url.origin !== new URL(app.origin).origin) return route.abort();
+			if (url.pathname === "/_vercel/insights/script.js") {
+				return route.fulfill({ contentType: "application/javascript", body: "" });
+			}
 			const file = url.pathname.endsWith("/") ? url.pathname + "index.html" : url.pathname;
 			return route.fulfill({ path: output + file });
 		});
