@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { checkDraft, hashtagCount, normalizeDraft } from "../../src/lib/rules/check-draft";
+import { checkDraft, draftTags, planNormalization } from "../../src/lib/rules/check-draft";
 import { profileSchema, type RulesProfile } from "../../src/lib/rules/profile";
 
 const sampleProfile: RulesProfile = {
@@ -44,7 +44,7 @@ describe("draft checks", () => {
 	});
 
 	it("flags links for review and excludes URL fragments from the tag count", () => {
-		expect(hashtagCount("https://example.com/#ask #tip")).toBe(1);
+		expect(draftTags("https://example.com/#ask #tip")).toEqual(["#tip"]);
 		expect(
 			checkDraft("https://example.com/#ask", "post", sampleProfile).map(({ id }) => id),
 		).toEqual(["url:0", "missing-official"]);
@@ -87,8 +87,12 @@ it("distinguishes links from email fragments and honors each mode", () => {
 });
 it("normalizes spacing and repeated post tags without rewriting words, URLs or comment tags", () => {
 	const original = "  Promo    text  \n\n\n  #Ask #ask https://example.com/#ask ";
-	expect(normalizeDraft(original, "post")).toBe("Promo text\n\n#Ask https://example.com/#ask");
-	expect(normalizeDraft(original, "comment")).toContain("#Ask #ask");
+	expect(planNormalization(original, "post")).toEqual({
+		cleaned: "Promo text\n\n#Ask https://example.com/#ask",
+		removedTags: 1,
+		spacingChanged: true,
+	});
+	expect(planNormalization(original, "comment").cleaned).toContain("#Ask #ask");
 });
 
 describe("keyword variants", () => {

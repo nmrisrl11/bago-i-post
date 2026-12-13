@@ -46,10 +46,6 @@ export function draftTags(text: string) {
 	return hashtagMatches(text).map((tag) => tag[0]);
 }
 
-export function hashtagCount(text: string) {
-	return hashtagMatches(text).length;
-}
-
 export function checkDraft(text: string, mode: Mode, profile: RulesProfile): Finding[] {
 	const findings: Finding[] = [];
 	for (const rule of profile.keywords) {
@@ -146,7 +142,4 @@ export function planNormalization(text: string, mode: Mode) {
 		.replace(/\n{3,}/gu, "\n\n")
 		.trim();
 	return { cleaned, removedTags, spacingChanged: result !== cleaned };
-}
-export function normalizeDraft(text: string, mode: Mode) {
-	return planNormalization(text, mode).cleaned;
 }
