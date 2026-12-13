@@ -1,6 +1,6 @@
 # Bago I-post
 
-**Malinaw. Madaling hanapin.**
+**Check first. Post with confidence.**
 
 Bago I-post is a browser-based draft checker for Facebook groups. Write or paste a post or comment, review matches against El PatronHUB’s built-in checks, and copy your draft back to Facebook. The editor keeps your original wording in plain text, so posts can stay readable and searchable.
 
@@ -10,7 +10,7 @@ Open the [English](https://bago-i-post.vercel.app/) or [Filipino](https://bago-i
 
 A helpful answer is easier to find when people can search for the words they would normally type. Replacing letters with numbers or symbols to get around a rule can make posts and comments harder to read, especially for someone new to the topic.
 
-Bago I-post helps members spot potential issues, rephrase a sentence in their own words, and choose a relevant official hashtag. Clear wording and consistent tags help the next person find the discussion. The **About** dialog explains this goal. **Review** and **View rules** link to the group’s latest guidance on Facebook in a new tab.
+Bago I-post helps members spot potential issues, rephrase a sentence in their own words, and choose a relevant official hashtag. Clear wording and consistent tags help the next person find the discussion. The **About** dialog explains this goal and links to the [GitHub repository](https://github.com/nmrisrl11/bago-i-post) for people with access. **Review** and **View rules** link to the group’s latest guidance on Facebook in a new tab.
 
 ## What you can do
 
@@ -67,6 +67,14 @@ Rules can change. Check the latest official El PatronHUB posts before sharing. *
 
 Drafts stay in memory in the current browser tab. Reloading clears them. Your browser saves the theme preference locally. The checker works without a Facebook login, and you decide what to paste and publish. The checks cover plain text and the active profile. Attachments, Facebook share cards, link previews, and whether a tag suits the topic require human review. Group admins make the final moderation decisions.
 
+### If a page won’t open
+
+An outdated link offers a way back to the draft checker. If the page fails to open, choose **Try again**. If the editor stops while you’re writing and shows your draft, you can select and copy it or retry with the same text and mode. Retry clears the previous review and undo history. Copy any text you need before reloading the tab.
+
+### Page visits
+
+On the production site, Vercel Web Analytics counts visits to the English and Filipino pages. The [page view filter](src/lib/analytics.ts) removes query strings and fragments and rejects other paths and custom events. Drafts, findings and clipboard contents stay out of analytics. The online count uses a separate service.
+
 ## Run locally
 
 Use **Node.js 24 or newer** and npm. From a local checkout:
@@ -88,7 +96,7 @@ When enabled, the footer shows active visitors under temporary names. The presen
 
 If the room is full or the local service is unavailable, the count disappears. You can keep editing while the app retries automatically with longer, randomized waits. See [connection limits](docs/presence-audit.md#connection-limits).
 
-This experiment runs on your machine without Cloudflare login. Use `npm run dev:web` for Vite alone. Production builds keep presence off by default. See [local testing](docs/development.md#local-presence) and [hosted rollout and rollback](docs/development.md#hosted-presence).
+Local presence runs without a Cloudflare login. Use `npm run dev:web` for Vite alone. The live site enables presence. Builds without the production endpoint keep it off. See [local testing](docs/development.md#local-presence) and [hosted rollout and rollback](docs/development.md#hosted-presence).
 
 ### Checks and production preview
 
@@ -105,7 +113,7 @@ Local installs set up [Lefthook](lefthook.yml) for staged checks and pre-push ve
 | `npm run build` | Write the static production site to `dist/` |
 | `npm run preview` | Serve the production build locally |
 
-Install Playwright's browser binary once with `npx playwright install chromium --only-shell` before running its suite. The browser suite covers checking drafts, recovering from denied clipboard writes, switching modes, reloading rules, selecting matches, comparing cleanup changes, canceling edits, undoing changes, and using the footer and theme controls. The [release review](docs/release-review.md) covers enlarged text, reduced motion, stale announcements and long drafts. See the [release checklist](docs/todo.md) for installed icons and the Facebook preview. For editor setup, fix commands, and project-local Codex skills, see the [development guide](docs/development.md).
+Install Playwright's browser binary once with `npx playwright install chromium --only-shell` before running its suite. The [recovery tests](tests/e2e/recovery.spec.ts) cover missing pages, failed scripts and interrupted drafts. The browser suite also covers checking drafts, recovering from denied clipboard writes, switching modes, reloading rules, selecting matches, comparing cleanup changes, canceling edits, undoing changes, and using the footer and theme controls. The [release review](docs/release-review.md) covers enlarged text, reduced motion, stale announcements and long drafts. See the [release checklist](docs/todo.md) for installed icons and the Facebook preview. For editor setup, fix commands, and project-local Codex skills, see the [development guide](docs/development.md).
 
 A static host can serve the build from `dist/`. Keep `dist/licenses/` with the published files. GitHub Actions deploys the tested static files to Vercel. The presence Worker stays outside this deployment.
 
@@ -113,12 +121,16 @@ A static host can serve the build from `dist/`. Keep `dist/licenses/` with the p
 
 | Area | Tools |
 | --- | --- |
-| App and build | React 19, TypeScript, Vite, and browser-local React state |
-| Languages | react-i18next with English and Filipino JSON resources and URL-based language detection |
+| App and build | React 19, TypeScript 7, Vite 8, Node.js 24+ and npm |
+| Languages | i18next and react-i18next with English and Filipino JSON resources and URL-based language detection |
 | Interface | Tailwind CSS v4, shadcn/ui with Radix, and Lucide |
 | Rules and validation | TypeScript matchers and Zod for the built-in v1 profile |
 | Fonts | Self-hosted Instrument Sans and IBM Plex Mono |
-| Quality | Oxfmt, Oxlint, Tailwind lint, Vitest, and Playwright |
+| QR codes | qrcode generates the image on a canvas. jsQR checks the result in a Web Worker. |
+| Online count | Cloudflare Workers, Durable Objects and WebSockets. Wrangler and concurrently run the local services. |
+| Quality | Oxfmt, Oxlint, tailwind-lint, Vitest, Playwright and Lefthook |
+| Delivery | GitHub Actions, Vercel CLI and Vercel static hosting |
+| Traffic and discovery | Vercel Web Analytics and a Google Search Console verification tag |
 
 The [content file](src/data/content.ts) connects the [English](src/data/locales/en.json) and [Filipino](src/data/locales/fil.json) resources to react-i18next, localized page metadata and the install manifest. See [language and discovery](docs/architecture.md#language-and-discovery) for the URL and translation conventions. The [app](src/app.tsx) manages draft state and the active profile. The [clipboard hook](src/hooks/use-copy-to-clipboard.ts) handles copy requests and transient feedback. The [layout components](src/components/layout) provide the header and footer. The [editor components](src/features/editor) handle drafting, hashtag selection, and review. The [rules modules](src/lib/rules) validate profiles and check drafts independently of the UI. The [styles directory](src/styles) holds the Tailwind entry, shared tokens, and editor-specific styles.
 
@@ -128,9 +140,10 @@ Run `npm run build` to generate the files in `dist/`. Run `npm run preview` and 
 
 | Where to look | Source |
 | --- | --- |
-| `/` and `/fil/` → `dist/index.html` and `dist/fil/index.html` | [HTML template](index.html), [localized head](src/lib/page-head.ts) and [Vite plugin](vite.config.ts) generate titles, descriptions, keywords, canonical and alternate links, social tags and JSON-LD. |
+| `/` and `/fil/` → `dist/index.html` and `dist/fil/index.html` | [HTML template](index.html), [localized head](src/lib/page-head.ts) and [Vite plugin](vite.config.ts) generate titles, descriptions, keywords, canonical and alternate links, social tags, Search Console verification and JSON-LD. |
+| Missing URLs → `dist/404.html` | The [missing page](src/lib/missing-page.ts) points visitors back to the matching language. The host should return HTTP 404 for unknown pages. |
 | `/robots.txt`, `/sitemap.xml`, `/llms.txt` and `/site.webmanifest` | [Discovery files](src/lib/discovery.ts) and [manifest definition](src/data/content.ts) supply these responses in development and emit them at the build root. |
-| `/brand/social-preview.jpg`, `/brand/logo.webp` and install icons | [Share image](public/brand/social-preview.jpg), [header logo](public/brand/logo.webp), [icons](public/icons) and [favicon variants](docs/brand.md#flat-mark-and-theme-switching) ship from `public/`. |
+| `/brand/og-image.jpg`, `/brand/logo.webp` and install icons | [Share image](public/brand/og-image.jpg), [header logo](public/brand/logo.webp), [icons](public/icons) and [favicon variants](docs/brand.md#flat-mark-and-theme-switching) ship from `public/`. |
 
 ## Documentation
 

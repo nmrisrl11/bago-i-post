@@ -8,6 +8,7 @@ React and TypeScript provide the editor and results interface. Vite produces a s
 
 ```text
 src/
+  main.tsx           React entry point and production analytics
   i18n.ts            react-i18next setup, path detection and history navigation
   data/locales/      English and Filipino translation resources
   data/codenames.ts  Shared Filipino names for presence
@@ -20,18 +21,22 @@ src/
   features/presence/  Optional online count, roster and avatars
   features/qr/  Standalone QR designer, image rendering and local verification
   hooks/        Reusable browser interactions including useCopyToClipboard
+  lib/analytics.ts   Canonical page view filter
+  lib/discovery.ts   Generated site files and localized HTML
+  lib/missing-page.ts  Static missing page and inline recovery styles
   lib/presence-*.ts  Session coordination and shared protocol
   lib/rules/    Profile types, validation, matching, and the built-in EPH profile
   styles/
     index.css   Tailwind entry point, global defaults, and editor component styles
     tokens.css  Brand tokens and Tailwind theme mappings
+    error-page.css   Standalone recovery layout
     browser.css  Page canvas and selection styles
     scrollbars.css  Page and draft scrollbar styles
     fonts.css   Self-hosted font faces and loading behavior
 presence/worker.ts  Cloudflare Worker and room
 tests/
   presence/     Session, traffic, rate limit and recovery scenarios
-  unit/         Profile and matcher behavior
+  unit/         Rules, languages, brand, analytics and presence configuration
   e2e/          Member workflow and recovery
 ```
 
@@ -51,7 +56,7 @@ Use [src/data/content.ts](../src/data/content.ts) as the single entry point for 
 4. Typing or changing mode invalidates the result and drops the undo snapshot. Paste and explicit edits recheck nonempty text.
 5. Explicit actions select or replace an occurrence, insert a tag, remove a link, apply previewed normalization, clear, undo or copy. One previous draft is held in memory for undo. Keep those effects in the UI layer.
 
-Use React component state for the draft, mode, and review. This single screen has one owner for that state. Consider Zustand if future routes or independent views need to share it. The rules module validates the bundled profile once at startup. Keep data and result formats independent of React.
+App owns the draft and mode. Editor owns the review, undo snapshot and search query. The rules module validates the bundled profile once at startup. Keep data and result formats independent of React.
 
 ## Privacy and deployment
 
@@ -67,7 +72,7 @@ English uses `/` and Filipino uses `/fil/`. The [i18next setup](../src/i18n.ts) 
 - Keep the rule profile and original text intact. The checker returns message keys with numeric data. Review translates them at render time. UTF-16 selection offsets are independent of the displayed character count. The counter uses grapheme clusters where Intl.Segmenter is available and falls back to Unicode code points.
 - Verify matching keys and placeholders with the locale unit test. Check both pages, Back and Forward, undo, translated findings, long drafts and narrow layouts in [Playwright](../tests/e2e/language.spec.ts). Test changes to dialog copy with keyboard navigation and large text.
 - Vite renders two static HTML heads from [page-head.ts](../src/lib/page-head.ts) for `https://bago-i-post.vercel.app/`. Each route has its own canonical URL, alternate language links, social metadata and WebApplication JSON-LD. The [discovery module](../src/lib/discovery.ts) supplies the sitemap, robots directives, a short public llms.txt summary and a shared English install manifest. Both pages use the 1200 × 630 JPEG. Keep private guides and profile lists out of discovery files.
-- Serve the generated directory indexes at their own paths. Check both raw HTML responses and the share image on the deployed host before announcing. Offline behavior, caching and bundle work belong to the final optimization pass.
+- Serve the generated directory indexes at their own paths. Check both raw HTML responses and the share image on the deployed host before announcing. The initial cache and bundle review is complete. Offline launch and code splitting remain deferred.
 
 ## QR rendering and writing aids
 
@@ -82,3 +87,9 @@ The [footer control](../src/features/presence/presence.tsx) uses a loopback Work
 The [session helper](../src/lib/presence-session.ts) uses Web Locks and BroadcastChannel to elect one visible, active tab per origin and browser storage partition. Each open page also holds a shared identity lock so a fresh tab can recover the session even after the original tab becomes hidden. Hiding a tab releases its connection leadership while keeping the identity available. Closing the page releases the identity lock. A waiting tab takes over when the active tab hides, goes idle or closes. Without those APIs each tab connects independently. Session storage holds a random session key and the last assigned slot across reloads. If blocked, the current page keeps them in memory. The key and preferred slot travel in the WebSocket subprotocol. Peers receive only numeric roster slots.
 
 The [Worker](../presence/worker.ts) merges overlapping sockets for one session. It holds disconnected names in memory for up to two minutes, subject to capacity and Worker eviction. A reconnect can reclaim its slot whenever free. The [alphabetized list](../src/data/codenames.ts) defines 128 slots. Both languages use the same names and avatar geometry. There is no visitor database, draft transfer or cursor sharing. Counts estimate active browser sessions. The [presence audit](presence-audit.md#connection-limits) records the limits. The Worker defaults to the exact production origin. Local commands override the allowlist. Origin checks restrict browser connections and do not authenticate visitors.
+
+## Recovery and traffic measurement
+
+The build emits a static noindex 404 page and injects [recovery styles](../src/styles/error-page.css) into the HTML. Failed startup scripts reveal a localized retry link even when the stylesheet cannot load. React render failures keep the draft and mode above the error boundary. Retry remounts the editor and clears review and undo state. Reloading still loses the draft.
+
+The production origin loads Vercel Web Analytics. [The filter](../src/lib/analytics.ts) accepts only page views on the two language routes, discards query strings and fragments, and rejects custom events. Never pass draft text, clipboard data, rule entries or findings to analytics. The shared head includes Google Search Console verification on both routes.

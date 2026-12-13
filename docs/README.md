@@ -1,6 +1,6 @@
 # Bago I-post documentation
 
-**Status** · The bilingual editor and hosted presence are live. Features are frozen. The owner will check installed icons and the Facebook preview later.
+**Status** · The bilingual editor and hosted presence are live. Features are frozen. See the [release checklist](todo.md#first-community-release) for hosted verification, repository access and owner checks.
 
 | Guide | Use it for |
 | --- | --- |

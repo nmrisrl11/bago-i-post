@@ -56,6 +56,14 @@ Keep the count and roster. Live pointers are out of scope. See the [release revi
 
 ## First community release
 
+- [x] Refresh the slogan, localized descriptions, Open Graph artwork, brand sheet and CI asset checks.
+- [x] Add the repository link to About, production page counts to Privacy and Search Console verification to both pages.
+- [x] Cover missing pages, failed startup and in-memory draft recovery in both languages.
+- [x] Audit source references, test-only helpers, assets, documentation links and release claims.
+- [x] Confirm signed-out GitHub access returns 404. The About link indicates that access is required.
+- [ ] Verify [hosted recovery and metadata](development.md#release-smoke-checks) on both routes, including the new share image and missing-page responses.
+- [ ] Confirm page views in Vercel and site ownership in Google Search Console.
+- [ ] Confirm permission to distribute the bundled EPH lists before public release.
 - [x] Keep ordinary link warnings in both modes. Leave bare bracketed and spaced addresses unflagged. The 43 app-added keyword forms remain distinct from official entries.
 - [x] Limit planned sharing to EPH. Native outside shares require manual review. Anyone with the URL can read the bundled lists. Check redistribution guidance before wider sharing.
 - [x] Configure [Lefthook and parallel CI checks](development.md#git-hooks-and-ci).
@@ -65,12 +73,11 @@ Keep the count and roster. Live pointers are out of scope. See the [release revi
 - [x] Verify localized titles, canonical URLs, share image and discovery files on the deployed host.
 - [ ] Check the rendered share card in Facebook before the group announcement.
 - [x] Verify the [production rollout](https://github.com/nmrisrl11/bago-i-post/actions/runs/49102127959), both language pages, asset caching and discovery files.
-- [ ] Verify the latest deployment on both production routes after CI passes.
-- [ ] Owner decides when to announce the app and invite feedback. Keep analytics decisions separate.
+- [ ] Owner decides when to announce the app and invite feedback.
 
 ## Final optimization pass
 
-- [x] Measure the main bundle and verify production cache headers and the current asset hash.
+- [x] Measure the main bundle and verify production cache headers and the rollout asset hash.
 - [ ] After the freeze, evaluate splitting, upgrade behavior and offline launch requirements.
 
 See the [handoff](handoff.md) for the latest verification and the [implementation plan](implementation-plan.md) for phase criteria.
