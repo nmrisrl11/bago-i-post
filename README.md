@@ -78,13 +78,17 @@ npm run dev
 
 Open the URL printed by Vite. If PowerShell blocks the npm script shim, use `npm.cmd` in place of `npm`.
 
+### Online count
+
+When enabled, the footer shows active visitors under temporary names. The presence service uses IP addresses and session codes to limit connections. Only your temporary name and avatar appear to others. Draft text stays in the editor. The count disappears when the service is unavailable.
+
 ### Try live presence locally
 
 `npm run dev` starts Vite and the local Cloudflare Worker together. Press Ctrl+C once to stop both. Open [English](http://127.0.0.1:5173/) and [Filipino](http://127.0.0.1:5173/fil/) in two visible windows. Select the online count beside the footer slogan. Sharing a connection requires Web Locks and BroadcastChannel. Without them, tabs connect independently. Duplicating the tab or pasting the same address into a fresh tab in the same browser profile should show one visitor with the same Filipino codename and geometric avatar. Open a private window to simulate another visitor. A hidden or idle tab hands the connection to another active tab. After two minutes without activity, the visitor drops out if no other tab is active.
 
 If the room is full or the local service is unavailable, the count disappears. You can keep editing while the app retries automatically with longer, randomized waits. See [connection limits](docs/presence-audit.md#connection-limits).
 
-This experiment runs on your machine without Cloudflare login. Use `npm run dev:web` for Vite alone. Production builds keep presence off. See [presence testing](docs/development.md#local-presence).
+This experiment runs on your machine without Cloudflare login. Use `npm run dev:web` for Vite alone. Production builds keep presence off by default. See [local testing](docs/development.md#local-presence) and [hosted rollout and rollback](docs/development.md#hosted-presence).
 
 ### Checks and production preview
 
@@ -103,7 +107,7 @@ Local installs set up [Lefthook](lefthook.yml) for staged checks and pre-push ve
 
 Install Playwright's browser binary once with `npx playwright install chromium --only-shell` before running its suite. The browser suite covers checking drafts, recovering from denied clipboard writes, switching modes, reloading rules, selecting matches, comparing cleanup changes, canceling edits, undoing changes, and using the footer and theme controls. See the [release checklist](docs/todo.md) for physical-device and installation checks. For editor setup, fix commands, and project-local Codex skills, see the [development guide](docs/development.md).
 
-A static host can serve the build from `dist/`. Keep `dist/licenses/` with the published files. GitHub Actions deploys the tested static files to Vercel. The local presence Worker stays outside this deployment.
+A static host can serve the build from `dist/`. Keep `dist/licenses/` with the published files. GitHub Actions deploys the tested static files to Vercel. The presence Worker stays outside this deployment.
 
 ## Tech stack
 

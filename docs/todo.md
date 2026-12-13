@@ -31,7 +31,18 @@
 - [x] Add alphabetized Filipino codenames and geometric avatars, share a connection across tabs and recover the name after reconnecting.
 - [x] Display the online count in English and Filipino and suspend idle sessions.
 - [x] Test room overflow, heartbeat limits, session and network limits, and randomized reconnect waits locally.
-- [ ] Confirm the production origin and review hosted limits, CPU usage and shared network behavior before enabling public presence.
+
+## Hosted presence
+
+- [x] Restrict the Worker to `https://bago-i-post.vercel.app` by default and keep local test origins separate.
+- [x] Confirm the Cloudflare account and Worker endpoint using the [rollout guide](development.md#hosted-presence).
+- [x] Add an optional secure WebSocket endpoint and test offline editing, reconnects, duplicate tabs and full rooms with `npm run test:presence`. Keep drafts out of all presence traffic.
+- [x] Deploy the Worker and [verify hosted sessions](presence-audit.md#hosted-verification) without changing the public editor.
+- [x] Verify [both hosted rate limits and recovery](presence-audit.md#hosted-limits-and-usage), Worker CPU and account-wide Worker requests.
+- [x] Confirm Workers Free and daily allowances in the dashboard.
+- [x] Reconcile [delayed Durable Object metrics](presence-audit.md#durable-object-telemetry) with the live sessions.
+- [x] Obtain rollout approval and configure VITE_PRESENCE_URL for Vercel Production only.
+- [ ] Verify both production routes after the gated deployment.
 
 ## First community release
 
@@ -39,7 +50,7 @@
 - [x] Configure [Lefthook and parallel CI checks](development.md#git-hooks-and-ci).
 - [x] Set the three [Vercel Actions secrets](development.md#production-deployment).
 - [x] Confirm the [first hosted run](https://github.com/nmrisrl11/bago-i-post/actions/runs/49092338913) deployed once through Actions after all checks passed.
-- [ ] Verify CI cache reuse on a follow-up run.
+- [x] Verify npm, TypeScript and Chromium cache reuse and a single successful production deployment on the [follow-up run](https://github.com/nmrisrl11/bago-i-post/actions/runs/49092707362).
 - [x] Verify localized titles, canonical URLs, share image and discovery files on the deployed host.
 - [ ] Check the rendered share card in Facebook before the group announcement.
 - [ ] Verify the deployed build before sharing it with members. Keep analytics decisions separate from the launch.

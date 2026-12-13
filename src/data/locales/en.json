@@ -240,6 +240,6 @@
 		"you": "You",
 		"hint": "Names are temporary. Your draft stays private.",
 		"title": "Online count",
-		"description": "Tabs in this browser share a temporary name. The local service limits connections by IP address and session code. Other visitors see only your temporary name and avatar."
+		"description": "Tabs in this browser share a temporary name. The online count service limits connections by IP address and session code. Other visitors see only your temporary name and avatar."
 	}
 }

@@ -10,14 +10,19 @@ import {
 } from "@/components/ui/popover";
 import { codenames } from "@/data/codenames";
 import { usePresence } from "@/hooks/use-presence";
+import { hostedEndpoint } from "@/lib/presence-endpoint";
 import { Avatar } from "./avatar";
 
-export const presenceEnabled = import.meta.env.DEV && import.meta.env.MODE === "presence";
-const port = import.meta.env.VITE_PRESENCE_PORT ?? "8787";
+const local = import.meta.env.DEV && import.meta.env.MODE === "presence";
+const hosted = import.meta.env.PROD && import.meta.env.VITE_PRESENCE_URL;
+const endpoint = local
+	? `ws://127.0.0.1:${import.meta.env.VITE_PRESENCE_PORT ?? "8787"}/presence`
+	: hosted && hostedEndpoint(hosted, window.location.origin);
+export const presenceEnabled = !!endpoint;
 
 export function Presence() {
 	const { t } = useTranslation();
-	const room = usePresence(`ws://127.0.0.1:${port}/presence`);
+	const room = usePresence(endpoint || "");
 	if (!room) return null;
 	const ordered = [room.self, ...room.slots.filter((slot) => slot !== room.self)];
 	return (

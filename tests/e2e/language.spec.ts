@@ -61,6 +61,7 @@ test("serves localized metadata and real share artwork without client rendering"
 	for (const language of ["en", "fil"] as const) {
 		const url = new URL(paths[language], app.origin).href;
 		const html = await (await request.get(paths[language])).text();
+		expect(html).not.toContain("__VITE_ASSET__");
 		expect(html).toContain('<html lang="' + language + '">');
 		expect(html).toContain("<title>" + pageMeta(language).title + "</title>");
 		expect(html).toContain('rel="canonical" href="' + url + '"');

@@ -1,3 +1,4 @@
+import { app } from "../../src/data/content";
 import { test, expect } from "@playwright/test";
 
 test("counts visitors across locales without transmitting edits, then recovers from offline and idle", async ({
@@ -58,7 +59,7 @@ test("counts visitors across locales without transmitting edits, then recovers f
 
 test("rejects unrelated origins", async ({ request }) => {
 	const result = await request.get("http://127.0.0.1:8788/presence", {
-		headers: { Origin: "https://example.org" },
+		headers: { Origin: new URL(app.origin).origin },
 	});
 	expect(result.status()).toBe(403);
 });

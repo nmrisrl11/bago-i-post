@@ -5,7 +5,6 @@ import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 
-let filipinoHtml: string;
 export default defineConfig({
 	plugins: [
 		react(),
@@ -14,7 +13,7 @@ export default defineConfig({
 			transformIndexHtml: {
 				order: "post",
 				handler(html, ctx) {
-					if (ctx.bundle) filipinoHtml = localizeHtml(html, "fil");
+					if (ctx.bundle) return html;
 					return localizeHtml(
 						html,
 						ctx.originalUrl?.split("?")[0].match(/^\/fil\/?$/) ? "fil" : "en",
@@ -30,8 +29,17 @@ export default defineConfig({
 			},
 			generateBundle: {
 				order: "post",
-				handler() {
-					this.emitFile({ type: "asset", fileName: "fil/index.html", source: filipinoHtml });
+				handler(_, bundle) {
+					// Localize both pages after Vite resolves the font preload URL.
+					const index = bundle["index.html"];
+					if (index?.type !== "asset") this.error("Missing index.html");
+					const html = String(index.source);
+					index.source = localizeHtml(html, "en");
+					this.emitFile({
+						type: "asset",
+						fileName: "fil/index.html",
+						source: localizeHtml(html, "fil"),
+					});
 					for (const { fileName, source } of discoveryFiles)
 						this.emitFile({ type: "asset", fileName, source });
 				},

@@ -96,4 +96,4 @@ Sketch the empty editor, checked draft, findings, stale result, and clipboard fa
 
 ## Presence
 
-Place the local online count beside the footer slogan. Show the current visitor first with a text label and a geometric avatar. Keep the roster scrollable by keyboard after five rows. Use the same codename and avatar in both languages.
+Place the optional online count beside the footer slogan. Show the current visitor first with a text label and a geometric avatar. Keep the roster scrollable by keyboard after five rows. Use the same codename and avatar in both languages.

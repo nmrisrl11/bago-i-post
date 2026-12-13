@@ -10,14 +10,14 @@ React and TypeScript provide the editor and results interface. Vite produces a s
 src/
   i18n.ts            react-i18next setup, path detection and history navigation
   data/locales/      English and Filipino translation resources
-  data/codenames.ts  Shared Filipino names for local presence
+  data/codenames.ts  Shared Filipino names for presence
   data/content.ts    Shared product identity, metadata, copy, guide links and manifest definition
   app.tsx       Shell, active profile, editor mode, and composition
   components/brand/  Flat MessageCheck SVG with targetable tile, bubble and check
   components/layout/  AppHeader with View rules, QR code, language and theme, AppFooter with About, How it works and Privacy
   components/ui/  Reusable shadcn primitives
   features/editor/  DraftEditor, DraftTools, DraftPreview, HashtagPicker, ReviewPanel and RulesGuide
-  features/presence/  Development-only online count, roster and avatars
+  features/presence/  Optional online count, roster and avatars
   features/qr/  Standalone QR designer, image rendering and local verification
   hooks/        Reusable browser interactions including useCopyToClipboard
   lib/presence-*.ts  Session coordination and shared protocol
@@ -28,7 +28,7 @@ src/
     browser.css  Page canvas and selection styles
     scrollbars.css  Page and draft scrollbar styles
     fonts.css   Self-hosted font faces and loading behavior
-presence/worker.ts  Local Cloudflare Worker and room
+presence/worker.ts  Cloudflare Worker and room
 tests/
   presence/     Session, traffic, rate limit and recovery scenarios
   unit/         Profile and matcher behavior
@@ -75,10 +75,10 @@ The [QR dialog](../src/features/qr/qr-dialog.tsx) loads the designer on demand. 
 
 Post suggestions match literal topic words before English and Filipino hints in content.ts. Only active official tags can appear. Choosing a suggestion uses the same insertion and undo behavior as the full list. Templates use the current locale and append to the existing draft through an explicit action. Review counts line breaks in source order and preserves the checker’s UTF-16 offsets.
 
-## Local presence
+## Presence
 
-The [footer control](../src/features/presence/presence.tsx) mounts only in Vite development with mode `presence`. The [hook](../src/hooks/use-presence.ts) connects to the loopback Worker and sends a fixed ping every 30 seconds. Input, scroll and pointer presses reset a local two-minute idle timer. Hiding the page or going offline disconnects it. After a failure, the next attempt waits 1–2 seconds, then 2–4, 4–8, 8–16 and 16–32 seconds. Further attempts wait 60–120 seconds. The randomized delay resets after a heartbeat reply. The count disappears while disconnected. The editor never depends on the socket.
+The [footer control](../src/features/presence/presence.tsx) uses a loopback Worker in Vite development mode `presence`. Production builds omit the connection by default. With [hosted presence](development.md#hosted-presence) configured, only the canonical site can mount the control and its Privacy disclosure. The [hook](../src/hooks/use-presence.ts) connects to the selected Worker and sends a fixed ping every 30 seconds. Input, scroll and pointer presses reset a local two-minute idle timer. Hiding the page or going offline disconnects it. After a failure, the next attempt waits 1–2 seconds, then 2–4, 4–8, 8–16 and 16–32 seconds. Further attempts wait 60–120 seconds. The randomized delay resets after a heartbeat reply. The count disappears while disconnected. The editor never depends on the socket.
 
 The [session helper](../src/lib/presence-session.ts) uses Web Locks and BroadcastChannel to elect one visible, active tab per origin and browser storage partition. Each open page also holds a shared identity lock so a fresh tab can recover the session even after the original tab becomes hidden. Hiding a tab releases its connection leadership while keeping the identity available. Closing the page releases the identity lock. A waiting tab takes over when the active tab hides, goes idle or closes. Without those APIs each tab connects independently. Session storage holds a random session key and the last assigned slot across reloads. If blocked, the current page keeps them in memory. The key and preferred slot travel in the WebSocket subprotocol. Peers receive only numeric roster slots.
 
-The [Worker](../presence/worker.ts) merges overlapping sockets for one session. It holds disconnected names in memory for up to two minutes, subject to capacity and Worker eviction. A reconnect can reclaim its slot whenever free. The [alphabetized list](../src/data/codenames.ts) defines 128 slots. Both languages use the same names and avatar geometry. There is no visitor database, draft transfer or cursor sharing. Counts estimate active browser sessions. The [presence audit](presence-audit.md#connection-limits) records the limits. Confirm the public origins and deployment settings before hosting.
+The [Worker](../presence/worker.ts) merges overlapping sockets for one session. It holds disconnected names in memory for up to two minutes, subject to capacity and Worker eviction. A reconnect can reclaim its slot whenever free. The [alphabetized list](../src/data/codenames.ts) defines 128 slots. Both languages use the same names and avatar geometry. There is no visitor database, draft transfer or cursor sharing. Counts estimate active browser sessions. The [presence audit](presence-audit.md#connection-limits) records the limits. The Worker defaults to the exact production origin. Local commands override the allowlist. Origin checks restrict browser connections and do not authenticate visitors.

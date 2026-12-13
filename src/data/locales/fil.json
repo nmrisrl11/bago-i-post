@@ -240,6 +240,6 @@
 		"you": "Ikaw",
 		"hint": "Pansamantala ang mga pangalan. Pribado ang draft mo.",
 		"title": "Bilang ng online",
-		"description": "Iisa ang pansamantalang pangalan mo sa mga tab ng browser na ito. Nililimitahan ng lokal na serbisyo ang mga koneksyon gamit ang IP address at code ng session. Pansamantalang pangalan at avatar mo lang ang nakikita ng iba."
+		"description": "Iisa ang pansamantalang pangalan mo sa mga tab ng browser na ito. Nililimitahan ng serbisyo para sa bilang ng online ang mga koneksyon gamit ang IP address at code ng session. Pansamantalang pangalan at avatar mo lang ang nakikita ng iba."
 	}
 }
